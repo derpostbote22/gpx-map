@@ -1,0 +1,156 @@
+'use strict';
+
+const crypto = require('crypto');
+const { requireUser } = require('../lib/auth');
+const { getUsers } = require('../lib/users');
+const { getRepoConfig, getFile, commitFiles } = require('../lib/github');
+const gpx = require('../lib/gpx');
+
+// Vercel caps the request body at ~4.5 MB. GPX is text, so this is plenty.
+const MAX_TEXT_LENGTH = 4 * 1000 * 1000;
+
+/** Spacing (km) used for the simplified geometry drawn on the map. */
+function getSimplifyKm() {
+  const value = parseFloat(process.env.SIMPLIFY_KM);
+  return isFinite(value) && value > 0 ? value : 10;
+}
+
+/**
+ * Accepts "2021" or "2021-07". No month -> June (06), as requested, while
+ * remembering that the month was not explicit so the UI can show just "2021".
+ */
+function normalizeDate(input) {
+  if (typeof input !== 'string') return null;
+  const match = input.trim().match(/^(\d{4})(?:-(\d{1,2}))?$/);
+  if (!match) return null;
+  const year = parseInt(match[1], 10);
+  if (year < 1900 || year > 2100) return null;
+  const hasMonth = Boolean(match[2]);
+  const month = hasMonth ? parseInt(match[2], 10) : 6;
+  if (month < 1 || month > 12) return null;
+  return {
+    date: `${year}-${String(month).padStart(2, '0')}`,
+    precision: hasMonth ? 'month' : 'year',
+  };
+}
+
+function slugify(value) {
+  const slug = String(value)
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\.gpx$/i, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 60);
+  return slug || 'track';
+}
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const user = requireUser(req);
+  if (!user) return res.status(401).json({ error: 'Please log in first.' });
+
+  const cfg = getRepoConfig();
+  if (!cfg || !process.env.GITHUB_TOKEN) {
+    return res
+      .status(500)
+      .json({ error: 'Server is not configured (missing GITHUB_TOKEN or GITHUB_REPO).' });
+  }
+
+  const body = req.body || {};
+  const gpxText = body.gpxText;
+  const originalName = String(body.originalName || 'track.gpx');
+  const normalized = normalizeDate(body.date);
+
+  if (!gpxText || typeof gpxText !== 'string') {
+    return res.status(400).json({ error: 'No GPX file received.' });
+  }
+  if (gpxText.length > MAX_TEXT_LENGTH) {
+    return res.status(413).json({ error: 'The GPX file is too large (max ~4 MB).' });
+  }
+  if (!/<gpx[\s>]/i.test(gpxText)) {
+    return res.status(400).json({ error: 'That does not look like a valid GPX file.' });
+  }
+  if (!normalized) {
+    return res.status(400).json({ error: 'Please provide a valid date (a year, or year-month).' });
+  }
+  const { date, precision } = normalized;
+
+  const points = gpx.parseGpxPoints(gpxText);
+  if (points.length < 2) {
+    return res.status(400).json({ error: 'No track points were found in that GPX file.' });
+  }
+
+  const simplifyKm = getSimplifyKm();
+  const simplifiedPoints = gpx.simplify(points, simplifyKm);
+  const distanceKm = Math.round(gpx.distanceKm(points) * 10) / 10;
+  const elevationGainM = Math.round(gpx.elevationGain(points));
+  const countries = gpx.countriesVisited(points, simplifyKm);
+
+  const validUsernames = getUsers().map((u) => u.username);
+  let owners = Array.isArray(body.users)
+    ? body.users.filter((u) => validUsernames.includes(u))
+    : [];
+  if (!owners.includes(user.username)) owners.push(user.username);
+  owners = Array.from(new Set(owners));
+
+  const shortId = crypto.randomBytes(3).toString('hex');
+  const filename = `${date}_${slugify(originalName)}_${shortId}.gpx`;
+  const originalPath = `data/gpx/original/${filename}`;
+  const simplifiedPath = `data/gpx/simplified/${filename}`;
+
+  // Read the current index so we can append to it.
+  const manifest = await getFile(cfg.full, 'data/tracks.json', cfg.branch);
+  let tracks = [];
+  if (manifest.exists && manifest.content && manifest.content.trim()) {
+    try {
+      tracks = JSON.parse(manifest.content);
+    } catch {
+      tracks = [];
+    }
+  }
+  if (!Array.isArray(tracks)) tracks = [];
+
+  const entry = {
+    id: crypto.randomUUID(),
+    name: originalName,
+    date,
+    date_precision: precision,
+    uploaded_by: user.username,
+    users: owners,
+    uploaded_at: new Date().toISOString(),
+    original_file: originalPath,
+    simplified_file: simplifiedPath,
+    distance_km: distanceKm,
+    elevation_gain_m: elevationGainM,
+    countries,
+    points: points.length,
+    simplified_points: simplifiedPoints.length,
+  };
+
+  tracks.push(entry);
+
+  // One commit containing the original, the simplified copy and the index.
+  const simplifiedGpx = gpx.toGpx(simplifiedPoints, originalName);
+  await commitFiles(cfg.full, cfg.branch, `Add ride: ${filename}`, [
+    {
+      path: originalPath,
+      contentBase64: Buffer.from(gpxText, 'utf8').toString('base64'),
+    },
+    {
+      path: simplifiedPath,
+      contentBase64: Buffer.from(simplifiedGpx, 'utf8').toString('base64'),
+    },
+    {
+      path: 'data/tracks.json',
+      contentBase64: Buffer.from(JSON.stringify(tracks, null, 2) + '\n', 'utf8').toString('base64'),
+    },
+  ]);
+
+  return res.status(200).json({ ok: true, track: entry, tracks });
+};
