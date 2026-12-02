@@ -178,8 +178,9 @@ Then commit and push the changes.
 ## Snapshot & time-lapse video
 
 Both are drawn on a canvas in the browser from the bundled country boundaries
-(`assets/countries.geo.json`) — no map tiles — so the output matches the look of
-the original notebook and works offline.
+(`assets/world.json`, Natural Earth 50 m) — no map tiles — so the output matches
+the look of the original notebook and works offline. The snapshot's aspect ratio
+matches the map extent, so the world isn't stretched.
 
 - **📸 Snapshot** (top-right) renders a 2400×2000 PNG with the world map, all
 tracks, the zoomed Europe inset, a title and a legend. Tick **Include
@@ -203,7 +204,7 @@ leaderboard** to add the standings, then **Download PNG**.
   Ramer-Douglas-Peucker simplification, which keeps the route's shape while
   dropping redundant points, and renders through Leaflet's canvas renderer.
 - **Countries** are detected with a bundled offline boundary dataset
-  (`lib/countries.geo.json`), so there is no external geocoding service and no
+  (`assets/countries.geo.json`), so there is no external geocoding service and no
   rate limit. Very small countries crossed in under ~10 km may be missed.
 - **One commit per upload** keeps history tidy and triggers a single deploy. The
   `vercel.json` `ignoreCommand` skips rebuilds for data-only commits, since the

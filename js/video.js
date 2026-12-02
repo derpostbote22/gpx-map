@@ -3,11 +3,12 @@ import { loadAllPoints } from './gpxCache.js';
 import {
   buildVideoBackground,
   drawVideoFrame,
+  mainMapAspect,
 } from './render.js';
 import { formatDate, toast } from './ui.js';
 
 const WIDTH = 1280;
-const HEIGHT = 720;
+const HEIGHT = Math.round(WIDTH / mainMapAspect());
 
 // Playback tuning: aim for a sensible clip length around the chosen pace.
 const SECONDS_PER_WEEK = 0.12;

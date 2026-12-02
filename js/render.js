@@ -6,7 +6,7 @@ import { USERS, USER_COLORS, EVERYONE_COLOR } from './config.js';
  * so the output looks like the original notebook figure and works offline.
  */
 
-const WORLD_URL = 'assets/countries.geo.json';
+const WORLD_URL = 'assets/world.json';
 
 export const MAIN_EXTENT = { lonMin: -169.9, lonMax: 169.9, latMin: -57, latMax: 75 };
 export const EUROPE_EXTENT = { lonMin: -6, lonMax: 25, latMin: 41, latMax: 65 };
@@ -31,6 +31,21 @@ function mercY(lat) {
   const clamped = Math.max(-MERCATOR_LAT_LIMIT, Math.min(MERCATOR_LAT_LIMIT, lat));
   const s = Math.sin((clamped * Math.PI) / 180);
   return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI);
+}
+
+/** Natural width:height of the main Mercator extent (so maps aren't stretched). */
+export function mainMapAspect() {
+  const yRange = mercY(MAIN_EXTENT.latMin) - mercY(MAIN_EXTENT.latMax);
+  const xRange = (MAIN_EXTENT.lonMax - MAIN_EXTENT.lonMin) / 360;
+  return xRange / yRange;
+}
+
+/** Natural width:height of the Europe inset extent. */
+export function europeAspect() {
+  return (
+    (EUROPE_EXTENT.lonMax - EUROPE_EXTENT.lonMin) /
+    (EUROPE_EXTENT.latMax - EUROPE_EXTENT.latMin)
+  );
 }
 
 /** Web-Mercator projector (matches the notebook's main map). */
@@ -320,8 +335,11 @@ export async function renderSnapshotScene(canvas, { loaded, rows, title, subtitl
   drawWorld(ctx, world, project, { land: '#e6e6e6', border: '#bcbcbc', lineWidth: 1.2 * s });
   drawTracks(ctx, loaded, project, { lineWidth: 2.6 * s, opacity: 0.9 });
 
-  // Europe inset (Plate Carrée), like the notebook.
-  const inset = { x: 0.6 * W, y: 0.47 * H, w: 0.3 * W, h: 0.3 * H };
+  // Europe inset (Plate Carrée), right edge aligned with the leaderboard.
+  const insetW = 0.3 * W;
+  const insetH = insetW / europeAspect();
+  const insetRight = W - 40 * s;
+  const inset = { x: insetRight - insetW, y: 40 * s, w: insetW, h: insetH };
   ctx.save();
   ctx.fillStyle = '#c6e2ff';
   ctx.fillRect(inset.x, inset.y, inset.w, inset.h);

@@ -1,11 +1,11 @@
 import { state } from './state.js';
 import { loadAllPoints } from './gpxCache.js';
-import { renderSnapshotScene } from './render.js';
+import { renderSnapshotScene, mainMapAspect } from './render.js';
 import { aggregate } from './leaderboard.js';
 import { toast } from './ui.js';
 
 const WIDTH = 2400;
-const HEIGHT = 2000;
+const HEIGHT = Math.round(WIDTH / mainMapAspect());
 
 export function initSnapshot() {
   const modal = document.getElementById('snapshot');
