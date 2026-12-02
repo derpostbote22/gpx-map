@@ -335,11 +335,11 @@ export async function renderSnapshotScene(canvas, { loaded, rows, title, subtitl
   drawWorld(ctx, world, project, { land: '#e6e6e6', border: '#bcbcbc', lineWidth: 1.2 * s });
   drawTracks(ctx, loaded, project, { lineWidth: 2.6 * s, opacity: 0.9 });
 
-  // Europe inset (Plate Carrée), right edge aligned with the leaderboard.
+  // Europe inset (Plate Carrée), bottom-right, right edge aligned with the leaderboard.
   const insetW = 0.3 * W;
   const insetH = insetW / europeAspect();
   const insetRight = W - 40 * s;
-  const inset = { x: insetRight - insetW, y: 40 * s, w: insetW, h: insetH };
+  const inset = { x: insetRight - insetW, y: H - 40 * s - insetH, w: insetW, h: insetH };
   ctx.save();
   ctx.fillStyle = '#c6e2ff';
   ctx.fillRect(inset.x, inset.y, inset.w, inset.h);
@@ -362,11 +362,10 @@ export async function renderSnapshotScene(canvas, { loaded, rows, title, subtitl
   const legendHeight = 14 * legendScale * 2 + 9 * 28 * legendScale;
   drawLegend(ctx, 40 * s, H - 40 * s - legendHeight, { scale: legendScale });
 
-  // Leaderboard, bottom-right (optional).
+  // Leaderboard, top-right (optional).
   if (rows) {
     const width = 720 * s;
-    const height = 44 * s + 42 * s + rows.length * 34 * s + 18 * s;
-    drawLeaderboard(ctx, W - 40 * s - width, H - 40 * s - height, rows, { scale: s });
+    drawLeaderboard(ctx, W - 40 * s - width, 40 * s, rows, { scale: s });
   }
 
   return canvas;
