@@ -23,6 +23,10 @@ html, body {
 #app { position: relative; height: 100vh; width: 100%; overflow: hidden; }
 #map { position: absolute; inset: 0; }
 
+/* Push Leaflet controls clear of the floating menu / leaderboard buttons. */
+.leaflet-top.leaflet-left { top: 56px; }
+.leaflet-top.leaflet-right { top: 56px; }
+
 /* ---- Floating map buttons ---- */
 .map-btn {
   position: absolute;
