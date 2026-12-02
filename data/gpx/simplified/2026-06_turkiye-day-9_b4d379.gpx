@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="gpx-map-site" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>Türkiye_Day_9.gpx</name>
+    <trkseg>
+      <trkpt lat="36.463417" lon="30.327899"><ele>524.9</ele></trkpt>
+      <trkpt lat="36.552362" lon="30.346817"><ele>1002.6</ele></trkpt>
+      <trkpt lat="36.635165" lon="30.390695"><ele>1214.3</ele></trkpt>
+      <trkpt lat="36.718962" lon="30.4374"><ele>1214.9</ele></trkpt>
+      <trkpt lat="36.797492" lon="30.495008"><ele>714.6</ele></trkpt>
+      <trkpt lat="36.850744" lon="30.585959"><ele>112.5</ele></trkpt>
+      <trkpt lat="36.885052" lon="30.690884"><ele>45.1</ele></trkpt>
+      <trkpt lat="36.881445" lon="30.704819"><ele>36.7</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
