@@ -21,3 +21,17 @@ export function escapeHtml(value) {
     "'": '&#39;',
   }[c]));
 }
+
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+/** Formats a stored date ("2021-07" / "2021-06") for display. */
+export function formatDate(date, precision) {
+  if (!date) return '';
+  const [year, month] = String(date).split('-');
+  if (precision === 'year' || !month) return year;
+  const index = parseInt(month, 10) - 1;
+  return `${MONTHS[index] || ''} ${year}`.trim();
+}

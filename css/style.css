@@ -25,12 +25,10 @@ html, body {
 
 /* Push Leaflet controls clear of the floating menu / leaderboard buttons. */
 .leaflet-top.leaflet-left { top: 56px; }
-.leaflet-top.leaflet-right { top: 56px; }
+.leaflet-top.leaflet-right { top: 68px; }
 
 /* ---- Floating map buttons ---- */
 .map-btn {
-  position: absolute;
-  z-index: 1100;
   border: none;
   border-radius: 10px;
   background: #fff;
@@ -42,12 +40,30 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  white-space: nowrap;
 }
 .map-btn:hover { background: #f0f0f0; }
 
-.menu-toggle { top: 12px; left: 12px; font-size: 20px; padding: 0; width: 44px; justify-content: center; }
-.leaderboard-toggle { top: 12px; right: 12px; font-weight: 600; }
-.leaderboard-toggle span { font-size: 14px; }
+.menu-toggle {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1100;
+  font-size: 20px;
+  padding: 0;
+  width: 44px;
+  justify-content: center;
+}
+
+.topbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1100;
+  display: flex;
+  gap: 8px;
+}
+.topbar .map-btn span { font-size: 14px; }
 
 /* ---- Sidebar ---- */
 .sidebar {
@@ -261,5 +277,27 @@ button.secondary:hover { background: #f0f0f0; }
 
 @media (max-width: 720px) {
   .leaderboard-grid { grid-template-columns: 1fr; }
-  .leaderboard-toggle span { display: none; }
+  .topbar .map-btn span { display: none; }
+  .topbar .map-btn { padding: 0 10px; }
 }
+
+/* ---- Snapshot & video modals ---- */
+.media-body { display: flex; flex-direction: column; gap: 12px; }
+.media-body canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #c6e2ff;
+}
+.media-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.media-controls .spacer { flex: 1; }
+.media-controls button { width: auto; padding: 9px 16px; }
+.field-inline { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.field-inline input { width: 90px; padding: 7px 9px; }
+.field-inline span { white-space: nowrap; }

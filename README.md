@@ -175,6 +175,22 @@ Then commit and push the changes.
 
 ---
 
+## Snapshot & time-lapse video
+
+Both are drawn on a canvas in the browser from the bundled country boundaries
+(`assets/countries.geo.json`) — no map tiles — so the output matches the look of
+the original notebook and works offline.
+
+- **📸 Snapshot** (top-right) renders a 2400×2000 PNG with the world map, all
+tracks, the zoomed Europe inset, a title and a legend. Tick **Include
+leaderboard** to add the standings, then **Download PNG**.
+- **🎬 Video** records a time-lapse with the browser's `MediaRecorder`. Rides
+  appear in date order as distance is revealed at the chosen **pace
+  (km/week)**; the date label moves forward as rides come up. Press **Play &
+  record**, watch it, then **Download video** (WebM).
+
+---
+
 ## Notes & limitations
 
 - **Login is real but simple.** Passwords are checked server-side, so they can't

@@ -2,7 +2,7 @@ import { state } from './state.js';
 import { USERS } from './config.js';
 import { escapeHtml } from './ui.js';
 
-function aggregate() {
+export function aggregate() {
   const perUser = new Map();
   for (const user of USERS) {
     perUser.set(user.username, {

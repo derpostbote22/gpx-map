@@ -5,13 +5,10 @@ import { renderAuth } from './auth.js';
 import { renderUpload } from './upload.js';
 import { initMap, renderMap } from './map.js';
 import { renderLeaderboard } from './leaderboard.js';
+import { initSnapshot } from './snapshot.js';
+import { initVideo } from './video.js';
 import { rawUrl } from './repo.js';
-import { toast, escapeHtml } from './ui.js';
-
-const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-];
+import { toast, escapeHtml, formatDate } from './ui.js';
 
 const authSection = document.getElementById('auth-section');
 const uploadSection = document.getElementById('upload-section');
@@ -21,14 +18,6 @@ const leaderboardEl = document.getElementById('leaderboard');
 const leaderboardBody = document.getElementById('leaderboard-body');
 const emptyState = document.getElementById('empty-state');
 const configBanner = document.getElementById('config-banner');
-
-function formatDate(date, precision) {
-  if (!date) return '';
-  const [year, month] = date.split('-');
-  if (precision === 'year' || !month) return year;
-  const index = parseInt(month, 10) - 1;
-  return `${MONTHS[index] || ''} ${year}`.trim();
-}
 
 function renderLegend() {
   const rows = USERS.map(
@@ -165,5 +154,7 @@ function setupLeaderboard() {
 initMap();
 setupMenu();
 setupLeaderboard();
+initSnapshot();
+initVideo();
 renderPanels();
 loadTracks();

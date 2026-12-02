@@ -28,3 +28,27 @@ export async function loadPoints(track) {
     return [];
   }
 }
+
+/**
+ * Loads every track's points with a small concurrency limit (so a large
+ * collection doesn't fire hundreds of requests at once).
+ */
+export async function loadAllPoints(tracks, onProgress) {
+  const results = new Array(tracks.length);
+  let next = 0;
+  let done = 0;
+  const workers = Math.min(6, tracks.length || 1);
+
+  async function worker() {
+    while (next < tracks.length) {
+      const index = next++;
+      const track = tracks[index];
+      results[index] = { track, points: await loadPoints(track) };
+      done += 1;
+      if (onProgress) onProgress(done, tracks.length);
+    }
+  }
+
+  await Promise.all(Array.from({ length: workers }, worker));
+  return results;
+}

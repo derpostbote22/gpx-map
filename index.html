@@ -12,7 +12,12 @@
     <div id="map"></div>
 
     <button id="menu-toggle" class="map-btn menu-toggle" aria-label="Open menu">☰</button>
-    <button id="leaderboard-toggle" class="map-btn leaderboard-toggle" aria-label="Open leaderboard">🏆 <span>Leaderboard</span></button>
+
+    <div id="topbar" class="topbar">
+      <button id="leaderboard-toggle" class="map-btn" aria-label="Open leaderboard">🏆 <span>Leaderboard</span></button>
+      <button id="snapshot-toggle" class="map-btn" aria-label="Open map snapshot">📸 <span>Snapshot</span></button>
+      <button id="video-toggle" class="map-btn" aria-label="Open time simulation">🎬 <span>Video</span></button>
+    </div>
 
     <aside id="sidebar" class="sidebar" aria-hidden="true">
       <div class="sidebar-header">
@@ -39,6 +44,46 @@
           <button id="leaderboard-close" class="icon-btn" aria-label="Close leaderboard">✕</button>
         </div>
         <div id="leaderboard-body" class="leaderboard-grid"></div>
+      </div>
+    </div>
+
+    <div id="snapshot" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>📸 Map snapshot</h2>
+          <button id="snapshot-close" class="icon-btn" aria-label="Close snapshot">✕</button>
+        </div>
+        <div class="media-body">
+          <canvas id="snapshot-canvas"></canvas>
+          <div class="media-controls">
+            <label class="check"><input type="checkbox" id="snapshot-leaderboard" /> Include leaderboard</label>
+            <div class="spacer"></div>
+            <button id="snapshot-download" class="primary">Download PNG</button>
+          </div>
+          <p class="status" id="snapshot-status"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="video" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>🎬 Time simulation</h2>
+          <button id="video-close" class="icon-btn" aria-label="Close video">✕</button>
+        </div>
+        <div class="media-body">
+          <canvas id="video-canvas"></canvas>
+          <div class="media-controls">
+            <label class="field-inline">
+              <span>Pace (km/week)</span>
+              <input type="number" id="video-pace" value="100" min="1" step="10" />
+            </label>
+            <div class="spacer"></div>
+            <button id="video-play" class="primary">Play &amp; record</button>
+            <button id="video-download" class="secondary" disabled>Download video</button>
+          </div>
+          <p class="status" id="video-status"></p>
+        </div>
       </div>
     </div>
 
