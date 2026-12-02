@@ -9,11 +9,14 @@ const gpx = require('../lib/gpx');
 // Vercel caps the request body at ~4.5 MB. GPX is text, so this is plenty.
 const MAX_TEXT_LENGTH = 4 * 1000 * 1000;
 
-/** Spacing (km) used for the simplified geometry drawn on the map. */
-function getSimplifyKm() {
-  const value = parseFloat(process.env.SIMPLIFY_KM);
-  return isFinite(value) && value > 0 ? value : 10;
+/** Shape tolerance (metres) for the simplified geometry drawn on the map. */
+function getSimplifyMeters() {
+  const value = parseFloat(process.env.SIMPLIFY_M);
+  return isFinite(value) && value > 0 ? value : 75;
 }
+
+/** Spacing (km) at which the track is sampled for country detection. */
+const COUNTRY_SAMPLE_KM = 10;
 
 /**
  * Accepts "2021" or "2021-07". No month -> June (06), as requested, while
@@ -86,11 +89,11 @@ module.exports = async (req, res) => {
     return res.status(400).json({ error: 'No track points were found in that GPX file.' });
   }
 
-  const simplifyKm = getSimplifyKm();
-  const simplifiedPoints = gpx.simplify(points, simplifyKm);
+  const simplifyMeters = getSimplifyMeters();
+  const simplifiedPoints = gpx.simplifyRdp(points, simplifyMeters);
   const distanceKm = Math.round(gpx.distanceKm(points) * 10) / 10;
   const elevationGainM = Math.round(gpx.elevationGain(points));
-  const countries = gpx.countriesVisited(points, simplifyKm);
+  const countries = gpx.countriesVisited(points, COUNTRY_SAMPLE_KM);
 
   const validUsernames = getUsers().map((u) => u.username);
   let owners = Array.isArray(body.users)

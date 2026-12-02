@@ -6,7 +6,10 @@ let map;
 let layerGroup;
 
 export function initMap() {
-  map = L.map('map', { worldCopyJump: true, scrollWheelZoom: true }).setView([30, 10], 3);
+  map = L.map('map', { worldCopyJump: true, scrollWheelZoom: true, preferCanvas: true }).setView(
+    [30, 10],
+    3
+  );
 
   // Keyless basemaps only (Carto now requires an API key).
   const streets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {

@@ -40,8 +40,8 @@ variable (see below) — that overrides the defaults without touching the code.
    which members the ride belongs to.
 3. The server:
    - reads the GPX and calculates distance, elevation gain and visited countries,
-   - writes a **simplified** copy (points ~`SIMPLIFY_KM` apart, default 10 km)
-     used for drawing the map,
+   - writes a **shape-preserving simplified** copy (Douglas-Peucker, ~`SIMPLIFY_M`
+     metres tolerance, default 75 m) used for drawing the map,
    - keeps the **original** file untouched,
    - appends an entry to `data/tracks.json`,
    - commits all three in a single commit to your GitHub repo.
@@ -130,7 +130,8 @@ git push -u origin main
 > Optional variables:
 > - `USERS` — JSON array overriding the built-in members, e.g.
 >   `[{"username":"matthias","password":"newpass","name":"Matthias"}, …]`
-> - `SIMPLIFY_KM` — map simplification spacing in km (default `10`).
+> - `SIMPLIFY_M` — map simplification tolerance in metres (default `75`). Smaller
+>   keeps more detail; larger makes the files smaller.
 
 ### 4. Add your subdomain (Namecheap)
 
@@ -168,7 +169,9 @@ Open the printed local URL. `vercel dev` runs both the static site and the
 - **The GitHub repository is public**, so the uploaded GPX files can be read by
   anyone who knows the URL. Uploads are still gated behind the login.
 - **Simplification** only affects the map drawing. Distance, elevation and
-  countries are always calculated from the original file.
+  countries are always calculated from the original file. The map uses
+  Ramer-Douglas-Peucker simplification, which keeps the route's shape while
+  dropping redundant points, and renders through Leaflet's canvas renderer.
 - **Countries** are detected with a bundled offline boundary dataset
   (`lib/countries.geo.json`), so there is no external geocoding service and no
   rate limit. Very small countries crossed in under ~10 km may be missed.
