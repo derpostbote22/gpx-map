@@ -161,6 +161,20 @@ Open the printed local URL. `vercel dev` runs both the static site and the
 
 ---
 
+## Re-simplifying after changing the tolerance
+
+Changing `SIMPLIFY_M` only affects **new** uploads; existing tracks keep their
+old geometry. To regenerate every track from the stored originals:
+
+```bash
+node scripts/resimplify.js        # uses SIMPLIFY_M, or 75 m by default
+node scripts/resimplify.js 40     # explicit tolerance in metres
+```
+
+Then commit and push the changes.
+
+---
+
 ## Notes & limitations
 
 - **Login is real but simple.** Passwords are checked server-side, so they can't
