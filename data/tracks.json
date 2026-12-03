@@ -746,5 +746,27 @@
     ],
     "points": 31020,
     "simplified_points": 755
+  },
+  {
+    "id": "0bc189d8-e9c9-4a9e-bbe0-2283b4133d59",
+    "name": "Jacob_Theo_Centralamerica2_Jan2026.gpx",
+    "date": "2026-01",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob",
+      "theo"
+    ],
+    "uploaded_at": "2026-12-03T17:30:31.112Z",
+    "original_file": "data/gpx/original/2026-01_jacob-theo-centralamerica2-jan2026_f675ff.gpx",
+    "simplified_file": "data/gpx/simplified/2026-01_jacob-theo-centralamerica2-jan2026_f675ff.gpx",
+    "distance_km": 121.2,
+    "elevation_gain_m": 496,
+    "countries": [
+      "CR",
+      "PA"
+    ],
+    "points": 6450,
+    "simplified_points": 116
   }
 ]
