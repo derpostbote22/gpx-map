@@ -44,5 +44,31 @@
     ],
     "points": 16063,
     "simplified_points": 1016
+  },
+  {
+    "id": "f07b4cdd-7461-4212-88c6-c665f3b6cde8",
+    "name": "Alle_Deutschlandtour2_May2013.gpx",
+    "date": "2013-06",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "matthias",
+      "daniela",
+      "jacob",
+      "linus",
+      "theo",
+      "bela",
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-03T17:07:40.832Z",
+    "original_file": "data/gpx/original/2013-06_alle-deutschlandtour2-may2013_542c94.gpx",
+    "simplified_file": "data/gpx/simplified/2013-06_alle-deutschlandtour2-may2013_542c94.gpx",
+    "distance_km": 64,
+    "elevation_gain_m": 292,
+    "countries": [
+      "DE"
+    ],
+    "points": 1243,
+    "simplified_points": 100
   }
 ]
