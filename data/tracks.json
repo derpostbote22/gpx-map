@@ -561,5 +561,25 @@
     ],
     "points": 2596,
     "simplified_points": 165
+  },
+  {
+    "id": "05881572-9d58-4b10-8a0c-7b80c01a8520",
+    "name": "jacob_newquay_sep2023.gpx",
+    "date": "2023-09",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:23:55.072Z",
+    "original_file": "data/gpx/original/2023-09_jacob-newquay-sep2023_e4a31b.gpx",
+    "simplified_file": "data/gpx/simplified/2023-09_jacob-newquay-sep2023_e4a31b.gpx",
+    "distance_km": 21.3,
+    "elevation_gain_m": 468,
+    "countries": [
+      "GB"
+    ],
+    "points": 755,
+    "simplified_points": 46
   }
 ]
