@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="gpx-map-site" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>jacob_panne_dunkirkferry.gpx</name>
+    <trkseg>
+      <trkpt lat="51.098197" lon="2.583497"><ele>6.43</ele></trkpt>
+      <trkpt lat="51.096269" lon="2.588886"><ele>9</ele></trkpt>
+      <trkpt lat="51.093414" lon="2.588488"><ele>9.09</ele></trkpt>
+      <trkpt lat="51.086418" lon="2.600406"><ele>5.24</ele></trkpt>
+      <trkpt lat="51.075095" lon="2.603384"><ele>5</ele></trkpt>
+      <trkpt lat="51.073536" lon="2.597866"><ele>4.82</ele></trkpt>
+      <trkpt lat="51.073054" lon="2.582704"><ele>3.98</ele></trkpt>
+      <trkpt lat="51.070361" lon="2.560041"><ele>3.56</ele></trkpt>
+      <trkpt lat="51.076057" lon="2.555167"><ele>6</ele></trkpt>
+      <trkpt lat="51.070104" lon="2.512997"><ele>8</ele></trkpt>
+      <trkpt lat="51.064369" lon="2.487216"><ele>6</ele></trkpt>
+      <trkpt lat="51.056879" lon="2.463175"><ele>5.71</ele></trkpt>
+      <trkpt lat="51.05446" lon="2.445382"><ele>7.37</ele></trkpt>
+      <trkpt lat="51.045619" lon="2.415365"><ele>5.98</ele></trkpt>
+      <trkpt lat="51.03992" lon="2.408071"><ele>3</ele></trkpt>
+      <trkpt lat="51.035251" lon="2.406075"><ele>4.09</ele></trkpt>
+      <trkpt lat="51.030367" lon="2.386734"><ele>3.83</ele></trkpt>
+      <trkpt lat="51.030764" lon="2.375002"><ele>3</ele></trkpt>
+      <trkpt lat="51.022042" lon="2.337905"><ele>2</ele></trkpt>
+      <trkpt lat="51.021806" lon="2.33214"><ele>4.34</ele></trkpt>
+      <trkpt lat="51.020332" lon="2.331232"><ele>5.19</ele></trkpt>
+      <trkpt lat="51.014494" lon="2.30785"><ele>3</ele></trkpt>
+      <trkpt lat="51.012833" lon="2.304745"><ele>3</ele></trkpt>
+      <trkpt lat="51.00215" lon="2.249069"><ele>3</ele></trkpt>
+      <trkpt lat="51.001209" lon="2.248581"><ele>2.08</ele></trkpt>
+      <trkpt lat="50.996" lon="2.222868"><ele>4</ele></trkpt>
+      <trkpt lat="50.993992" lon="2.219327"><ele>3.16</ele></trkpt>
+      <trkpt lat="50.995941" lon="2.200884"><ele>4.57</ele></trkpt>
+      <trkpt lat="51.001002" lon="2.196814"><ele>7</ele></trkpt>
+      <trkpt lat="51.010769" lon="2.196485"><ele>6</ele></trkpt>
+      <trkpt lat="51.013921" lon="2.197969"><ele>6</ele></trkpt>
+      <trkpt lat="51.017672" lon="2.195815"><ele>6</ele></trkpt>
+      <trkpt lat="51.018092" lon="2.197506"><ele>6</ele></trkpt>
+      <trkpt lat="51.01932" lon="2.197267"><ele>6</ele></trkpt>
+      <trkpt lat="51.020828" lon="2.19642"><ele>6</ele></trkpt>
+      <trkpt lat="51.020517" lon="2.192704"><ele>6</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

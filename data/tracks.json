@@ -621,5 +621,26 @@
     ],
     "points": 583,
     "simplified_points": 47
+  },
+  {
+    "id": "191cc7f3-10f7-4985-ab05-c9305bd90841",
+    "name": "jacob_panne_dunkirkferry.gpx",
+    "date": "2022-12",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:26:15.668Z",
+    "original_file": "data/gpx/original/2022-12_jacob-panne-dunkirkferry_0300bc.gpx",
+    "simplified_file": "data/gpx/simplified/2022-12_jacob-panne-dunkirkferry_0300bc.gpx",
+    "distance_km": 38.3,
+    "elevation_gain_m": 134,
+    "countries": [
+      "BE",
+      "FR"
+    ],
+    "points": 829,
+    "simplified_points": 36
   }
 ]
