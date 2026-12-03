@@ -703,5 +703,25 @@
     ],
     "points": 14769,
     "simplified_points": 939
+  },
+  {
+    "id": "2f49cc33-e3d2-461c-a251-9278fd70a6f8",
+    "name": "jacob_stalybridge_liverpool.gpx",
+    "date": "2018-04",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:29:12.999Z",
+    "original_file": "data/gpx/original/2018-04_jacob-stalybridge-liverpool_de7055.gpx",
+    "simplified_file": "data/gpx/simplified/2018-04_jacob-stalybridge-liverpool_de7055.gpx",
+    "distance_km": 83.1,
+    "elevation_gain_m": 442,
+    "countries": [
+      "GB"
+    ],
+    "points": 1810,
+    "simplified_points": 116
   }
 ]
