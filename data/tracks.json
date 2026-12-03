@@ -581,5 +581,25 @@
     ],
     "points": 755,
     "simplified_points": 46
+  },
+  {
+    "id": "4b8166c4-2f96-4bc3-8e7e-1a0a6bfd5f1d",
+    "name": "Jacob_Nordfrance1_Oct2025.gpx",
+    "date": "2025-09",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:24:20.349Z",
+    "original_file": "data/gpx/original/2025-09_jacob-nordfrance1-oct2025_4c9dae.gpx",
+    "simplified_file": "data/gpx/simplified/2025-09_jacob-nordfrance1-oct2025_4c9dae.gpx",
+    "distance_km": 102.6,
+    "elevation_gain_m": 695,
+    "countries": [
+      "FR"
+    ],
+    "points": 2180,
+    "simplified_points": 139
   }
 ]
