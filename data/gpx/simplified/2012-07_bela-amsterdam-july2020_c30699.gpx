@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="gpx-map-site" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>Bela_Amsterdam_July2020.gpx</name>
+    <trkseg>
+      <trkpt lat="52.519382" lon="13.395161"><ele>34</ele></trkpt>
+      <trkpt lat="52.409772" lon="12.548387"><ele>31.97</ele></trkpt>
+      <trkpt lat="52.543376" lon="11.971317"><ele>47.3</ele></trkpt>
+      <trkpt lat="52.267964" lon="10.523933"><ele>70</ele></trkpt>
+      <trkpt lat="52.290647" lon="8.916965"><ele>46.2</ele></trkpt>
+      <trkpt lat="52.303833" lon="7.158716"><ele>63.65</ele></trkpt>
+      <trkpt lat="52.373069" lon="4.893106"><ele>1.86</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
