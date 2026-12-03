@@ -888,5 +888,25 @@
     ],
     "points": 9726,
     "simplified_points": 60
+  },
+  {
+    "id": "05f3e41a-c26f-4e80-9114-57c776a1d7c3",
+    "name": "Linus_Berlin_Leipzig_Aug2024.gpx",
+    "date": "2024-08",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-03T17:42:07.225Z",
+    "original_file": "data/gpx/original/2024-08_linus-berlin-leipzig-aug2024_8db0fe.gpx",
+    "simplified_file": "data/gpx/simplified/2024-08_linus-berlin-leipzig-aug2024_8db0fe.gpx",
+    "distance_km": 175.7,
+    "elevation_gain_m": 893,
+    "countries": [
+      "DE"
+    ],
+    "points": 25540,
+    "simplified_points": 146
   }
 ]
