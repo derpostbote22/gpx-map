@@ -1545,5 +1545,25 @@
     ],
     "points": 7,
     "simplified_points": 7
+  },
+  {
+    "id": "5ca3bd0f-4cfc-4f19-b70a-c7aca63e4c8f",
+    "name": "Bela_Berlin_Kopenhagen_June2019.gpx",
+    "date": "2011-06",
+    "date_precision": "month",
+    "uploaded_by": "bela",
+    "users": [
+      "bela"
+    ],
+    "uploaded_at": "2026-12-03T23:34:50.528Z",
+    "original_file": "data/gpx/original/2011-06_bela-berlin-kopenhagen-june2019_c8a77e.gpx",
+    "simplified_file": "data/gpx/simplified/2011-06_bela-berlin-kopenhagen-june2019_c8a77e.gpx",
+    "distance_km": 420.8,
+    "elevation_gain_m": 2067,
+    "countries": [
+      "DK"
+    ],
+    "points": 5577,
+    "simplified_points": 475
   }
 ]
