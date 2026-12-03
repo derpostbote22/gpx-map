@@ -500,5 +500,26 @@
     ],
     "points": 2493,
     "simplified_points": 136
+  },
+  {
+    "id": "86d2984a-e34c-4bd1-a5ab-a7ba8945b143",
+    "name": "Jacob_Latvia_Sep2018.gpx",
+    "date": "2018-09",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:22:00.681Z",
+    "original_file": "data/gpx/original/2018-09_jacob-latvia-sep2018_77b421.gpx",
+    "simplified_file": "data/gpx/simplified/2018-09_jacob-latvia-sep2018_77b421.gpx",
+    "distance_km": 471.3,
+    "elevation_gain_m": 2017,
+    "countries": [
+      "LT",
+      "LV"
+    ],
+    "points": 6417,
+    "simplified_points": 473
   }
 ]
