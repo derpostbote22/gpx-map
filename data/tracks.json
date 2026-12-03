@@ -1389,5 +1389,30 @@
     ],
     "points": 1340,
     "simplified_points": 1001
+  },
+  {
+    "id": "0335c39d-899f-4e83-a0d9-2d80ca5650a3",
+    "name": "Linus_Georgien1_Feb2022.gpx",
+    "date": "2022-02",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-03T17:59:34.988Z",
+    "original_file": "data/gpx/original/2022-02_linus-georgien1-feb2022_45062e.gpx",
+    "simplified_file": "data/gpx/simplified/2022-02_linus-georgien1-feb2022_45062e.gpx",
+    "distance_km": 1334.8,
+    "elevation_gain_m": 18028,
+    "countries": [
+      "BA",
+      "HR",
+      "ME",
+      "MK",
+      "SI",
+      "XK"
+    ],
+    "points": 260237,
+    "simplified_points": 1990
   }
 ]
