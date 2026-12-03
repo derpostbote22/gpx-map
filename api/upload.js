@@ -1,14 +1,17 @@
 'use strict';
 
 const crypto = require('crypto');
+const zlib = require('zlib');
 const { requireUser } = require('../lib/auth');
 const { getUsers } = require('../lib/users');
 const { getRepoConfig, getFile, commitFiles } = require('../lib/github');
 const { normalizeDate } = require('../lib/dates');
 const gpx = require('../lib/gpx');
 
-// Vercel caps the request body at ~4.5 MB. GPX is text, so this is plenty.
-const MAX_TEXT_LENGTH = 4 * 1000 * 1000;
+// The browser gzips the GPX before sending, so the request body stays under
+// Vercel's ~4.5 MB limit while much larger originals are accepted. This caps the
+// decompressed GPX text (also guards against decompression bombs).
+const MAX_TEXT_LENGTH = 100 * 1000 * 1000;
 
 /** Shape tolerance (metres) for the simplified geometry drawn on the map. */
 function getSimplifyMeters() {
@@ -48,15 +51,28 @@ module.exports = async (req, res) => {
   }
 
   const body = req.body || {};
-  const gpxText = body.gpxText;
   const originalName = String(body.originalName || 'track.gpx');
   const normalized = normalizeDate(body.date);
+
+  // Accept either a gzipped payload (base64) or plain GPX text.
+  let gpxText = body.gpxText;
+  if (!gpxText && body.gpxGzip) {
+    try {
+      gpxText = zlib
+        .gunzipSync(Buffer.from(String(body.gpxGzip), 'base64'), {
+          maxOutputLength: MAX_TEXT_LENGTH,
+        })
+        .toString('utf8');
+    } catch {
+      return res.status(400).json({ error: 'Could not read the uploaded GPX file.' });
+    }
+  }
 
   if (!gpxText || typeof gpxText !== 'string') {
     return res.status(400).json({ error: 'No GPX file received.' });
   }
   if (gpxText.length > MAX_TEXT_LENGTH) {
-    return res.status(413).json({ error: 'The GPX file is too large (max ~4 MB).' });
+    return res.status(413).json({ error: 'The GPX file is too large (max ~25 MB).' });
   }
   if (!/<gpx[\s>]/i.test(gpxText)) {
     return res.status(400).json({ error: 'That does not look like a valid GPX file.' });

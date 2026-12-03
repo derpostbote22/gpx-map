@@ -8,6 +8,26 @@ const MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
+// Vercel caps the request body at ~4.5 MB, so the GPX is gzipped before it is
+// sent. This is a sanity cap on the original (uncompressed) file size; the real
+// gate is the compressed payload size below.
+const MAX_RAW_BYTES = 100 * 1000 * 1000;
+// Kept under Vercel's ~4.5 MB request-body limit (4,718,592 bytes), with room
+// for the surrounding JSON.
+const MAX_BODY_BASE64 = 4_400_000;
+
+/** Gzips text and returns it base64-encoded, so uploads stay small. */
+async function gzipToBase64(text) {
+  const stream = new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'));
+  const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+  let binary = '';
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
 export function renderUpload(container, callbacks) {
   const { onUploaded, onSessionExpired } = callbacks;
 
@@ -73,8 +93,8 @@ export function renderUpload(container, callbacks) {
       status.textContent = 'Please enter a valid year.';
       return;
     }
-    if (file.size > 4_000_000) {
-      status.textContent = 'That file is larger than 4 MB.';
+    if (file.size > MAX_RAW_BYTES) {
+      status.textContent = 'That file is larger than 100 MB.';
       return;
     }
 
@@ -85,7 +105,24 @@ export function renderUpload(container, callbacks) {
 
     try {
       const gpxText = await file.text();
-      const data = await api.upload({ gpxText, originalName: file.name, date, users: owners });
+      let payload;
+
+      if (typeof CompressionStream !== 'undefined') {
+        const gpxGzip = await gzipToBase64(gpxText);
+        if (gpxGzip.length > MAX_BODY_BASE64) {
+          status.textContent = 'That GPX file is too large to upload.';
+          return;
+        }
+        payload = { gpxGzip, originalName: file.name, date, users: owners };
+      } else {
+        if (gpxText.length > MAX_BODY_BASE64) {
+          status.textContent = 'This browser cannot compress the file and it is too large.';
+          return;
+        }
+        payload = { gpxText, originalName: file.name, date, users: owners };
+      }
+
+      const data = await api.upload(payload);
       status.textContent = '';
       toast('GPX uploaded', 'success');
       form.reset();
