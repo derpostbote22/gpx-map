@@ -682,5 +682,26 @@
     ],
     "points": 1469,
     "simplified_points": 101
+  },
+  {
+    "id": "f4ec712c-297e-4a13-ba2b-146fab9ddf08",
+    "name": "Jacob_Poland_2016.gpx",
+    "date": "2016-07",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:28:41.743Z",
+    "original_file": "data/gpx/original/2016-07_jacob-poland-2016_2874ba.gpx",
+    "simplified_file": "data/gpx/simplified/2016-07_jacob-poland-2016_2874ba.gpx",
+    "distance_km": 826.1,
+    "elevation_gain_m": 6575,
+    "countries": [
+      "LT",
+      "PL"
+    ],
+    "points": 14769,
+    "simplified_points": 939
   }
 ]
