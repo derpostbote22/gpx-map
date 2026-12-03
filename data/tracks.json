@@ -336,5 +336,26 @@
     ],
     "points": 1804,
     "simplified_points": 106
+  },
+  {
+    "id": "170fa487-46ac-4bb6-81cf-aba0a99d9777",
+    "name": "jacob_dresden_prag_aug2021.gpx",
+    "date": "2021-08",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:17:44.355Z",
+    "original_file": "data/gpx/original/2021-08_jacob-dresden-prag-aug2021_87ec95.gpx",
+    "simplified_file": "data/gpx/simplified/2021-08_jacob-dresden-prag-aug2021_87ec95.gpx",
+    "distance_km": 181.1,
+    "elevation_gain_m": 1260,
+    "countries": [
+      "CZ",
+      "DE"
+    ],
+    "points": 3685,
+    "simplified_points": 240
   }
 ]
