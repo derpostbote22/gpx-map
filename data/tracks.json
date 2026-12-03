@@ -1050,5 +1050,27 @@
     ],
     "points": 11025,
     "simplified_points": 68
+  },
+  {
+    "id": "2489e5d6-6440-4ef7-b005-73497794bb7c",
+    "name": "Linus_Tajikistan_Kyrgyzstan_2022.gpx",
+    "date": "2022-06",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-03T17:46:12.909Z",
+    "original_file": "data/gpx/original/2022-06_linus-tajikistan-kyrgyzstan-2022_3880da.gpx",
+    "simplified_file": "data/gpx/simplified/2022-06_linus-tajikistan-kyrgyzstan-2022_3880da.gpx",
+    "distance_km": 731.7,
+    "elevation_gain_m": 6992,
+    "countries": [
+      "KG",
+      "TJ",
+      "UZ"
+    ],
+    "points": 85520,
+    "simplified_points": 584
   }
 ]
