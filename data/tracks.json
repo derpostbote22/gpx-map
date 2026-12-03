@@ -122,5 +122,32 @@
     ],
     "points": 4288,
     "simplified_points": 377
+  },
+  {
+    "id": "d91c7b95-8b65-4ab2-b31b-4b8f6bddba6a",
+    "name": "Alle_salzburg-monfalcone_Jun2014.gpx",
+    "date": "2014-06",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "matthias",
+      "daniela",
+      "jacob",
+      "linus",
+      "theo",
+      "bela",
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-03T17:09:17.307Z",
+    "original_file": "data/gpx/original/2014-06_alle-salzburg-monfalcone-jun2014_cc61a7.gpx",
+    "simplified_file": "data/gpx/simplified/2014-06_alle-salzburg-monfalcone-jun2014_cc61a7.gpx",
+    "distance_km": 380.2,
+    "elevation_gain_m": 6152,
+    "countries": [
+      "AT",
+      "IT"
+    ],
+    "points": 11596,
+    "simplified_points": 615
   }
 ]
