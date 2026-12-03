@@ -274,5 +274,26 @@
     "countries": [],
     "points": 3774,
     "simplified_points": 210
+  },
+  {
+    "id": "bb463e9c-ae08-4c23-a944-31aad35aa408",
+    "name": "Jacob_Slovenia_Sep2022.gpx",
+    "date": "2022-09",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:16:29.182Z",
+    "original_file": "data/gpx/original/2022-09_jacob-slovenia-sep2022_dc593a.gpx",
+    "simplified_file": "data/gpx/simplified/2022-09_jacob-slovenia-sep2022_dc593a.gpx",
+    "distance_km": 177.1,
+    "elevation_gain_m": 3654,
+    "countries": [
+      "HR",
+      "SI"
+    ],
+    "points": 5965,
+    "simplified_points": 336
   }
 ]
