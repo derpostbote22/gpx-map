@@ -1030,5 +1030,25 @@
     ],
     "points": 48805,
     "simplified_points": 449
+  },
+  {
+    "id": "ad353a7e-fdad-4758-b4ce-575a49742576",
+    "name": "Linus_Spreewald_May2025.gpx",
+    "date": "2025-05",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-03T17:45:46.414Z",
+    "original_file": "data/gpx/original/2025-05_linus-spreewald-may2025_9f0ccf.gpx",
+    "simplified_file": "data/gpx/simplified/2025-05_linus-spreewald-may2025_9f0ccf.gpx",
+    "distance_km": 52.9,
+    "elevation_gain_m": 213,
+    "countries": [
+      "DE"
+    ],
+    "points": 11025,
+    "simplified_points": 68
   }
 ]
