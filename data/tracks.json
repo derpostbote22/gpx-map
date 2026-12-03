@@ -216,5 +216,25 @@
     ],
     "points": 2709,
     "simplified_points": 161
+  },
+  {
+    "id": "1a0e116f-bd18-41a3-958c-dc3f7c9ceba4",
+    "name": "Jacob_Croatia_Nov2022.gpx",
+    "date": "2022-11",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:12:17.129Z",
+    "original_file": "data/gpx/original/2022-11_jacob-croatia-nov2022_65aabe.gpx",
+    "simplified_file": "data/gpx/simplified/2022-11_jacob-croatia-nov2022_65aabe.gpx",
+    "distance_km": 54.4,
+    "elevation_gain_m": 1230,
+    "countries": [
+      "HR"
+    ],
+    "points": 1688,
+    "simplified_points": 85
   }
 ]
