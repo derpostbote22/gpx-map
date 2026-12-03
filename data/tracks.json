@@ -808,5 +808,25 @@
     ],
     "points": 4372,
     "simplified_points": 122
+  },
+  {
+    "id": "826c67dc-4427-4f01-9b8b-d980004dfa14",
+    "name": "Jacob_Turkey3_Nov2026.gpx",
+    "date": "2026-12",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:39:34.297Z",
+    "original_file": "data/gpx/original/2026-12_jacob-turkey3-nov2026_1624ea.gpx",
+    "simplified_file": "data/gpx/simplified/2026-12_jacob-turkey3-nov2026_1624ea.gpx",
+    "distance_km": 294.3,
+    "elevation_gain_m": 5019,
+    "countries": [
+      "TR"
+    ],
+    "points": 14946,
+    "simplified_points": 488
   }
 ]
