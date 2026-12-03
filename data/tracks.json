@@ -149,5 +149,32 @@
     ],
     "points": 11596,
     "simplified_points": 615
+  },
+  {
+    "id": "32de8e8f-5295-4d60-b697-b7a8a7fad7e4",
+    "name": "Alle-tschechei_Jun2015.gpx",
+    "date": "2015-06",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "matthias",
+      "daniela",
+      "jacob",
+      "linus",
+      "theo",
+      "bela",
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-03T17:09:49.469Z",
+    "original_file": "data/gpx/original/2015-06_alle-tschechei-jun2015_0bb850.gpx",
+    "simplified_file": "data/gpx/simplified/2015-06_alle-tschechei-jun2015_0bb850.gpx",
+    "distance_km": 402.3,
+    "elevation_gain_m": 5542,
+    "countries": [
+      "CZ",
+      "PL"
+    ],
+    "points": 9136,
+    "simplified_points": 643
   }
 ]
