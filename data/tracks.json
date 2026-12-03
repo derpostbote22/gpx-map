@@ -930,5 +930,25 @@
     ],
     "points": 63408,
     "simplified_points": 534
+  },
+  {
+    "id": "a6a33e59-f919-46d7-ae30-a921f3efbc87",
+    "name": "Linus_Copenhagen1_Apr2026.gpx",
+    "date": "2026-04",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-03T17:43:18.132Z",
+    "original_file": "data/gpx/original/2026-04_linus-copenhagen1-apr2026_a5cf81.gpx",
+    "simplified_file": "data/gpx/simplified/2026-04_linus-copenhagen1-apr2026_a5cf81.gpx",
+    "distance_km": 215.4,
+    "elevation_gain_m": 1070,
+    "countries": [
+      "DE"
+    ],
+    "points": 34318,
+    "simplified_points": 223
   }
 ]
