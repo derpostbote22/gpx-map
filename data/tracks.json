@@ -1437,5 +1437,26 @@
     ],
     "points": 292342,
     "simplified_points": 1868
+  },
+  {
+    "id": "89787bd1-5f7b-4108-99e5-559664a99fa4",
+    "name": "Linus_Georgien3_Apr2022.gpx",
+    "date": "2022-04",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-03T18:00:44.491Z",
+    "original_file": "data/gpx/original/2022-04_linus-georgien3-apr2022_f1c03b.gpx",
+    "simplified_file": "data/gpx/simplified/2022-04_linus-georgien3-apr2022_f1c03b.gpx",
+    "distance_km": 1583.7,
+    "elevation_gain_m": 17470,
+    "countries": [
+      "GE",
+      "TR"
+    ],
+    "points": 265239,
+    "simplified_points": 1843
   }
 ]
