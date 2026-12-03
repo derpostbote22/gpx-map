@@ -1304,5 +1304,26 @@
     ],
     "points": 656,
     "simplified_points": 492
+  },
+  {
+    "id": "8dbcf44f-a731-4409-ad22-92cdcbf8535f",
+    "name": "Theo_Bela_Mazatlan_to_Guadalajara_Sep2025.gpx",
+    "date": "2025-09",
+    "date_precision": "month",
+    "uploaded_by": "theo",
+    "users": [
+      "theo",
+      "bela"
+    ],
+    "uploaded_at": "2026-12-03T17:52:43.575Z",
+    "original_file": "data/gpx/original/2025-09_theo-bela-mazatlan-to-guadalajara-sep2025_cea163.gpx",
+    "simplified_file": "data/gpx/simplified/2025-09_theo-bela-mazatlan-to-guadalajara-sep2025_cea163.gpx",
+    "distance_km": 576.4,
+    "elevation_gain_m": 0,
+    "countries": [
+      "MX"
+    ],
+    "points": 309,
+    "simplified_points": 232
   }
 ]
