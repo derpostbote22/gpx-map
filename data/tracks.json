@@ -378,5 +378,27 @@
     ],
     "points": 19541,
     "simplified_points": 1557
+  },
+  {
+    "id": "79ffcdc3-b6ef-456e-bff5-6c56167506db",
+    "name": "Jacob_Fuessen_Jul2017.gpx",
+    "date": "2017-07",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:18:39.480Z",
+    "original_file": "data/gpx/original/2017-07_jacob-fuessen-jul2017_738f2f.gpx",
+    "simplified_file": "data/gpx/simplified/2017-07_jacob-fuessen-jul2017_738f2f.gpx",
+    "distance_km": 724,
+    "elevation_gain_m": 5870,
+    "countries": [
+      "AT",
+      "DE",
+      "IT"
+    ],
+    "points": 11830,
+    "simplified_points": 1005
   }
 ]
