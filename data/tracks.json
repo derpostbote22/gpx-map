@@ -176,5 +176,25 @@
     ],
     "points": 9136,
     "simplified_points": 643
+  },
+  {
+    "id": "2b4f7235-6899-413f-85f4-f5b1a6dc4229",
+    "name": "jacob_brighton_Oct2023.gpx",
+    "date": "2023-10",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:10:22.177Z",
+    "original_file": "data/gpx/original/2023-10_jacob-brighton-oct2023_ad7200.gpx",
+    "simplified_file": "data/gpx/simplified/2023-10_jacob-brighton-oct2023_ad7200.gpx",
+    "distance_km": 80.7,
+    "elevation_gain_m": 917,
+    "countries": [
+      "GB"
+    ],
+    "points": 2099,
+    "simplified_points": 125
   }
 ]
