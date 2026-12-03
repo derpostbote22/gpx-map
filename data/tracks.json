@@ -316,5 +316,25 @@
     ],
     "points": 11050,
     "simplified_points": 924
+  },
+  {
+    "id": "de322364-013a-416b-b45e-443154028e5a",
+    "name": "jacob_dover_whistable_Mar2023.gpx",
+    "date": "2023-03",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:17:12.625Z",
+    "original_file": "data/gpx/original/2023-03_jacob-dover-whistable-mar2023_4be1b6.gpx",
+    "simplified_file": "data/gpx/simplified/2023-03_jacob-dover-whistable-mar2023_4be1b6.gpx",
+    "distance_km": 76.5,
+    "elevation_gain_m": 675,
+    "countries": [
+      "GB"
+    ],
+    "points": 1804,
+    "simplified_points": 106
   }
 ]
