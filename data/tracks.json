@@ -295,5 +295,26 @@
     ],
     "points": 5965,
     "simplified_points": 336
+  },
+  {
+    "id": "db318a0e-071e-43f2-985c-fd6c25382ae6",
+    "name": "Jacob_Donau_Sep2020.gpx",
+    "date": "2020-09",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:16:47.508Z",
+    "original_file": "data/gpx/original/2020-09_jacob-donau-sep2020_27e1ea.gpx",
+    "simplified_file": "data/gpx/simplified/2020-09_jacob-donau-sep2020_27e1ea.gpx",
+    "distance_km": 676.8,
+    "elevation_gain_m": 4460,
+    "countries": [
+      "AT",
+      "DE"
+    ],
+    "points": 11050,
+    "simplified_points": 924
   }
 ]
