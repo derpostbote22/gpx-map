@@ -1174,5 +1174,27 @@
     ],
     "points": 2651,
     "simplified_points": 43
+  },
+  {
+    "id": "4ecbf8dc-f88d-48dd-9f72-eb64be355124",
+    "name": "Quentin_Jerewan_Georgien_Jul2025.gpx",
+    "date": "2025-07",
+    "date_precision": "month",
+    "uploaded_by": "quentin",
+    "users": [
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-03T17:49:16.536Z",
+    "original_file": "data/gpx/original/2025-07_quentin-jerewan-georgien-jul2025_ce3c56.gpx",
+    "simplified_file": "data/gpx/simplified/2025-07_quentin-jerewan-georgien-jul2025_ce3c56.gpx",
+    "distance_km": 455.6,
+    "elevation_gain_m": 5243,
+    "countries": [
+      "AM",
+      "GE",
+      "TR"
+    ],
+    "points": 81266,
+    "simplified_points": 435
   }
 ]
