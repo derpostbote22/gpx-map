@@ -642,5 +642,25 @@
     ],
     "points": 829,
     "simplified_points": 36
+  },
+  {
+    "id": "cd4541bb-7f69-4bff-b70e-8236ef3d08d8",
+    "name": "jacob_aachen_liege.gpx",
+    "date": "2022-11",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:27:10.984Z",
+    "original_file": "data/gpx/original/2022-11_jacob-aachen-liege_1e6b35.gpx",
+    "simplified_file": "data/gpx/simplified/2022-11_jacob-aachen-liege_1e6b35.gpx",
+    "distance_km": 50.5,
+    "elevation_gain_m": 614,
+    "countries": [
+      "BE"
+    ],
+    "points": 1292,
+    "simplified_points": 92
   }
 ]
