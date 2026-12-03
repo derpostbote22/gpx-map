@@ -1502,5 +1502,27 @@
     ],
     "points": 324846,
     "simplified_points": 1591
+  },
+  {
+    "id": "03dd3e11-6ef9-4ec0-862f-70f229ee3cf7",
+    "name": "Daniela_Matthias_norden_Jun2026.gpx",
+    "date": "2026-06",
+    "date_precision": "month",
+    "uploaded_by": "matthias",
+    "users": [
+      "matthias",
+      "daniela"
+    ],
+    "uploaded_at": "2026-12-03T18:03:48.746Z",
+    "original_file": "data/gpx/original/2026-06_daniela-matthias-norden-jun2026_d95e7c.gpx",
+    "simplified_file": "data/gpx/simplified/2026-06_daniela-matthias-norden-jun2026_d95e7c.gpx",
+    "distance_km": 257.5,
+    "elevation_gain_m": 1869,
+    "countries": [
+      "FI",
+      "SE"
+    ],
+    "points": 3231,
+    "simplified_points": 256
   }
 ]
