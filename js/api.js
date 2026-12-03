@@ -36,3 +36,27 @@ export async function upload(payload) {
   if (!res.ok) throw new Error(data.error || 'Upload failed.');
   return data;
 }
+
+async function authedPost(url, payload, fallbackMessage) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (state.token) headers.Authorization = `Bearer ${state.token}`;
+
+  const res = await fetch(url, { method: 'POST', headers, body: JSON.stringify(payload) });
+  const data = await res.json().catch(() => ({}));
+
+  if (res.status === 401) {
+    const err = new Error(data.error || 'Session expired.');
+    err.unauthorized = true;
+    throw err;
+  }
+  if (!res.ok) throw new Error(data.error || fallbackMessage);
+  return data;
+}
+
+export function editRide(id, date, users) {
+  return authedPost('/api/edit', { id, date, users }, 'Could not update the ride.');
+}
+
+export function deleteRide(id) {
+  return authedPost('/api/delete', { id }, 'Could not delete the ride.');
+}

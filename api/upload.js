@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const { requireUser } = require('../lib/auth');
 const { getUsers } = require('../lib/users');
 const { getRepoConfig, getFile, commitFiles } = require('../lib/github');
+const { normalizeDate } = require('../lib/dates');
 const gpx = require('../lib/gpx');
 
 // Vercel caps the request body at ~4.5 MB. GPX is text, so this is plenty.
@@ -17,25 +18,6 @@ function getSimplifyMeters() {
 
 /** Spacing (km) at which the track is sampled for country detection. */
 const COUNTRY_SAMPLE_KM = 10;
-
-/**
- * Accepts "2021" or "2021-07". No month -> June (06), as requested, while
- * remembering that the month was not explicit so the UI can show just "2021".
- */
-function normalizeDate(input) {
-  if (typeof input !== 'string') return null;
-  const match = input.trim().match(/^(\d{4})(?:-(\d{1,2}))?$/);
-  if (!match) return null;
-  const year = parseInt(match[1], 10);
-  if (year < 1900 || year > 2100) return null;
-  const hasMonth = Boolean(match[2]);
-  const month = hasMonth ? parseInt(match[2], 10) : 6;
-  if (month < 1 || month > 12) return null;
-  return {
-    date: `${year}-${String(month).padStart(2, '0')}`,
-    precision: hasMonth ? 'month' : 'year',
-  };
-}
 
 function slugify(value) {
   const slug = String(value)

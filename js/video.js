@@ -5,7 +5,7 @@ import {
   drawVideoFrame,
   mainMapAspect,
 } from './render.js';
-import { formatDate, toast } from './ui.js';
+import { formatDate } from './ui.js';
 
 const WIDTH = 1280;
 const HEIGHT = Math.round(WIDTH / mainMapAspect());
@@ -35,26 +35,45 @@ function pickMimeType() {
   return '';
 }
 
-/** Sorts rides by date and computes cumulative distances along each track. */
+/**
+ * Sorts rides by date and computes cumulative distances along each track, then
+ * groups them by month. Rides in the same month animate together; different
+ * months play strictly one after another.
+ */
 function buildTimeline(loaded) {
   const sorted = [...loaded].sort((a, b) =>
     String(a.track.date || '').localeCompare(String(b.track.date || ''))
   );
 
-  let total = 0;
-  const segments = sorted.map(({ track, points }) => {
+  const rides = sorted.map(({ track, points }) => {
     const cum = [0];
     let d = 0;
     for (let i = 1; i < points.length; i++) {
       d += distKm(points[i - 1][0], points[i - 1][1], points[i][0], points[i][1]);
       cum.push(d);
     }
-    const segment = { track, points, cum, dist: d, start: total };
-    total += d;
-    return segment;
+    return { track, points, cum, dist: d };
   });
 
-  return { segments, total };
+  const groups = [];
+  let current = null;
+  for (const ride of rides) {
+    const key = ride.track.date || 'unknown';
+    if (!current || current.key !== key) {
+      current = { key, precision: ride.track.date_precision, rides: [], total: 0, start: 0 };
+      groups.push(current);
+    }
+    current.rides.push(ride);
+    current.total += ride.dist;
+  }
+
+  let total = 0;
+  for (const group of groups) {
+    group.start = total;
+    total += group.total;
+  }
+
+  return { groups, total };
 }
 
 /** Points of a track drawn up to `localKm` along it. */
@@ -70,24 +89,32 @@ function partialPoints(points, cum, localKm) {
   return out;
 }
 
-function revealAt(segments, targetKm) {
+function revealAt(timeline, targetKm) {
   const items = [];
-  let latest = null;
+  let label = null;
 
-  for (const segment of segments) {
-    if (targetKm >= segment.start + segment.dist) {
-      items.push({ track: segment.track, points: segment.points });
-      latest = segment.track;
-    } else if (targetKm > segment.start) {
-      const local = targetKm - segment.start;
-      items.push({ track: segment.track, points: partialPoints(segment.points, segment.cum, local) });
+  for (const group of timeline.groups) {
+    if (targetKm >= group.start + group.total) {
+      for (const ride of group.rides) {
+        items.push({ track: ride.track, points: ride.points });
+      }
+      label = formatDate(group.key, group.precision);
+    } else if (targetKm > group.start) {
+      const fraction = group.total > 0 ? (targetKm - group.start) / group.total : 1;
+      for (const ride of group.rides) {
+        items.push({
+          track: ride.track,
+          points: partialPoints(ride.points, ride.cum, ride.dist * fraction),
+        });
+      }
+      label = formatDate(group.key, group.precision);
       break;
     } else {
       break;
     }
   }
 
-  return { items, latest };
+  return { items, label };
 }
 
 export function initVideo() {
@@ -115,10 +142,10 @@ export function initVideo() {
 
   function drawStatic() {
     if (!background || !timeline) return;
-    const { items, latest } = revealAt(timeline.segments, 0);
+    const { items, label } = revealAt(timeline, 0);
     drawVideoFrame(ctx, background, project, {
       loaded: items,
-      dateLabel: latest ? formatDate(latest.date, latest.date_precision) : '—',
+      dateLabel: label || '—',
       distanceKm: 0,
       progress: 0,
     });
@@ -172,7 +199,7 @@ export function initVideo() {
 
   async function play() {
     if (recording || !timeline) return;
-    if (!timeline.segments.length || timeline.total <= 0) {
+    if (!timeline.groups.length || timeline.total <= 0) {
       status.textContent = 'No rides to animate yet.';
       return;
     }
@@ -211,10 +238,10 @@ export function initVideo() {
     function frame(now) {
       const t = Math.min(1, (now - start) / duration);
       const target = timeline.total * t;
-      const { items, latest } = revealAt(timeline.segments, target);
+      const { items, label } = revealAt(timeline, target);
       drawVideoFrame(ctx, background, project, {
         loaded: items,
-        dateLabel: latest ? formatDate(latest.date, latest.date_precision) : '—',
+        dateLabel: label || '—',
         distanceKm: target,
         progress: t,
       });

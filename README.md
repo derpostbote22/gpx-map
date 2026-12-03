@@ -187,8 +187,23 @@ tracks, the zoomed Europe inset, a title and a legend. Tick **Include
 leaderboard** to add the standings, then **Download PNG**.
 - **🎬 Video** records a time-lapse with the browser's `MediaRecorder`. Rides
   appear in date order as distance is revealed at the chosen **pace
-  (km/week)**; the date label moves forward as rides come up. Press **Play &
-  record**, watch it, then **Download video** (WebM).
+  (km/week)**; the date label moves forward as rides come up. Rides from the
+  **same month animate together**, while different months always play one after
+  the other. Press **Play & record**, watch it, then **Download video** (WebM).
+
+---
+
+## Editing & deleting rides
+
+When logged in, each entry in the sidebar's **Rides** list has:
+
+- **✎** — edit the date (year / optional month) and which members the ride is
+  attributed to.
+- **🗑** — delete the ride. This removes the entry **and both GPX files**
+  (original and simplified) from the repository in a single commit.
+
+Any logged-in member can edit or delete any ride. Both actions commit straight
+to GitHub, so they are reversible via the repository's history if needed.
 
 ---
 

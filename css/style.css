@@ -178,13 +178,14 @@ button.secondary:hover { background: #f0f0f0; }
 .ride {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 8px;
   padding: 7px 0;
   border-bottom: 1px solid var(--border);
   font-size: 13px;
 }
 .ride:last-child { border-bottom: none; }
-.ride .ride-main { min-width: 0; }
+.ride .ride-main { min-width: 0; flex: 1; }
 .ride .ride-name {
   font-weight: 600;
   white-space: nowrap;
@@ -192,8 +193,19 @@ button.secondary:hover { background: #f0f0f0; }
   text-overflow: ellipsis;
 }
 .ride .ride-meta { color: var(--muted); font-size: 12px; }
-.ride a { color: var(--primary); text-decoration: none; white-space: nowrap; }
-.ride a:hover { text-decoration: underline; }
+.ride-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.ride-actions a { color: var(--primary); text-decoration: none; font-size: 15px; }
+.ride-actions a:hover { text-decoration: underline; }
+.link-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 6px;
+  line-height: 1;
+}
+.link-btn:hover { background: #eceef2; }
 
 /* ---- Leaderboard modal ---- */
 .modal {
@@ -216,6 +228,7 @@ button.secondary:hover { background: #f0f0f0; }
   padding: 20px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
 }
+.modal-card.modal-small { width: min(460px, 100%); }
 .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .modal-header h2 { margin: 0; font-size: 20px; }
 

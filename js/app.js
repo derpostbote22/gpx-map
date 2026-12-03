@@ -7,8 +7,8 @@ import { initMap, renderMap } from './map.js';
 import { renderLeaderboard } from './leaderboard.js';
 import { initSnapshot } from './snapshot.js';
 import { initVideo } from './video.js';
-import { rawUrl } from './repo.js';
-import { toast, escapeHtml, formatDate } from './ui.js';
+import { initRides, renderRides } from './rides.js';
+import { toast, escapeHtml } from './ui.js';
 
 const authSection = document.getElementById('auth-section');
 const uploadSection = document.getElementById('upload-section');
@@ -31,35 +31,6 @@ function renderLegend() {
   legendEl.innerHTML = rows.join('');
 }
 
-function renderRides() {
-  if (!state.tracks.length) {
-    ridesEl.innerHTML = '<p class="muted">No rides yet.</p>';
-    return;
-  }
-
-  const sorted = [...state.tracks].sort((a, b) =>
-    String(b.date || '').localeCompare(String(a.date || ''))
-  );
-
-  ridesEl.innerHTML = sorted
-    .map((track) => {
-      const owners = (track.users || [])
-        .map((username) => (USERS.find((u) => u.username === username) || {}).name || username)
-        .join(', ');
-      const url = rawUrl(track.original_file || track.file);
-      const km = track.distance_km != null ? `${Number(track.distance_km).toLocaleString()} km` : '';
-      return `
-        <div class="ride">
-          <div class="ride-main">
-            <div class="ride-name" title="${escapeHtml(track.name || '')}">${escapeHtml(track.name || 'track')}</div>
-            <div class="ride-meta">${escapeHtml(formatDate(track.date, track.date_precision))}${km ? ' · ' + km : ''}<br>${escapeHtml(owners)}</div>
-          </div>
-          ${url ? `<a href="${url}" download>original</a>` : ''}
-        </div>`;
-    })
-    .join('');
-}
-
 function renderPanels() {
   renderAuth(authSection, () => {
     renderPanels();
@@ -79,7 +50,10 @@ function renderPanels() {
   });
 
   renderLegend();
-  renderRides();
+  renderRides(ridesEl, () => {
+    renderPanels();
+    draw();
+  });
 }
 
 async function draw() {
@@ -156,5 +130,6 @@ setupMenu();
 setupLeaderboard();
 initSnapshot();
 initVideo();
+initRides();
 renderPanels();
 loadTracks();
