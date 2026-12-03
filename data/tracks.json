@@ -96,5 +96,31 @@
     ],
     "points": 2425,
     "simplified_points": 192
+  },
+  {
+    "id": "ed3d9a2c-985a-4cfa-aad5-91ebf3b2c5f1",
+    "name": "Alle_Radfernweg Berlin-Usedom_2015.gpx",
+    "date": "2012-06",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "matthias",
+      "daniela",
+      "jacob",
+      "linus",
+      "theo",
+      "bela",
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-03T17:08:45.740Z",
+    "original_file": "data/gpx/original/2012-06_alle-radfernweg-berlin-usedom-2015_45b49d.gpx",
+    "simplified_file": "data/gpx/simplified/2012-06_alle-radfernweg-berlin-usedom-2015_45b49d.gpx",
+    "distance_km": 300.8,
+    "elevation_gain_m": 2161,
+    "countries": [
+      "DE"
+    ],
+    "points": 4288,
+    "simplified_points": 377
   }
 ]
