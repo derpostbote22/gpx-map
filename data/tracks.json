@@ -541,5 +541,25 @@
     ],
     "points": 1106,
     "simplified_points": 66
+  },
+  {
+    "id": "65173826-6f73-4c1e-b4ec-5afecd59f0ec",
+    "name": "jacob_mannheim_heilbronn_apr2020.gpx",
+    "date": "2020-04",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:23:09.155Z",
+    "original_file": "data/gpx/original/2020-04_jacob-mannheim-heilbronn-apr2020_8e6516.gpx",
+    "simplified_file": "data/gpx/simplified/2020-04_jacob-mannheim-heilbronn-apr2020_8e6516.gpx",
+    "distance_km": 116.5,
+    "elevation_gain_m": 889,
+    "countries": [
+      "DE"
+    ],
+    "points": 2596,
+    "simplified_points": 165
   }
 ]
