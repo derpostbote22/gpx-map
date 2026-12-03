@@ -236,5 +236,25 @@
     ],
     "points": 1688,
     "simplified_points": 85
+  },
+  {
+    "id": "2548d1e3-96c6-4237-a515-828082dfd9ab",
+    "name": "Jacob_Chelmsford_Jul2026.gpx",
+    "date": "2026-06",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:15:29.812Z",
+    "original_file": "data/gpx/original/2026-06_jacob-chelmsford-jul2026_24e1e5.gpx",
+    "simplified_file": "data/gpx/simplified/2026-06_jacob-chelmsford-jul2026_24e1e5.gpx",
+    "distance_km": 61.8,
+    "elevation_gain_m": 106,
+    "countries": [
+      "GB"
+    ],
+    "points": 9,
+    "simplified_points": 8
   }
 ]
