@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "616692e0-d26c-415c-8046-6be6292e469b",
+    "name": "jacob_bolton_marple bridge_Apr2018.gpx",
+    "date": "2018-04",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:06:42.145Z",
+    "original_file": "data/gpx/original/2018-04_jacob-bolton-marple-bridge-apr2018_b50bfe.gpx",
+    "simplified_file": "data/gpx/simplified/2018-04_jacob-bolton-marple-bridge-apr2018_b50bfe.gpx",
+    "distance_km": 43.2,
+    "elevation_gain_m": 442,
+    "countries": [
+      "GB"
+    ],
+    "points": 1245,
+    "simplified_points": 70
+  }
+]
