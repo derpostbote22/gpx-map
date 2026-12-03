@@ -440,5 +440,25 @@
     ],
     "points": 3814,
     "simplified_points": 264
+  },
+  {
+    "id": "5f6cec5a-ae25-4811-a597-508205db8458",
+    "name": "Jacob_Hastings_May2026.gpx",
+    "date": "2026-05",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:19:55.617Z",
+    "original_file": "data/gpx/original/2026-05_jacob-hastings-may2026_97db88.gpx",
+    "simplified_file": "data/gpx/simplified/2026-05_jacob-hastings-may2026_97db88.gpx",
+    "distance_km": 124,
+    "elevation_gain_m": 1794,
+    "countries": [
+      "GB"
+    ],
+    "points": 7234,
+    "simplified_points": 190
   }
 ]
