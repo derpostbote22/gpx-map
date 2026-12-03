@@ -848,5 +848,25 @@
     ],
     "points": 122250,
     "simplified_points": 1147
+  },
+  {
+    "id": "ad440a1e-f637-49f9-8c2d-a96a535873aa",
+    "name": "Jacob_wayofroses_sep2026.gpx",
+    "date": "2026-09",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:40:36.071Z",
+    "original_file": "data/gpx/original/2026-09_jacob-wayofroses-sep2026_2ce530.gpx",
+    "simplified_file": "data/gpx/simplified/2026-09_jacob-wayofroses-sep2026_2ce530.gpx",
+    "distance_km": 119.2,
+    "elevation_gain_m": 1472,
+    "countries": [
+      "GB"
+    ],
+    "points": 28343,
+    "simplified_points": 193
   }
 ]
