@@ -1217,5 +1217,26 @@
     ],
     "points": 66592,
     "simplified_points": 348
+  },
+  {
+    "id": "613473df-787e-4173-84f0-6f4dc0c139fb",
+    "name": "Quentin_Tbilisi_Jun2025.gpx",
+    "date": "2025-06",
+    "date_precision": "month",
+    "uploaded_by": "quentin",
+    "users": [
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-03T17:50:06.940Z",
+    "original_file": "data/gpx/original/2025-06_quentin-tbilisi-jun2025_f8d38d.gpx",
+    "simplified_file": "data/gpx/simplified/2025-06_quentin-tbilisi-jun2025_f8d38d.gpx",
+    "distance_km": 283.7,
+    "elevation_gain_m": 4226,
+    "countries": [
+      "AM",
+      "GE"
+    ],
+    "points": 66592,
+    "simplified_points": 348
   }
 ]
