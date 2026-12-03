@@ -1093,5 +1093,25 @@
     ],
     "points": 355091,
     "simplified_points": 2603
+  },
+  {
+    "id": "b969b3a5-01da-4898-a400-346cc4192940",
+    "name": "Quentin_Ankara_Istanbul_Dec2025.gpx",
+    "date": "2025-12",
+    "date_precision": "month",
+    "uploaded_by": "quentin",
+    "users": [
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-03T17:47:55.429Z",
+    "original_file": "data/gpx/original/2025-12_quentin-ankara-istanbul-dec2025_c6ced1.gpx",
+    "simplified_file": "data/gpx/simplified/2025-12_quentin-ankara-istanbul-dec2025_c6ced1.gpx",
+    "distance_km": 535.1,
+    "elevation_gain_m": 5203,
+    "countries": [
+      "TR"
+    ],
+    "points": 102139,
+    "simplified_points": 503
   }
 ]
