@@ -1480,5 +1480,27 @@
     ],
     "points": 197293,
     "simplified_points": 416
+  },
+  {
+    "id": "4678d483-7b8a-46a0-b2b1-da6e5d65cc6e",
+    "name": "Linus_Kazakh2_Jun2022.gpx",
+    "date": "2022-06",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-03T18:02:45.581Z",
+    "original_file": "data/gpx/original/2022-06_linus-kazakh2-jun2022_7ebdc0.gpx",
+    "simplified_file": "data/gpx/simplified/2022-06_linus-kazakh2-jun2022_7ebdc0.gpx",
+    "distance_km": 1886.3,
+    "elevation_gain_m": 19985,
+    "countries": [
+      "AF",
+      "TJ",
+      "UZ"
+    ],
+    "points": 324846,
+    "simplified_points": 1591
   }
 ]
