@@ -400,5 +400,25 @@
     ],
     "points": 11830,
     "simplified_points": 1005
+  },
+  {
+    "id": "7c15a4be-bebd-4eff-97a1-663e651977f3",
+    "name": "jacob_granada_may2022.gpx",
+    "date": "2022-05",
+    "date_precision": "month",
+    "uploaded_by": "jacob",
+    "users": [
+      "jacob"
+    ],
+    "uploaded_at": "2026-12-03T17:19:05.713Z",
+    "original_file": "data/gpx/original/2022-05_jacob-granada-may2022_fe8565.gpx",
+    "simplified_file": "data/gpx/simplified/2022-05_jacob-granada-may2022_fe8565.gpx",
+    "distance_km": 55.9,
+    "elevation_gain_m": 1875,
+    "countries": [
+      "ES"
+    ],
+    "points": 2361,
+    "simplified_points": 114
   }
 ]
