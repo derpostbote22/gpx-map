@@ -2002,5 +2002,32 @@
     ],
     "points": 1294,
     "simplified_points": 112
+  },
+  {
+    "id": "d133580a-01d8-4cb5-8bcd-81e503536c12",
+    "name": "Alle_Oderradweg_2012.gpx",
+    "date": "2012-06",
+    "date_precision": "month",
+    "uploaded_by": "daniela",
+    "users": [
+      "matthias",
+      "daniela",
+      "jacob",
+      "linus",
+      "theo",
+      "bela",
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-04T12:28:02.919Z",
+    "original_file": "data/gpx/original/2012-06_alle-oderradweg-2012_e76908.gpx",
+    "simplified_file": "data/gpx/simplified/2012-06_alle-oderradweg-2012_e76908.gpx",
+    "distance_km": 52.6,
+    "elevation_gain_m": 255,
+    "countries": [
+      "DE",
+      "PL"
+    ],
+    "points": 635,
+    "simplified_points": 58
   }
 ]
