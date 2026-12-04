@@ -2120,5 +2120,27 @@
     ],
     "points": 5965,
     "simplified_points": 420
+  },
+  {
+    "id": "623df7eb-6833-4eec-9ccc-3f2afb1ad6dc",
+    "name": "Linus_Salzburg_Novalja_2018.gpx",
+    "date": "2018-07",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-04T15:00:24.512Z",
+    "original_file": "data/gpx/original/2018-07_linus-salzburg-novalja-2018_979548.gpx",
+    "simplified_file": "data/gpx/simplified/2018-07_linus-salzburg-novalja-2018_979548.gpx",
+    "distance_km": 546.2,
+    "elevation_gain_m": 6678,
+    "countries": [
+      "AT",
+      "HR",
+      "SI"
+    ],
+    "points": 11257,
+    "simplified_points": 738
   }
 ]
