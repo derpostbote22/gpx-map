@@ -1831,5 +1831,25 @@
     ],
     "points": 24260,
     "simplified_points": 175
+  },
+  {
+    "id": "5f80b012-57ca-4042-baa8-422d449f2b1e",
+    "name": "Theo_Dresden_Oct2026.gpx",
+    "date": "2026-11",
+    "date_precision": "month",
+    "uploaded_by": "theo",
+    "users": [
+      "theo"
+    ],
+    "uploaded_at": "2026-12-04T11:19:27.143Z",
+    "original_file": "data/gpx/original/2026-11_theo-dresden-oct2026_9245de.gpx",
+    "simplified_file": "data/gpx/simplified/2026-11_theo-dresden-oct2026_9245de.gpx",
+    "distance_km": 153.7,
+    "elevation_gain_m": 1007,
+    "countries": [
+      "DE"
+    ],
+    "points": 24260,
+    "simplified_points": 175
   }
 ]
