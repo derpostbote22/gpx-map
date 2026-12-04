@@ -1,0 +1,7 @@
+# Never deploy the ride data to Vercel.
+#
+# The GPX files and data/tracks.json are read and written through the GitHub
+# API, and the browser loads them from raw.githubusercontent.com — so Vercel
+# does not need them. Excluding this folder keeps every deployment tiny and
+# stops the data from being served (and crawled) from the deployment.
+data/
