@@ -1095,26 +1095,6 @@
     "simplified_points": 348
   },
   {
-    "id": "de408c73-b5bc-4041-ab39-d4a2e3e743e7",
-    "name": "Quentin_Turkey_Nov2025.gpx",
-    "date": "2025-11",
-    "date_precision": "month",
-    "uploaded_by": "quentin",
-    "users": [
-      "quentin"
-    ],
-    "uploaded_at": "2026-12-03T17:51:12.796Z",
-    "original_file": "data/gpx/original/2025-11_quentin-turkey-nov2025_5d628d.gpx",
-    "simplified_file": "data/gpx/simplified/2025-11_quentin-turkey-nov2025_5d628d.gpx",
-    "distance_km": 120,
-    "elevation_gain_m": 2407,
-    "countries": [
-      "TR"
-    ],
-    "points": 28551,
-    "simplified_points": 181
-  },
-  {
     "id": "f69bfbb7-4a40-4571-bee6-df8cb513acca",
     "name": "theo_alpen_Jun2026.gpx",
     "date": "2026-06",
