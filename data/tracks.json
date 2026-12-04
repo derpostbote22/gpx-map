@@ -2186,5 +2186,25 @@
     ],
     "points": 89361,
     "simplified_points": 768
+  },
+  {
+    "id": "216f195a-85a3-4c39-b69c-f1c7bf21f7ad",
+    "name": "Quentin_Turkey_2025.gpx",
+    "date": "2025-10",
+    "date_precision": "month",
+    "uploaded_by": "quentin",
+    "users": [
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-04T16:30:11.467Z",
+    "original_file": "data/gpx/original/2025-10_quentin-turkey-2025_72901a.gpx",
+    "simplified_file": "data/gpx/simplified/2025-10_quentin-turkey-2025_72901a.gpx",
+    "distance_km": 386.7,
+    "elevation_gain_m": 3463,
+    "countries": [
+      "TR"
+    ],
+    "points": 31482,
+    "simplified_points": 460
   }
 ]
