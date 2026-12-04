@@ -40,7 +40,7 @@ export function initMap(options = {}) {
       maxNativeZoom: 16,
       attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
     }),
-    L.tileLayer(`${esri}/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}`, {
+    L.tileLayer(`${esri}/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
       maxZoom: 19,
       maxNativeZoom: 16,
       attribution: 'Tiles &copy; Esri',
