@@ -2142,5 +2142,28 @@
     ],
     "points": 11257,
     "simplified_points": 738
+  },
+  {
+    "id": "32106808-9714-48cd-9053-2e958c458894",
+    "name": "Linus_East1_Jan2022.gpx",
+    "date": "2022-01",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-04T15:05:14.619Z",
+    "original_file": "data/gpx/original/2022-01_linus-east1-jan2022_af91f6.gpx",
+    "simplified_file": "data/gpx/simplified/2022-01_linus-east1-jan2022_af91f6.gpx",
+    "distance_km": 1198.8,
+    "elevation_gain_m": 12995,
+    "countries": [
+      "AT",
+      "DE",
+      "IT",
+      "SI"
+    ],
+    "points": 242497,
+    "simplified_points": 1655
   }
 ]
