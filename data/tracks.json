@@ -2100,5 +2100,25 @@
     ],
     "points": 5375,
     "simplified_points": 382
+  },
+  {
+    "id": "4354574a-edcd-48a5-91c6-9ccdd4e933e5",
+    "name": "Daniela_Griechenland_1995.gpx",
+    "date": "1995-06",
+    "date_precision": "month",
+    "uploaded_by": "daniela",
+    "users": [
+      "daniela"
+    ],
+    "uploaded_at": "2026-12-04T12:30:46.009Z",
+    "original_file": "data/gpx/original/1995-06_daniela-griechenland-1995_1071e0.gpx",
+    "simplified_file": "data/gpx/simplified/1995-06_daniela-griechenland-1995_1071e0.gpx",
+    "distance_km": 401.1,
+    "elevation_gain_m": 5822,
+    "countries": [
+      "GR"
+    ],
+    "points": 8508,
+    "simplified_points": 679
   }
 ]
