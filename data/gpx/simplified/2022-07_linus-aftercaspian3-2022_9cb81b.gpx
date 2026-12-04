@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="gpx-map-site" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>Linus_afterCaspian3_2022.gpx</name>
+    <trkseg>
+      <trkpt lat="39.773586" lon="64.424072"><ele>219</ele></trkpt>
+      <trkpt lat="39.771793" lon="64.441321"><ele>218.4</ele></trkpt>
+      <trkpt lat="39.778207" lon="64.444312"><ele>218</ele></trkpt>
+      <trkpt lat="39.780494" lon="64.444015"><ele>217</ele></trkpt>
+      <trkpt lat="39.785094" lon="64.454785"><ele>218</ele></trkpt>
+      <trkpt lat="39.787321" lon="64.464611"><ele>219.8</ele></trkpt>
+      <trkpt lat="39.800042" lon="64.48656"><ele>221.4</ele></trkpt>
+      <trkpt lat="39.804016" lon="64.497491"><ele>219.6</ele></trkpt>
+      <trkpt lat="39.802788" lon="64.519906"><ele>219</ele></trkpt>
+      <trkpt lat="39.800094" lon="64.52974"><ele>220</ele></trkpt>
+      <trkpt lat="39.800029" lon="64.53885"><ele>220</ele></trkpt>
+      <trkpt lat="39.796028" lon="64.547142"><ele>220</ele></trkpt>
+      <trkpt lat="39.794826" lon="64.553216"><ele>219.6</ele></trkpt>
+      <trkpt lat="39.79248" lon="64.56974"><ele>218.6</ele></trkpt>
+      <trkpt lat="39.793568" lon="64.569847"><ele>218</ele></trkpt>
+      <trkpt lat="39.768476" lon="64.571701"><ele>218.4</ele></trkpt>
+      <trkpt lat="39.73379" lon="64.556276"><ele>216.6</ele></trkpt>
+      <trkpt lat="39.725017" lon="64.545433"><ele>216.8</ele></trkpt>
+      <trkpt lat="39.72278" lon="64.548092"><ele>216</ele></trkpt>
+      <trkpt lat="39.722137" lon="64.547409"><ele>216.6</ele></trkpt>
+      <trkpt lat="39.723621" lon="64.547989"><ele>217.4</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
