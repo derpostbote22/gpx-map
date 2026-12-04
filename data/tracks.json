@@ -2081,27 +2081,6 @@
     "simplified_points": 564
   },
   {
-    "id": "806ec3bc-2474-4ee8-9aba-865cf1f3d913",
-    "name": "Matthias_Daniela_England_1997.gpx",
-    "date": "1997-06",
-    "date_precision": "month",
-    "uploaded_by": "daniela",
-    "users": [
-      "matthias",
-      "daniela"
-    ],
-    "uploaded_at": "2026-12-04T12:30:15.204Z",
-    "original_file": "data/gpx/original/1997-06_matthias-daniela-england-1997_ccd7a9.gpx",
-    "simplified_file": "data/gpx/simplified/1997-06_matthias-daniela-england-1997_ccd7a9.gpx",
-    "distance_km": 266.8,
-    "elevation_gain_m": 3031,
-    "countries": [
-      "GB"
-    ],
-    "points": 5375,
-    "simplified_points": 382
-  },
-  {
     "id": "4354574a-edcd-48a5-91c6-9ccdd4e933e5",
     "name": "Daniela_Griechenland_1995.gpx",
     "date": "1995-06",
