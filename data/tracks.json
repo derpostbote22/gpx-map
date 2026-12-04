@@ -1950,5 +1950,31 @@
     ],
     "points": 2659,
     "simplified_points": 155
+  },
+  {
+    "id": "8faea629-f996-47e5-9a3d-c2998658fd22",
+    "name": "Alle_Muritz_Ostsee_Jul2011.gpx",
+    "date": "2011-07",
+    "date_precision": "month",
+    "uploaded_by": "daniela",
+    "users": [
+      "matthias",
+      "daniela",
+      "jacob",
+      "linus",
+      "theo",
+      "bela",
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-04T12:26:56.393Z",
+    "original_file": "data/gpx/original/2011-07_alle-muritz-ostsee-jul2011_cec11e.gpx",
+    "simplified_file": "data/gpx/simplified/2011-07_alle-muritz-ostsee-jul2011_cec11e.gpx",
+    "distance_km": 127.3,
+    "elevation_gain_m": 440,
+    "countries": [
+      "DE"
+    ],
+    "points": 2004,
+    "simplified_points": 142
   }
 ]
