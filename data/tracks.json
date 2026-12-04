@@ -1773,5 +1773,23 @@
     ],
     "points": 35492,
     "simplified_points": 395
+  },
+  {
+    "id": "cf80d083-c845-4276-b771-a2276bc1d415",
+    "name": "Linus_Korsika3_Nov2026.gpx",
+    "date": "2026-10",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-04T10:37:23.515Z",
+    "original_file": "data/gpx/original/2026-10_linus-korsika3-nov2026_411438.gpx",
+    "simplified_file": "data/gpx/simplified/2026-10_linus-korsika3-nov2026_411438.gpx",
+    "distance_km": 75,
+    "elevation_gain_m": 914,
+    "countries": [],
+    "points": 19971,
+    "simplified_points": 119
   }
 ]
