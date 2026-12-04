@@ -1690,5 +1690,26 @@
     ],
     "points": 76602,
     "simplified_points": 506
+  },
+  {
+    "id": "27f7112b-33b1-4dfb-a584-cd3a7b288ea3",
+    "name": "Linus_Tatra1_Aug2019.gpx",
+    "date": "2019-08",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-04T10:30:33.992Z",
+    "original_file": "data/gpx/original/2019-08_linus-tatra1-aug2019_11457c.gpx",
+    "simplified_file": "data/gpx/simplified/2019-08_linus-tatra1-aug2019_11457c.gpx",
+    "distance_km": 394.4,
+    "elevation_gain_m": 6112,
+    "countries": [
+      "PL",
+      "SK"
+    ],
+    "points": 81840,
+    "simplified_points": 581
   }
 ]
