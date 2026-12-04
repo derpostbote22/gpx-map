@@ -1830,26 +1830,5 @@
     ],
     "points": 24260,
     "simplified_points": 175
-  },
-  {
-    "id": "731cf25f-2589-4e07-8a04-a15ba77d2c4b",
-    "name": "Bela_Amsterdam_2020.gpx",
-    "date": "2020-06",
-    "date_precision": "month",
-    "uploaded_by": "bela",
-    "users": [
-      "bela"
-    ],
-    "uploaded_at": "2026-12-04T11:21:52.407Z",
-    "original_file": "data/gpx/original/2020-06_bela-amsterdam-2020_23e2ce.gpx",
-    "simplified_file": "data/gpx/simplified/2020-06_bela-amsterdam-2020_23e2ce.gpx",
-    "distance_km": 585.7,
-    "elevation_gain_m": 69,
-    "countries": [
-      "DE",
-      "NL"
-    ],
-    "points": 7,
-    "simplified_points": 7
   }
 ]
