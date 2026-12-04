@@ -1669,5 +1669,26 @@
     ],
     "points": 31464,
     "simplified_points": 285
+  },
+  {
+    "id": "c8e7182b-1e8b-4217-889b-535e5e3076ad",
+    "name": "Linus_Sweden_Sep2020.gpx",
+    "date": "2020-09",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-04T10:25:45.262Z",
+    "original_file": "data/gpx/original/2020-09_linus-sweden-sep2020_245dd5.gpx",
+    "simplified_file": "data/gpx/simplified/2020-09_linus-sweden-sep2020_245dd5.gpx",
+    "distance_km": 366.6,
+    "elevation_gain_m": 3187,
+    "countries": [
+      "DK",
+      "SE"
+    ],
+    "points": 76602,
+    "simplified_points": 506
   }
 ]
