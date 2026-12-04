@@ -2184,5 +2184,27 @@
     ],
     "points": 108548,
     "simplified_points": 954
+  },
+  {
+    "id": "0aa80a62-d1cd-4d51-8ef7-b8abf8b4a526",
+    "name": "Quentin_Jerewan_Batumi_2025.gpx",
+    "date": "2025-07",
+    "date_precision": "month",
+    "uploaded_by": "quentin",
+    "users": [
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-04T16:17:41.261Z",
+    "original_file": "data/gpx/original/2025-07_quentin-jerewan-batumi-2025_b7042a.gpx",
+    "simplified_file": "data/gpx/simplified/2025-07_quentin-jerewan-batumi-2025_b7042a.gpx",
+    "distance_km": 559.3,
+    "elevation_gain_m": 6792,
+    "countries": [
+      "AM",
+      "GE",
+      "TR"
+    ],
+    "points": 89361,
+    "simplified_points": 768
   }
 ]
