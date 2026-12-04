@@ -111,110 +111,6 @@ export function drawWorld(ctx, world, project, { land, border, lineWidth = 1 }) 
   }
 }
 
-// ------------------------------------------------- overlapping routes
-
-const OVERLAP_CELL_DEG = 0.01; // ~1 km grid used to find shared paths
-
-function cellKey(lat, lon) {
-  return `${Math.floor(lat / OVERLAP_CELL_DEG)}:${Math.floor(lon / OVERLAP_CELL_DEG)}`;
-}
-
-/**
- * Finds routes that share a meaningful stretch of path and gives each a small
- * perpendicular pixel offset, so overlapping routes render side by side rather
- * than one hiding the other.
- */
-export function buildOffsetMap(loaded) {
-  const cellToTracks = new Map();
-  const trackCells = loaded.map(({ points }, index) => {
-    const cells = new Set();
-    for (const point of points) {
-      const key = cellKey(point[0], point[1]);
-      if (cells.has(key)) continue;
-      cells.add(key);
-      let list = cellToTracks.get(key);
-      if (!list) {
-        list = [];
-        cellToTracks.set(key, list);
-      }
-      list.push(index);
-    }
-    return cells;
-  });
-
-  const parent = loaded.map((_, i) => i);
-  const find = (x) => {
-    while (parent[x] !== x) {
-      parent[x] = parent[parent[x]];
-      x = parent[x];
-    }
-    return x;
-  };
-  const union = (a, b) => {
-    const ra = find(a);
-    const rb = find(b);
-    if (ra !== rb) parent[ra] = rb;
-  };
-
-  const shared = new Map();
-  for (const list of cellToTracks.values()) {
-    if (list.length < 2) continue;
-    for (let i = 0; i < list.length; i++) {
-      for (let j = i + 1; j < list.length; j++) {
-        const a = Math.min(list[i], list[j]);
-        const b = Math.max(list[i], list[j]);
-        const key = a * 100000 + b;
-        shared.set(key, (shared.get(key) || 0) + 1);
-      }
-    }
-  }
-
-  for (const [key, count] of shared) {
-    const a = Math.floor(key / 100000);
-    const b = key % 100000;
-    const minCells = Math.min(trackCells[a].size, trackCells[b].size);
-    if (count >= 8 && count >= 0.3 * minCells) union(a, b);
-  }
-
-  const clusters = new Map();
-  for (let i = 0; i < loaded.length; i++) {
-    const root = find(i);
-    if (!clusters.has(root)) clusters.set(root, []);
-    clusters.get(root).push(i);
-  }
-
-  const STEP = 1.7; // pixels between neighbouring routes in a cluster
-  const offsets = new Map();
-  for (const members of clusters.values()) {
-    members.forEach((trackIndex, k) => {
-      const offset = members.length === 1 ? 0 : (k - (members.length - 1) / 2) * STEP;
-      offsets.set(loaded[trackIndex].track.id, offset);
-    });
-  }
-  return offsets;
-}
-
-/** Shifts a projected polyline perpendicular to itself by `offsetPx` pixels. */
-function offsetPixelPath(points, project, offsetPx) {
-  const projected = points.map((p) => project(p[0], p[1]));
-  if (!offsetPx || projected.length < 2) return projected;
-
-  const out = [];
-  for (let i = 0; i < projected.length; i++) {
-    const prev = projected[Math.max(0, i - 1)];
-    const next = projected[Math.min(projected.length - 1, i + 1)];
-    const dx = next[0] - prev[0];
-    const dy = next[1] - prev[1];
-    const len = Math.hypot(dx, dy);
-    if (len === 0) {
-      out.push(projected[i]);
-      continue;
-    }
-    out.push([projected[i][0] + (-dy / len) * offsetPx, projected[i][1] + (dx / len) * offsetPx]);
-  }
-  return out;
-}
-
 function strokePath(ctx, points, color, lineWidth, opacity, dash) {
   ctx.save();
   ctx.beginPath();
@@ -238,11 +134,10 @@ function strokePath(ctx, points, color, lineWidth, opacity, dash) {
  * solid + dashed, three or more brown ("Everyone").
  * `items` is [{ track, points }] where points are [lat, lon] pairs.
  */
-export function drawTracks(ctx, items, project, { lineWidth = 2, opacity = 0.9, offsets = null } = {}) {
+export function drawTracks(ctx, items, project, { lineWidth = 2, opacity = 0.9 } = {}) {
   for (const { track, points } of items) {
     if (!points || points.length < 2) continue;
-    const offsetPx = offsets ? offsets.get(track.id) || 0 : 0;
-    const path = offsetPixelPath(points, project, offsetPx);
+    const path = points.map((p) => project(p[0], p[1]));
     const owners = (track.users || []).filter((u) => USER_COLORS[u]);
 
     if (owners.length >= 3) {
@@ -442,9 +337,8 @@ export async function renderSnapshotScene(canvas, { loaded, rows, title, subtitl
 
   // Main map (Mercator), fills the canvas.
   const project = mercatorProjector(MAIN_EXTENT, { x: 0, y: 0, w: W, h: H });
-  const offsets = buildOffsetMap(loaded);
   drawWorld(ctx, world, project, { land: '#e6e6e6', border: '#bcbcbc', lineWidth: 1.2 * s });
-  drawTracks(ctx, loaded, project, { lineWidth: 2.6 * s, opacity: 0.9, offsets });
+  drawTracks(ctx, loaded, project, { lineWidth: 2.6 * s, opacity: 0.9 });
 
   // Europe inset (Plate Carrée), bottom-right, right edge aligned with the leaderboard.
   const insetW = 0.3 * W;
@@ -459,7 +353,7 @@ export async function renderSnapshotScene(canvas, { loaded, rows, title, subtitl
   ctx.clip();
   const insetProject = plateCarreeProjector(EUROPE_EXTENT, inset);
   drawWorld(ctx, world, insetProject, { land: '#f2f2f2', border: '#bcbcbc', lineWidth: 1.3 * s });
-  drawTracks(ctx, loaded, insetProject, { lineWidth: 1.4 * s, opacity: 0.95, offsets });
+  drawTracks(ctx, loaded, insetProject, { lineWidth: 1.4 * s, opacity: 0.95 });
   ctx.restore();
   ctx.strokeStyle = '#222';
   ctx.lineWidth = 3 * s;
@@ -500,7 +394,7 @@ export async function buildVideoBackground(width, height) {
   return { canvas, project };
 }
 
-export function drawVideoFrame(ctx, background, project, { loaded, dateLabel, distanceKm, progress, offsets = null }) {
+export function drawVideoFrame(ctx, background, project, { loaded, dateLabel, distanceKm, progress }) {
   const W = ctx.canvas.width;
   const H = ctx.canvas.height;
   const s = W / 1280;
@@ -508,7 +402,7 @@ export function drawVideoFrame(ctx, background, project, { loaded, dateLabel, di
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.drawImage(background, 0, 0);
 
-  drawTracks(ctx, loaded, project, { lineWidth: 2.4 * s, opacity: 0.9, offsets });
+  drawTracks(ctx, loaded, project, { lineWidth: 2.4 * s, opacity: 0.9 });
 
   // Title.
   ctx.textBaseline = 'middle';
