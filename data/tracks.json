@@ -2055,5 +2055,29 @@
     ],
     "points": 468,
     "simplified_points": 47
+  },
+  {
+    "id": "fa576abb-bb2d-4843-85eb-244e5ec917bc",
+    "name": "Alle_wo_Linus_Jacob_Frankreich_2022.gpx",
+    "date": "2022-06",
+    "date_precision": "month",
+    "uploaded_by": "daniela",
+    "users": [
+      "matthias",
+      "daniela",
+      "theo",
+      "bela",
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-04T12:29:36.584Z",
+    "original_file": "data/gpx/original/2022-06_alle-wo-linus-jacob-frankreich-2022_6720f3.gpx",
+    "simplified_file": "data/gpx/simplified/2022-06_alle-wo-linus-jacob-frankreich-2022_6720f3.gpx",
+    "distance_km": 339.6,
+    "elevation_gain_m": 3866,
+    "countries": [
+      "FR"
+    ],
+    "points": 7094,
+    "simplified_points": 564
   }
 ]
