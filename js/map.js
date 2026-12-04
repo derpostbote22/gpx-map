@@ -18,26 +18,34 @@ export function initMap(options = {}) {
     3
   );
 
-  // Keyless basemaps only (Carto now requires an API key).
-  const streets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  // Keyless basemaps whose place names are in the Latin alphabet (Esri).
+  // OSM / OpenTopoMap label places in the local script, so they are not used.
+  const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services';
+
+  const streets = L.tileLayer(`${esri}/World_Street_Map/MapServer/tile/{z}/{y}/{x}`, {
     maxZoom: 19,
-    attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    attribution: 'Tiles &copy; Esri',
   });
 
-  const terrain = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-    maxZoom: 17,
-    attribution:
-      'Map data &copy; OpenStreetMap contributors, SRTM | Map style &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)',
+  const terrain = L.tileLayer(`${esri}/World_Topo_Map/MapServer/tile/{z}/{y}/{x}`, {
+    maxZoom: 19,
+    attribution: 'Tiles &copy; Esri &mdash; Esri, USGS, NOAA',
   });
 
-  const light = L.tileLayer(
-    'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-    {
-      maxZoom: 16,
+  // Light Gray Canvas has no labels of its own; the "Boundaries and Places"
+  // reference layer adds the (Latin) place names on top.
+  const light = L.layerGroup([
+    L.tileLayer(`${esri}/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
+      maxZoom: 19,
+      maxNativeZoom: 16,
       attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
-    }
-  );
+    }),
+    L.tileLayer(`${esri}/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}`, {
+      maxZoom: 19,
+      maxNativeZoom: 16,
+      attribution: 'Tiles &copy; Esri',
+    }),
+  ]);
 
   streets.addTo(map);
 
