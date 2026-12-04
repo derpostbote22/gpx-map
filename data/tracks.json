@@ -1872,5 +1872,30 @@
     ],
     "points": 11005,
     "simplified_points": 800
+  },
+  {
+    "id": "cf268e28-2d70-4e12-b274-95a54047aac7",
+    "name": "Alle_wo_Linus_Jacob_Estland2020.gpx",
+    "date": "2020-06",
+    "date_precision": "month",
+    "uploaded_by": "theo",
+    "users": [
+      "matthias",
+      "daniela",
+      "theo",
+      "bela",
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-04T11:49:56.106Z",
+    "original_file": "data/gpx/original/2020-06_alle-wo-linus-jacob-estland2020_594b89.gpx",
+    "simplified_file": "data/gpx/simplified/2020-06_alle-wo-linus-jacob-estland2020_594b89.gpx",
+    "distance_km": 450.2,
+    "elevation_gain_m": 1076,
+    "countries": [
+      "EE",
+      "LV"
+    ],
+    "points": 5798,
+    "simplified_points": 426
   }
 ]
