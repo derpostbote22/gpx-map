@@ -1789,5 +1789,27 @@
     ],
     "points": 424,
     "simplified_points": 288
+  },
+  {
+    "id": "fe5ea6f0-c799-4832-a33d-25a2b28774f6",
+    "name": "Theo_Bela_SF_to_La_Paz_Aug_2025_elev.gpx",
+    "date": "2025-08",
+    "date_precision": "month",
+    "uploaded_by": "theo",
+    "users": [
+      "theo",
+      "bela"
+    ],
+    "uploaded_at": "2026-12-04T11:09:48.103Z",
+    "original_file": "data/gpx/original/2025-08_theo-bela-sf-to-la-paz-aug-2025-elev_efe109.gpx",
+    "simplified_file": "data/gpx/simplified/2025-08_theo-bela-sf-to-la-paz-aug-2025-elev_efe109.gpx",
+    "distance_km": 3035.3,
+    "elevation_gain_m": 12375,
+    "countries": [
+      "MX",
+      "US"
+    ],
+    "points": 1340,
+    "simplified_points": 1001
   }
 ]
