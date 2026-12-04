@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="gpx-map-site" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>Linus_afterCaspian5_2022.gpx</name>
+    <trkseg>
+      <trkpt lat="40.156063" lon="69.406845"><ele>400.8</ele></trkpt>
+      <trkpt lat="40.166506" lon="69.423521"><ele>382.6</ele></trkpt>
+      <trkpt lat="40.185766" lon="69.437466"><ele>345.4</ele></trkpt>
+      <trkpt lat="40.187295" lon="69.442354"><ele>344.8</ele></trkpt>
+      <trkpt lat="40.188284" lon="69.456132"><ele>347.4</ele></trkpt>
+      <trkpt lat="40.193127" lon="69.474179"><ele>348</ele></trkpt>
+      <trkpt lat="40.199889" lon="69.49343"><ele>353.8</ele></trkpt>
+      <trkpt lat="40.213275" lon="69.517756"><ele>359.2</ele></trkpt>
+      <trkpt lat="40.218296" lon="69.52136"><ele>358.8</ele></trkpt>
+      <trkpt lat="40.220529" lon="69.52495"><ele>355</ele></trkpt>
+      <trkpt lat="40.230788" lon="69.54973"><ele>335</ele></trkpt>
+      <trkpt lat="40.236322" lon="69.57126"><ele>334.2</ele></trkpt>
+      <trkpt lat="40.239529" lon="69.59111"><ele>336</ele></trkpt>
+      <trkpt lat="40.241883" lon="69.592506"><ele>335.4</ele></trkpt>
+      <trkpt lat="40.249783" lon="69.590057"><ele>335.4</ele></trkpt>
+      <trkpt lat="40.255167" lon="69.590107"><ele>336.6</ele></trkpt>
+      <trkpt lat="40.261602" lon="69.598378"><ele>341.6</ele></trkpt>
+      <trkpt lat="40.273743" lon="69.606512"><ele>340</ele></trkpt>
+      <trkpt lat="40.280627" lon="69.617149"><ele>342.2</ele></trkpt>
+      <trkpt lat="40.28187" lon="69.624734"><ele>344.4</ele></trkpt>
+      <trkpt lat="40.28973" lon="69.621908"><ele>336.8</ele></trkpt>
+      <trkpt lat="40.288162" lon="69.617127"><ele>336.4</ele></trkpt>
+      <trkpt lat="40.288249" lon="69.618257"><ele>336.6</ele></trkpt>
+      <trkpt lat="40.282935" lon="69.619966"><ele>340.4</ele></trkpt>
+      <trkpt lat="40.283403" lon="69.623379"><ele>343.2</ele></trkpt>
+      <trkpt lat="40.279732" lon="69.62673"><ele>348.4</ele></trkpt>
+      <trkpt lat="40.275597" lon="69.636038"><ele>357.2</ele></trkpt>
+      <trkpt lat="40.268014" lon="69.64865"><ele>371.2</ele></trkpt>
+      <trkpt lat="40.233921" lon="69.723564"><ele>404.6</ele></trkpt>
+      <trkpt lat="40.227346" lon="69.72869"><ele>411.8</ele></trkpt>
+      <trkpt lat="40.227335" lon="69.737062"><ele>409</ele></trkpt>
+      <trkpt lat="40.224563" lon="69.746412"><ele>407</ele></trkpt>
+      <trkpt lat="40.22266" lon="69.746992"><ele>416.6</ele></trkpt>
+      <trkpt lat="40.210608" lon="69.742281"><ele>428.4</ele></trkpt>
+      <trkpt lat="40.197677" lon="69.756401"><ele>435</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
