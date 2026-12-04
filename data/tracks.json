@@ -2182,5 +2182,26 @@
     ],
     "points": 203916,
     "simplified_points": 1024
+  },
+  {
+    "id": "ee27b75d-aae4-4e33-9731-8fe64ffc19df",
+    "name": "Linus_afterCaspian6a.gpx",
+    "date": "2022-12",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-04T15:54:55.593Z",
+    "original_file": "data/gpx/original/2022-12_linus-aftercaspian6a_d5d11a.gpx",
+    "simplified_file": "data/gpx/simplified/2022-12_linus-aftercaspian6a_d5d11a.gpx",
+    "distance_km": 98.9,
+    "elevation_gain_m": 350,
+    "countries": [
+      "TJ",
+      "UZ"
+    ],
+    "points": 14898,
+    "simplified_points": 66
   }
 ]
