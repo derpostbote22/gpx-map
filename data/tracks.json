@@ -1628,5 +1628,25 @@
     ],
     "points": 51841,
     "simplified_points": 521
+  },
+  {
+    "id": "a21451f4-2bee-49c3-a60e-e720b7bbe448",
+    "name": "Linus_Island_May2021.gpx",
+    "date": "2021-05",
+    "date_precision": "month",
+    "uploaded_by": "linus",
+    "users": [
+      "linus"
+    ],
+    "uploaded_at": "2026-12-04T10:17:44.709Z",
+    "original_file": "data/gpx/original/2021-05_linus-island-may2021_a02042.gpx",
+    "simplified_file": "data/gpx/simplified/2021-05_linus-island-may2021_a02042.gpx",
+    "distance_km": 276.4,
+    "elevation_gain_m": 3661,
+    "countries": [
+      "IS"
+    ],
+    "points": 62167,
+    "simplified_points": 303
   }
 ]
