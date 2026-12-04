@@ -850,26 +850,6 @@
     "simplified_points": 193
   },
   {
-    "id": "298177d9-cd21-488c-a26b-20204dce0579",
-    "name": "Linus_Austria_2022.gpx",
-    "date": "2022-01",
-    "date_precision": "month",
-    "uploaded_by": "linus",
-    "users": [
-      "linus"
-    ],
-    "uploaded_at": "2026-12-03T17:41:45.148Z",
-    "original_file": "data/gpx/original/2022-05_linus-austria-2022_450dc9.gpx",
-    "simplified_file": "data/gpx/simplified/2022-05_linus-austria-2022_450dc9.gpx",
-    "distance_km": 37.7,
-    "elevation_gain_m": 531,
-    "countries": [
-      "IT"
-    ],
-    "points": 9726,
-    "simplified_points": 60
-  },
-  {
     "id": "05f3e41a-c26f-4e80-9114-57c776a1d7c3",
     "name": "Linus_Berlin_Leipzig_Aug2024.gpx",
     "date": "2024-08",
