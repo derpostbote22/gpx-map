@@ -2,6 +2,7 @@ import { state } from './state.js';
 import { loadAllPoints } from './gpxCache.js';
 import {
   buildVideoBackground,
+  buildOffsetMap,
   drawVideoFrame,
   mainMapAspect,
 } from './render.js';
@@ -135,6 +136,7 @@ export function initVideo() {
   let project = null;
   let loadedPoints = null;
   let timeline = null;
+  let offsets = null;
   let videoBlob = null;
   let recording = false;
   let rafId = null;
@@ -148,6 +150,7 @@ export function initVideo() {
       dateLabel: label || '—',
       distanceKm: 0,
       progress: 0,
+      offsets,
     });
   }
 
@@ -162,6 +165,7 @@ export function initVideo() {
       project = built.project;
     }
     timeline = buildTimeline(loadedPoints);
+    offsets = buildOffsetMap(loadedPoints);
     drawStatic();
     status.textContent = state.tracks.length
       ? 'Ready — press Play to watch and record.'
@@ -244,6 +248,7 @@ export function initVideo() {
         dateLabel: label || '—',
         distanceKm: target,
         progress: t,
+        offsets,
       });
       if (t < 1) {
         rafId = requestAnimationFrame(frame);
