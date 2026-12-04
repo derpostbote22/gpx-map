@@ -1074,26 +1074,6 @@
     "simplified_points": 282
   },
   {
-    "id": "debbc334-4521-4047-8576-5ed26b5c93bf",
-    "name": "Quentin_Georgien1_Aug2025.gpx",
-    "date": "2025-08",
-    "date_precision": "month",
-    "uploaded_by": "quentin",
-    "users": [
-      "quentin"
-    ],
-    "uploaded_at": "2026-12-03T17:48:40.690Z",
-    "original_file": "data/gpx/original/2025-08_quentin-georgien1-aug2025_fc9340.gpx",
-    "simplified_file": "data/gpx/simplified/2025-08_quentin-georgien1-aug2025_fc9340.gpx",
-    "distance_km": 145.3,
-    "elevation_gain_m": 1091,
-    "countries": [
-      "GE"
-    ],
-    "points": 23839,
-    "simplified_points": 181
-  },
-  {
     "id": "17149591-694b-4494-9b1c-7cbca5cecde8",
     "name": "Quentin_Georgien2_Aug2025.gpx",
     "date": "2025-08",
