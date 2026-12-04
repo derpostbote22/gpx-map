@@ -1,4 +1,4 @@
-/** Parses the simplified GPX files served from the data repo. */
+/** Parses the simplified GPX files served from the data repo (lat, lon, ele). */
 export function parseGpx(text) {
   const doc = new DOMParser().parseFromString(text, 'application/xml');
   if (doc.getElementsByTagName('parsererror').length) throw new Error('Invalid GPX');
@@ -13,7 +13,14 @@ export function parseGpx(text) {
     const lat = parseFloat(node.getAttribute('lat'));
     const lon = parseFloat(node.getAttribute('lon'));
     if (!isFinite(lat) || !isFinite(lon)) continue;
-    points.push([lat, lon]);
+
+    let ele = null;
+    const eleEl = node.getElementsByTagName('ele')[0];
+    if (eleEl) {
+      const value = parseFloat(eleEl.textContent);
+      if (isFinite(value)) ele = value;
+    }
+    points.push([lat, lon, ele]);
   }
   return points;
 }

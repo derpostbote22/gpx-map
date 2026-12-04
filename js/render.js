@@ -180,6 +180,11 @@ function panel(ctx, x, y, w, h, r, alpha = 0.9) {
   ctx.stroke();
 }
 
+function countryCount(row) {
+  if (row.countries && typeof row.countries.size === 'number') return row.countries.size;
+  return Number(row.countryCount) || 0;
+}
+
 function formatKm(km) {
   return km >= 100 ? Math.round(km).toLocaleString() : km.toFixed(1);
 }
@@ -256,7 +261,7 @@ export function drawLeaderboard(ctx, x, y, rows, { scale = 1 } = {}) {
   const byDistance = [...rows].sort((a, b) => b.distance - a.distance);
   const bestKm = Math.max(...rows.map((r) => r.distance), 0);
   const bestM = Math.max(...rows.map((r) => r.elevation), 0);
-  const bestCc = Math.max(...rows.map((r) => r.countryCount), 0);
+  const bestCc = Math.max(...rows.map(countryCount), 0);
 
   byDistance.forEach((row, i) => {
     const cy = y + titleH + headerH + rowH * i + rowH / 2;
@@ -279,8 +284,8 @@ export function drawLeaderboard(ctx, x, y, rows, { scale = 1 } = {}) {
     ctx.fillText(`${formatKm(row.distance)} km`, colKm, cy);
     ctx.font = `${row.elevation === bestM ? 'bold ' : ''}${17 * scale}px system-ui, sans-serif`;
     ctx.fillText(`${Math.round(row.elevation).toLocaleString()} m`, colM, cy);
-    ctx.font = `${row.countryCount === bestCc ? 'bold ' : ''}${17 * scale}px system-ui, sans-serif`;
-    ctx.fillText(String(row.countryCount), colCc, cy);
+    ctx.font = `${countryCount(row) === bestCc ? 'bold ' : ''}${17 * scale}px system-ui, sans-serif`;
+    ctx.fillText(String(countryCount(row)), colCc, cy);
     ctx.textAlign = 'left';
   });
 
@@ -423,9 +428,10 @@ export function drawVideoFrame(ctx, background, project, { loaded, dateLabel, di
   ctx.fillText(`${formatKm(distanceKm)} km so far`, W - 36 * s, 78 * s);
   ctx.textAlign = 'left';
 
-  // Legend, bottom-left.
-  const legend = drawLegend(ctx, 20 * s, 0, { scale: 0.8 * s });
-  drawLegend(ctx, 20 * s, H - 30 * s - legend.h, { scale: 0.8 * s });
+  // Legend, bottom-left (single instance).
+  const legendScale = 0.8 * s;
+  const legendHeight = 14 * legendScale * 2 + 9 * 28 * legendScale;
+  drawLegend(ctx, 20 * s, H - 30 * s - legendHeight, { scale: legendScale });
 
   // Progress bar.
   const barX = 20 * s;

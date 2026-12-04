@@ -15,6 +15,7 @@ export const state = {
   tracks: [],
   repo: null,
   configured: true,
+  selectedId: null,
 };
 
 export function setSession(token, user) {

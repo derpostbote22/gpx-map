@@ -4,8 +4,15 @@ import { loadPoints } from './gpxCache.js';
 
 let map;
 let layerGroup;
+let onSelect = null;
+const polylinesByTrack = new Map();
 
-export function initMap() {
+const BASE_WEIGHT = 3;
+const SELECTED_WEIGHT = 7;
+
+export function initMap(options = {}) {
+  onSelect = options.onSelect || null;
+
   map = L.map('map', { worldCopyJump: true, scrollWheelZoom: true, preferCanvas: true }).setView(
     [30, 10],
     3
@@ -43,35 +50,81 @@ export function initMap() {
     .addTo(map);
 
   layerGroup = L.layerGroup().addTo(map);
+
+  // Clicking empty map clears any selection.
+  map.on('click', () => {
+    if (onSelect) onSelect(null);
+  });
+}
+
+function addLine(latlngs, options, trackId) {
+  const line = L.polyline(latlngs, options).addTo(layerGroup);
+  line.on('click', (event) => {
+    L.DomEvent.stopPropagation(event);
+    if (onSelect) onSelect(trackId);
+  });
+  return line;
 }
 
 function drawTrack(track, points) {
   if (!points.length) return;
   const latlngs = points.map((p) => [p[0], p[1]]);
   const owners = (track.users || []).filter((u) => USER_COLORS[u]);
+  const created = [];
 
   if (owners.length >= 3) {
-    L.polyline(latlngs, { color: EVERYONE_COLOR, weight: 3, opacity: 0.9 }).addTo(layerGroup);
+    created.push(addLine(latlngs, { color: EVERYONE_COLOR, weight: BASE_WEIGHT, opacity: 0.9 }, track.id));
   } else if (owners.length === 2) {
-    L.polyline(latlngs, { color: USER_COLORS[owners[0]], weight: 3, opacity: 0.9 }).addTo(layerGroup);
-    L.polyline(latlngs, {
-      color: USER_COLORS[owners[1]],
-      weight: 3,
-      opacity: 1,
-      dashArray: '6 6',
-    }).addTo(layerGroup);
+    created.push(addLine(latlngs, { color: USER_COLORS[owners[0]], weight: BASE_WEIGHT, opacity: 0.9 }, track.id));
+    created.push(
+      addLine(
+        latlngs,
+        { color: USER_COLORS[owners[1]], weight: BASE_WEIGHT, opacity: 1, dashArray: '6 6' },
+        track.id
+      )
+    );
   } else {
-    L.polyline(latlngs, {
-      color: owners[0] ? USER_COLORS[owners[0]] : '#666',
-      weight: 3,
-      opacity: 0.9,
-    }).addTo(layerGroup);
+    created.push(
+      addLine(
+        latlngs,
+        { color: owners[0] ? USER_COLORS[owners[0]] : '#666', weight: BASE_WEIGHT, opacity: 0.9 },
+        track.id
+      )
+    );
   }
+
+  polylinesByTrack.set(track.id, created);
+}
+
+/** Restyles every line according to the current selection. */
+export function updateMapSelection() {
+  const selectedId = state.selectedId;
+  for (const [id, lines] of polylinesByTrack) {
+    const selected = id === selectedId;
+    const dimmed = selectedId && !selected;
+    for (const line of lines) {
+      line.setStyle({
+        weight: selected ? SELECTED_WEIGHT : BASE_WEIGHT,
+        opacity: selected ? 1 : dimmed ? 0.2 : 0.9,
+      });
+      if (selected) line.bringToFront();
+    }
+  }
+}
+
+/** Zooms the map to a specific track. */
+export function fitTrack(id) {
+  const lines = polylinesByTrack.get(id);
+  if (!lines || !lines.length) return;
+  const bounds = L.latLngBounds([]);
+  for (const line of lines) bounds.extend(line.getBounds());
+  if (bounds.isValid()) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 13 });
 }
 
 export async function renderMap() {
   if (!layerGroup) return;
   layerGroup.clearLayers();
+  polylinesByTrack.clear();
 
   const loaded = await Promise.all(
     state.tracks.map(async (track) => ({ track, points: await loadPoints(track) }))
@@ -83,7 +136,9 @@ export async function renderMap() {
     for (const point of points) allPoints.push([point[0], point[1]]);
   }
 
-  if (allPoints.length) {
+  if (allPoints.length && !state.selectedId) {
     map.fitBounds(L.latLngBounds(allPoints), { padding: [30, 30] });
   }
+
+  updateMapSelection();
 }

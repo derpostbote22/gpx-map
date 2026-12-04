@@ -24,8 +24,10 @@ function closeEdit() {
   modal.setAttribute('aria-hidden', 'true');
 }
 
-/** Renders the sidebar list of rides, with edit/delete actions when logged in. */
-export function renderRides(container, onChange) {
+/** Renders the sidebar list of rides. callbacks = { onSelect, onChange }. */
+export function renderRides(container, callbacks = {}) {
+  const { onSelect, onChange } = callbacks;
+
   if (!state.tracks.length) {
     container.innerHTML = '<p class="muted">No rides yet.</p>';
     return;
@@ -40,21 +42,21 @@ export function renderRides(container, onChange) {
       const owners = (track.users || [])
         .map((username) => (USERS.find((u) => u.username === username) || {}).name || username)
         .join(', ');
-      const url = rawUrl(track.original_file || track.file);
       const km = track.distance_km != null ? `${Number(track.distance_km).toLocaleString()} km` : '';
       const actions = state.user
         ? `<button class="link-btn" data-action="edit" title="Edit date &amp; riders">✎</button>
            <button class="link-btn" data-action="delete" title="Delete ride">🗑</button>`
         : '';
+      const selected = track.id === state.selectedId ? ' selected' : '';
 
       return `
-        <div class="ride" data-id="${track.id}">
-          <div class="ride-main">
+        <div class="ride${selected}" data-id="${track.id}">
+          <div class="ride-main" role="button" tabindex="0" title="Show on map &amp; elevation profile">
             <div class="ride-name" title="${escapeHtml(track.name || '')}">${escapeHtml(track.name || 'track')}</div>
             <div class="ride-meta">${escapeHtml(formatDate(track.date, track.date_precision))}${km ? ' · ' + km : ''}<br>${escapeHtml(owners)}</div>
           </div>
           <div class="ride-actions">
-            ${url ? `<a href="${url}" download title="Download original">⤓</a>` : ''}
+            <button class="link-btn" data-action="download" title="Download original GPX">⤓</button>
             ${actions}
           </div>
         </div>`;
@@ -63,11 +65,49 @@ export function renderRides(container, onChange) {
 
   container.querySelectorAll('.ride').forEach((row) => {
     const id = row.dataset.id;
+    const track = state.tracks.find((t) => t.id === id);
+    const main = row.querySelector('.ride-main');
+    const downloadBtn = row.querySelector('[data-action=download]');
     const editBtn = row.querySelector('[data-action=edit]');
     const deleteBtn = row.querySelector('[data-action=delete]');
+
+    if (main && onSelect) {
+      main.addEventListener('click', () => onSelect(id));
+      main.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onSelect(id);
+        }
+      });
+    }
+    if (downloadBtn && track) downloadBtn.addEventListener('click', () => downloadGpx(track));
     if (editBtn) editBtn.addEventListener('click', () => openEdit(id, onChange));
     if (deleteBtn) deleteBtn.addEventListener('click', () => removeRide(id, onChange));
   });
+}
+
+/** Fetches the GPX and saves it, rather than opening the raw text in a tab. */
+async function downloadGpx(track) {
+  const url = rawUrl(track.original_file || track.file);
+  if (!url) {
+    toast('No file available to download.', 'error');
+    return;
+  }
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.blob();
+    const objectUrl = URL.createObjectURL(new Blob([data], { type: 'application/gpx+xml' }));
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = track.name || 'ride.gpx';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 2000);
+  } catch (err) {
+    toast('Could not download the file.', 'error');
+  }
 }
 
 function openEdit(id, onChange) {
@@ -133,13 +173,13 @@ function openEdit(id, onChange) {
       closeEdit();
       state.tracks = data.tracks || state.tracks;
       toast('Ride updated', 'success');
-      onChange();
+      if (onChange) onChange();
     } catch (err) {
       if (err.unauthorized) {
         clearSession();
         closeEdit();
         toast('Session expired — please log in again.', 'error');
-        onChange();
+        if (onChange) onChange();
       } else {
         status.textContent = err.message;
       }
@@ -159,13 +199,14 @@ async function removeRide(id, onChange) {
   try {
     const data = await api.deleteRide(id);
     state.tracks = data.tracks || state.tracks.filter((t) => t.id !== id);
+    if (state.selectedId === id) state.selectedId = null;
     toast('Ride deleted', 'success');
-    onChange();
+    if (onChange) onChange();
   } catch (err) {
     if (err.unauthorized) {
       clearSession();
       toast('Session expired — please log in again.', 'error');
-      onChange();
+      if (onChange) onChange();
     } else {
       toast(err.message, 'error');
     }

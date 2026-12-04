@@ -185,7 +185,9 @@ button.secondary:hover { background: #f0f0f0; }
   font-size: 13px;
 }
 .ride:last-child { border-bottom: none; }
-.ride .ride-main { min-width: 0; flex: 1; }
+.ride .ride-main { min-width: 0; flex: 1; cursor: pointer; }
+.ride.selected { background: #eef4ff; border-radius: 8px; }
+.ride.selected .ride-name { color: var(--primary); }
 .ride .ride-name {
   font-weight: 600;
   white-space: nowrap;
@@ -244,6 +246,39 @@ button.secondary:hover { background: #f0f0f0; }
 .lb-col td.value { text-align: right; font-variant-numeric: tabular-nums; }
 .lb-col tr:first-child td { font-weight: 700; }
 .lb-name { display: inline-flex; align-items: center; gap: 7px; }
+
+/* ---- Elevation profile ---- */
+.profile {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 28px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  z-index: 1050;
+  padding: 10px 14px 8px;
+}
+.profile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.profile-head #profile-title {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile canvas { display: block; width: 100%; height: 140px; }
+
+@media (max-width: 720px) {
+  .profile canvas { height: 110px; }
+}
 
 /* ---- Overlay / toast / banners ---- */
 .overlay {

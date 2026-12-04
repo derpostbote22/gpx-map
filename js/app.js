@@ -3,21 +3,51 @@ import * as api from './api.js';
 import { USERS, EVERYONE_COLOR } from './config.js';
 import { renderAuth } from './auth.js';
 import { renderUpload } from './upload.js';
-import { initMap, renderMap } from './map.js';
+import { initMap, renderMap, updateMapSelection, fitTrack } from './map.js';
 import { renderLeaderboard } from './leaderboard.js';
 import { initSnapshot } from './snapshot.js';
 import { initVideo } from './video.js';
 import { initRides, renderRides } from './rides.js';
+import { loadPoints } from './gpxCache.js';
+import { renderProfile } from './profile.js';
 import { toast, escapeHtml } from './ui.js';
 
 const authSection = document.getElementById('auth-section');
 const uploadSection = document.getElementById('upload-section');
 const legendEl = document.getElementById('legend');
 const ridesEl = document.getElementById('rides');
+const profileEl = document.getElementById('profile');
 const leaderboardEl = document.getElementById('leaderboard');
 const leaderboardBody = document.getElementById('leaderboard-body');
 const emptyState = document.getElementById('empty-state');
 const configBanner = document.getElementById('config-banner');
+
+const ridesCallbacks = {
+  onSelect: (id) => selectTrack(id, { fit: true }),
+  onChange: () => {
+    renderPanels();
+    draw();
+  },
+};
+
+/** Selects (or toggles off) a ride, updating map, list and profile. */
+function selectTrack(id, options = {}) {
+  state.selectedId = id && state.selectedId !== id ? id : null;
+  updateMapSelection();
+  if (state.selectedId && options.fit) fitTrack(state.selectedId);
+  renderRides(ridesEl, ridesCallbacks);
+  updateProfile();
+}
+
+async function updateProfile() {
+  const track = state.tracks.find((t) => t.id === state.selectedId);
+  if (!track) {
+    profileEl.hidden = true;
+    return;
+  }
+  const points = await loadPoints(track);
+  renderProfile(profileEl, track, points);
+}
 
 function renderLegend() {
   const rows = USERS.map(
@@ -50,15 +80,16 @@ function renderPanels() {
   });
 
   renderLegend();
-  renderRides(ridesEl, () => {
-    renderPanels();
-    draw();
-  });
+  renderRides(ridesEl, ridesCallbacks);
 }
 
 async function draw() {
+  if (state.selectedId && !state.tracks.some((t) => t.id === state.selectedId)) {
+    state.selectedId = null;
+  }
   emptyState.hidden = state.tracks.length > 0;
   await renderMap();
+  updateProfile();
   if (leaderboardEl.classList.contains('open')) renderLeaderboard(leaderboardBody);
 }
 
@@ -125,7 +156,12 @@ function setupLeaderboard() {
   });
 }
 
-initMap();
+document.getElementById('profile-close').addEventListener('click', () => selectTrack(null));
+window.addEventListener('resize', () => {
+  if (state.selectedId) updateProfile();
+});
+
+initMap({ onSelect: (id) => selectTrack(id) });
 setupMenu();
 setupLeaderboard();
 initSnapshot();

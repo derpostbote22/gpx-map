@@ -205,6 +205,16 @@ When logged in, each entry in the sidebar's **Rides** list has:
 Any logged-in member can edit or delete any ride. Both actions commit straight
 to GitHub, so they are reversible via the repository's history if needed.
 
+## Inspecting a route
+
+Click a ride in the sidebar list, or click the route directly on the map, to
+select it. The route is highlighted (thicker line, others dimmed) and its
+**elevation profile** appears across the bottom of the map, with total ascent and
+descent. Click it again, click empty map, or press the profile's ✕ to deselect.
+
+Selecting from the list also zooms the map to that ride. The **⤓** button on each
+list entry downloads the original GPX file.
+
 ---
 
 ## Notes & limitations
