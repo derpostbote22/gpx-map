@@ -2271,5 +2271,26 @@
     ],
     "points": 3736,
     "simplified_points": 256
+  },
+  {
+    "id": "c6e57377-19a4-491b-bde4-334e4c94ae8a",
+    "name": "Daniela_Matthias_Kroatien1_2025.gpx",
+    "date": "2025-06",
+    "date_precision": "month",
+    "uploaded_by": "matthias",
+    "users": [
+      "matthias",
+      "daniela"
+    ],
+    "uploaded_at": "2026-12-05T19:03:39.476Z",
+    "original_file": "data/gpx/original/2025-06_daniela-matthias-kroatien1-2025_4f8ff7.gpx",
+    "simplified_file": "data/gpx/simplified/2025-06_daniela-matthias-kroatien1-2025_4f8ff7.gpx",
+    "distance_km": 79,
+    "elevation_gain_m": 1163,
+    "countries": [
+      "HR"
+    ],
+    "points": 1764,
+    "simplified_points": 157
   }
 ]
