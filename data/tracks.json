@@ -2208,5 +2208,26 @@
     ],
     "points": 21028,
     "simplified_points": 1375
+  },
+  {
+    "id": "f186f698-1f95-48a2-be87-093bacb54046",
+    "name": "Matthias_Hirtshals_Flensburg_1994_2.gpx",
+    "date": "1994-07",
+    "date_precision": "month",
+    "uploaded_by": "matthias",
+    "users": [
+      "matthias"
+    ],
+    "uploaded_at": "2026-12-05T19:01:44.527Z",
+    "original_file": "data/gpx/original/1994-07_matthias-hirtshals-flensburg-1994-2_39e802.gpx",
+    "simplified_file": "data/gpx/simplified/1994-07_matthias-hirtshals-flensburg-1994-2_39e802.gpx",
+    "distance_km": 383.8,
+    "elevation_gain_m": 1795,
+    "countries": [
+      "DE",
+      "DK"
+    ],
+    "points": 5899,
+    "simplified_points": 380
   }
 ]
