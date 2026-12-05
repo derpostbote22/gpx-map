@@ -2185,5 +2185,28 @@
     ],
     "points": 31482,
     "simplified_points": 460
+  },
+  {
+    "id": "4128e831-bc96-475c-9520-6d6a09e1f18b",
+    "name": "Matthias_Bremen_Oslo_1994.gpx",
+    "date": "1994-06",
+    "date_precision": "month",
+    "uploaded_by": "matthias",
+    "users": [
+      "matthias"
+    ],
+    "uploaded_at": "2026-12-05T19:01:20.974Z",
+    "original_file": "data/gpx/original/1994-06_matthias-bremen-oslo-1994_d0b7d3.gpx",
+    "simplified_file": "data/gpx/simplified/1994-06_matthias-bremen-oslo-1994_d0b7d3.gpx",
+    "distance_km": 1129.1,
+    "elevation_gain_m": 4723,
+    "countries": [
+      "DE",
+      "DK",
+      "NO",
+      "SE"
+    ],
+    "points": 21028,
+    "simplified_points": 1375
   }
 ]
