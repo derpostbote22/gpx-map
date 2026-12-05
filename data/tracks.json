@@ -2233,11 +2233,12 @@
   {
     "id": "89ea3546-5cdc-4411-a0c9-617bf5ec7f32",
     "name": "Daniela_Matthias_England1_1997.gpx",
-    "date": "1981-06",
+    "date": "1997-06",
     "date_precision": "month",
     "uploaded_by": "matthias",
     "users": [
-      "matthias"
+      "matthias",
+      "daniela"
     ],
     "uploaded_at": "2026-12-05T19:02:19.101Z",
     "original_file": "data/gpx/original/1981-06_daniela-matthias-england1-1997_307468.gpx",
