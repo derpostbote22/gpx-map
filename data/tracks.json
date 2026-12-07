@@ -2339,5 +2339,25 @@
     ],
     "points": 3556,
     "simplified_points": 294
+  },
+  {
+    "id": "3882606d-79d8-433d-850d-910534631581",
+    "name": "Daniela_Polen_1990.gpx",
+    "date": "1990-06",
+    "date_precision": "month",
+    "uploaded_by": "daniela",
+    "users": [
+      "daniela"
+    ],
+    "uploaded_at": "2026-12-07T00:43:26.068Z",
+    "original_file": "data/gpx/original/1990-06_daniela-polen-1990_d8f21a.gpx",
+    "simplified_file": "data/gpx/simplified/1990-06_daniela-polen-1990_d8f21a.gpx",
+    "distance_km": 399.3,
+    "elevation_gain_m": 1700,
+    "countries": [
+      "PL"
+    ],
+    "points": 5658,
+    "simplified_points": 466
   }
 ]
