@@ -2550,5 +2550,32 @@
     ],
     "points": 3624,
     "simplified_points": 334
+  },
+  {
+    "id": "72724b92-8ecd-45ae-a446-5c1d2427b77d",
+    "name": "Alle_Freiburg_2012.gpx",
+    "date": "2012-06",
+    "date_precision": "month",
+    "uploaded_by": "quentin",
+    "users": [
+      "matthias",
+      "daniela",
+      "jacob",
+      "linus",
+      "theo",
+      "bela",
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-07T20:58:04.775Z",
+    "original_file": "data/gpx/original/2012-06_alle-freiburg-2012_44c674.gpx",
+    "simplified_file": "data/gpx/simplified/2012-06_alle-freiburg-2012_44c674.gpx",
+    "distance_km": 229.4,
+    "elevation_gain_m": 999,
+    "countries": [
+      "DE",
+      "FR"
+    ],
+    "points": 4165,
+    "simplified_points": 244
   }
 ]
