@@ -2423,31 +2423,6 @@
     "simplified_points": 309
   },
   {
-    "id": "0d2affdd-6654-46ac-adef-01405e9200d2",
-    "name": "Alle_woLinusJacob_Jüterbog2016.gpx",
-    "date": "2016-06",
-    "date_precision": "month",
-    "uploaded_by": "daniela",
-    "users": [
-      "matthias",
-      "daniela",
-      "theo",
-      "bela",
-      "quentin"
-    ],
-    "uploaded_at": "2026-12-07T00:47:35.633Z",
-    "original_file": "data/gpx/original/2016-06_alle-wolinusjacob-juterbog2016_633c17.gpx",
-    "simplified_file": "data/gpx/simplified/2016-06_alle-wolinusjacob-juterbog2016_633c17.gpx",
-    "distance_km": 197.3,
-    "elevation_gain_m": 609,
-    "countries": [
-      "CZ",
-      "DE"
-    ],
-    "points": 3280,
-    "simplified_points": 244
-  },
-  {
     "id": "1f1c05e2-c044-4b6b-9eb4-411c4abe8318",
     "name": "DMQ_Potzlow_PolenBB_2018.gpx",
     "date": "2018-06",
