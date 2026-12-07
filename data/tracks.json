@@ -2515,5 +2515,26 @@
     ],
     "points": 2955,
     "simplified_points": 254
+  },
+  {
+    "id": "84672e52-8af0-47f2-9f3c-7a9347391c58",
+    "name": "Daniela_Matthias_FinnlandsInseln1_2026.gpx",
+    "date": "2026-08",
+    "date_precision": "month",
+    "uploaded_by": "daniela",
+    "users": [
+      "matthias",
+      "daniela"
+    ],
+    "uploaded_at": "2026-12-07T01:06:14.168Z",
+    "original_file": "data/gpx/original/2026-08_daniela-matthias-finnlandsinseln1-2026_1cbb6a.gpx",
+    "simplified_file": "data/gpx/simplified/2026-08_daniela-matthias-finnlandsinseln1-2026_1cbb6a.gpx",
+    "distance_km": 80,
+    "elevation_gain_m": 315,
+    "countries": [
+      "FI"
+    ],
+    "points": 1285,
+    "simplified_points": 86
   }
 ]
