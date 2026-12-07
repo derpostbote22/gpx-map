@@ -2469,5 +2469,29 @@
     ],
     "points": 2714,
     "simplified_points": 239
+  },
+  {
+    "id": "1a1a69be-117a-4abd-a8e9-f2081cb2286b",
+    "name": "Alle_woJacobLinus_Havelquelle_2019.gpx",
+    "date": "2019-06",
+    "date_precision": "month",
+    "uploaded_by": "daniela",
+    "users": [
+      "matthias",
+      "daniela",
+      "theo",
+      "bela",
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-07T00:48:33.038Z",
+    "original_file": "data/gpx/original/2019-06_alle-wojacoblinus-havelquelle-2019_474510.gpx",
+    "simplified_file": "data/gpx/simplified/2019-06_alle-wojacoblinus-havelquelle-2019_474510.gpx",
+    "distance_km": 305,
+    "elevation_gain_m": 909,
+    "countries": [
+      "DE"
+    ],
+    "points": 4437,
+    "simplified_points": 333
   }
 ]
