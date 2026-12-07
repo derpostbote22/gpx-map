@@ -150,7 +150,7 @@ export function drawTracks(ctx, items, project, { lineWidth = 2, opacity = 0.9 }
       const patterns = [
         [d, d * 2],
         [0, d, d, d],
-        [0, d * 2, d],
+        [0, d * 2, d, 0],
       ];
       owners.slice(0, 3).forEach((username, k) => {
         strokePath(ctx, path, USER_COLORS[username], lineWidth, 1, patterns[k]);

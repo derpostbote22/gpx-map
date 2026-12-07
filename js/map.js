@@ -87,7 +87,7 @@ function drawTrack(track, points) {
     // dashOffset, so the phase is baked into multi-element dash arrays: each
     // pattern has period 3d but its "on" segment sits at a different point.
     const d = BASE_WEIGHT * 3;
-    const patterns = [`${d} ${2 * d}`, `0 ${d} ${d} ${d}`, `0 ${2 * d} ${d}`];
+    const patterns = [`${d} ${2 * d}`, `0 ${d} ${d} ${d}`, `0 ${2 * d} ${d} 0`];
     owners.slice(0, 3).forEach((username, k) => {
       created.push(
         addLine(
