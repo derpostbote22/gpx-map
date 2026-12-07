@@ -173,6 +173,19 @@ button.secondary:hover { background: #f0f0f0; }
   display: inline-block;
   flex: none;
 }
+.dash3-sample {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  display: inline-block;
+  flex: none;
+  background: repeating-linear-gradient(
+    90deg,
+    #e3661c 0 6px,
+    #0095cf 6px 12px,
+    #19a12e 12px 18px
+  );
+}
 
 /* ---- Rides list ---- */
 .ride {

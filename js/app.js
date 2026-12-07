@@ -55,9 +55,10 @@ function renderLegend() {
       `<div class="legend-row"><span class="swatch" style="background:${u.color}"></span>${escapeHtml(u.name)}</div>`
   );
   rows.push(
-    `<div class="legend-row"><span class="swatch" style="background:${EVERYONE_COLOR}"></span>Everyone (3+)</div>`
+    `<div class="legend-row"><span class="swatch" style="background:${EVERYONE_COLOR}"></span>Everyone (4+)</div>`
   );
   rows.push('<div class="legend-row"><span class="dash-sample"></span>Dashed = shared by 2</div>');
+  rows.push('<div class="legend-row"><span class="dash3-sample"></span>Alternating = shared by 3</div>');
   legendEl.innerHTML = rows.join('');
 }
 

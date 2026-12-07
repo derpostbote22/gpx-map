@@ -111,15 +111,18 @@ export function drawWorld(ctx, world, project, { land, border, lineWidth = 1 }) 
   }
 }
 
-function strokePath(ctx, points, color, lineWidth, opacity, dash) {
+function strokePath(ctx, points, color, lineWidth, opacity, dash, dashOffset = 0) {
   ctx.save();
   ctx.beginPath();
   ctx.strokeStyle = color;
   ctx.lineWidth = lineWidth;
   ctx.globalAlpha = opacity;
-  ctx.lineCap = 'round';
+  ctx.lineCap = dash ? 'butt' : 'round';
   ctx.lineJoin = 'round';
-  if (dash) ctx.setLineDash(dash);
+  if (dash) {
+    ctx.setLineDash(dash);
+    ctx.lineDashOffset = dashOffset;
+  }
   for (let i = 0; i < points.length; i++) {
     const [x, y] = points[i];
     if (i === 0) ctx.moveTo(x, y);
@@ -130,8 +133,8 @@ function strokePath(ctx, points, color, lineWidth, opacity, dash) {
 }
 
 /**
- * Draws tracks using the notebook's colour rules: one owner solid, two owners
- * solid + dashed, three or more brown ("Everyone").
+ * Draws tracks by ownership: one owner solid, two owners solid + dashed, three
+ * owners alternating the three colours, four or more black ("Everyone").
  * `items` is [{ track, points }] where points are [lat, lon] pairs.
  */
 export function drawTracks(ctx, items, project, { lineWidth = 2, opacity = 0.9 } = {}) {
@@ -140,8 +143,14 @@ export function drawTracks(ctx, items, project, { lineWidth = 2, opacity = 0.9 }
     const path = points.map((p) => project(p[0], p[1]));
     const owners = (track.users || []).filter((u) => USER_COLORS[u]);
 
-    if (owners.length >= 3) {
+    if (owners.length >= 4) {
       strokePath(ctx, path, EVERYONE_COLOR, lineWidth, opacity);
+    } else if (owners.length === 3) {
+      // Alternate the three riders' colours along the line.
+      const dash = lineWidth * 3;
+      owners.slice(0, 3).forEach((username, k) => {
+        strokePath(ctx, path, USER_COLORS[username], lineWidth, 1, [dash, dash * 2], k * dash);
+      });
     } else if (owners.length === 2) {
       strokePath(ctx, path, USER_COLORS[owners[0]], lineWidth, opacity);
       strokePath(ctx, path, USER_COLORS[owners[1]], lineWidth, 1, [
@@ -191,8 +200,9 @@ function formatKm(km) {
 
 function legendEntries() {
   const entries = USERS.map((u) => ({ color: u.color, label: u.name, dash: false }));
-  entries.push({ color: EVERYONE_COLOR, label: 'Everyone (3+)', dash: false });
+  entries.push({ color: EVERYONE_COLOR, label: 'Everyone (4+)', dash: false });
   entries.push({ color: '#555555', label: 'Dashed = shared by 2', dash: true });
+  entries.push({ color: '#555555', label: 'Alternating = shared by 3', dash: 'triple' });
   return entries;
 }
 
@@ -210,16 +220,32 @@ export function drawLegend(ctx, x, y, { scale = 1 } = {}) {
   ctx.font = `${15 * scale}px system-ui, -apple-system, Segoe UI, sans-serif`;
   entries.forEach((entry, i) => {
     const cy = y + pad + rowH * i + rowH / 2;
-    ctx.save();
-    ctx.strokeStyle = entry.color;
-    ctx.lineWidth = 4 * scale;
-    ctx.lineCap = 'round';
-    if (entry.dash) ctx.setLineDash([6 * scale, 5 * scale]);
-    ctx.beginPath();
-    ctx.moveTo(x + pad, cy);
-    ctx.lineTo(x + pad + sw, cy);
-    ctx.stroke();
-    ctx.restore();
+    if (entry.dash === 'triple') {
+      const colors = USERS.slice(0, 3).map((u) => u.color);
+      const seg = sw / 3;
+      colors.forEach((color, idx) => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4 * scale;
+        ctx.lineCap = 'butt';
+        ctx.beginPath();
+        ctx.moveTo(x + pad + idx * seg, cy);
+        ctx.lineTo(x + pad + (idx + 1) * seg, cy);
+        ctx.stroke();
+        ctx.restore();
+      });
+    } else {
+      ctx.save();
+      ctx.strokeStyle = entry.color;
+      ctx.lineWidth = 4 * scale;
+      ctx.lineCap = 'round';
+      if (entry.dash) ctx.setLineDash([6 * scale, 5 * scale]);
+      ctx.beginPath();
+      ctx.moveTo(x + pad, cy);
+      ctx.lineTo(x + pad + sw, cy);
+      ctx.stroke();
+      ctx.restore();
+    }
     ctx.fillStyle = '#222';
     ctx.fillText(entry.label, x + pad + sw + 12 * scale, cy);
   });
@@ -364,7 +390,7 @@ export async function renderSnapshotScene(canvas, { loaded, rows, title, subtitl
 
   // Legend, bottom-left.
   const legendScale = 1.25 * s;
-  const legendHeight = 14 * legendScale * 2 + 9 * 28 * legendScale;
+  const legendHeight = 14 * legendScale * 2 + (USERS.length + 3) * 28 * legendScale;
   drawLegend(ctx, 40 * s, H - 40 * s - legendHeight, { scale: legendScale });
 
   // Leaderboard, top-right (optional).
@@ -430,7 +456,7 @@ export function drawVideoFrame(ctx, background, project, { loaded, dateLabel, di
 
   // Legend, bottom-left (single instance).
   const legendScale = 0.8 * s;
-  const legendHeight = 14 * legendScale * 2 + 9 * 28 * legendScale;
+  const legendHeight = 14 * legendScale * 2 + (USERS.length + 3) * 28 * legendScale;
   drawLegend(ctx, 20 * s, H - 30 * s - legendHeight, { scale: legendScale });
 
   // Progress bar.

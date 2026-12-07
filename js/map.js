@@ -80,8 +80,26 @@ function drawTrack(track, points) {
   const owners = (track.users || []).filter((u) => USER_COLORS[u]);
   const created = [];
 
-  if (owners.length >= 3) {
+  if (owners.length >= 4) {
     created.push(addLine(latlngs, { color: EVERYONE_COLOR, weight: BASE_WEIGHT, opacity: 0.9 }, track.id));
+  } else if (owners.length === 3) {
+    // Alternate the three riders' colours along the line.
+    const dash = BASE_WEIGHT * 3;
+    owners.slice(0, 3).forEach((username, k) => {
+      created.push(
+        addLine(
+          latlngs,
+          {
+            color: USER_COLORS[username],
+            weight: BASE_WEIGHT,
+            opacity: 1,
+            dashArray: `${dash} ${dash * 2}`,
+            dashOffset: `${k * dash}`,
+          },
+          track.id
+        )
+      );
+    });
   } else if (owners.length === 2) {
     created.push(addLine(latlngs, { color: USER_COLORS[owners[0]], weight: BASE_WEIGHT, opacity: 0.9 }, track.id));
     created.push(
