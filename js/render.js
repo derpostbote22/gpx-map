@@ -111,7 +111,7 @@ export function drawWorld(ctx, world, project, { land, border, lineWidth = 1 }) 
   }
 }
 
-function strokePath(ctx, points, color, lineWidth, opacity, dash, dashOffset = 0) {
+function strokePath(ctx, points, color, lineWidth, opacity, dash) {
   ctx.save();
   ctx.beginPath();
   ctx.strokeStyle = color;
@@ -119,10 +119,7 @@ function strokePath(ctx, points, color, lineWidth, opacity, dash, dashOffset = 0
   ctx.globalAlpha = opacity;
   ctx.lineCap = dash ? 'butt' : 'round';
   ctx.lineJoin = 'round';
-  if (dash) {
-    ctx.setLineDash(dash);
-    ctx.lineDashOffset = dashOffset;
-  }
+  if (dash) ctx.setLineDash(dash);
   for (let i = 0; i < points.length; i++) {
     const [x, y] = points[i];
     if (i === 0) ctx.moveTo(x, y);
@@ -146,10 +143,17 @@ export function drawTracks(ctx, items, project, { lineWidth = 2, opacity = 0.9 }
     if (owners.length >= 4) {
       strokePath(ctx, path, EVERYONE_COLOR, lineWidth, opacity);
     } else if (owners.length === 3) {
-      // Alternate the three riders' colours along the line.
-      const dash = lineWidth * 3;
+      // Alternate the three riders' colours. The phase is baked into
+      // multi-element dash arrays (each has period 3d, "on" at a different
+      // point), which works on both canvas and SVG renderers.
+      const d = lineWidth * 3;
+      const patterns = [
+        [d, d * 2],
+        [0, d, d, d],
+        [0, d * 2, d],
+      ];
       owners.slice(0, 3).forEach((username, k) => {
-        strokePath(ctx, path, USER_COLORS[username], lineWidth, 1, [dash, dash * 2], k * dash);
+        strokePath(ctx, path, USER_COLORS[username], lineWidth, 1, patterns[k]);
       });
     } else if (owners.length === 2) {
       strokePath(ctx, path, USER_COLORS[owners[0]], lineWidth, opacity);

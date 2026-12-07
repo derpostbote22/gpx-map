@@ -83,8 +83,11 @@ function drawTrack(track, points) {
   if (owners.length >= 4) {
     created.push(addLine(latlngs, { color: EVERYONE_COLOR, weight: BASE_WEIGHT, opacity: 0.9 }, track.id));
   } else if (owners.length === 3) {
-    // Alternate the three riders' colours along the line.
-    const dash = BASE_WEIGHT * 3;
+    // Alternate the three riders' colours. Leaflet's canvas renderer ignores
+    // dashOffset, so the phase is baked into multi-element dash arrays: each
+    // pattern has period 3d but its "on" segment sits at a different point.
+    const d = BASE_WEIGHT * 3;
+    const patterns = [`${d} ${2 * d}`, `0 ${d} ${d} ${d}`, `0 ${2 * d} ${d}`];
     owners.slice(0, 3).forEach((username, k) => {
       created.push(
         addLine(
@@ -93,8 +96,7 @@ function drawTrack(track, points) {
             color: USER_COLORS[username],
             weight: BASE_WEIGHT,
             opacity: 1,
-            dashArray: `${dash} ${dash * 2}`,
-            dashOffset: `${k * dash}`,
+            dashArray: patterns[k],
           },
           track.id
         )
