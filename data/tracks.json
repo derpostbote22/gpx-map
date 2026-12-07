@@ -2355,27 +2355,6 @@
     "simplified_points": 1120
   },
   {
-    "id": "b2c82075-71a3-4d6b-a16a-5e9bfd735b77",
-    "name": "Daniela_Baskenland2_Aug1995.gpx",
-    "date": "1995-08",
-    "date_precision": "month",
-    "uploaded_by": "daniela",
-    "users": [
-      "daniela"
-    ],
-    "uploaded_at": "2026-12-07T00:46:41.539Z",
-    "original_file": "data/gpx/original/1995-08_daniela-baskenland2-aug1995_2cd205.gpx",
-    "simplified_file": "data/gpx/simplified/1995-08_daniela-baskenland2-aug1995_2cd205.gpx",
-    "distance_km": 153,
-    "elevation_gain_m": 2858,
-    "countries": [
-      "ES",
-      "FR"
-    ],
-    "points": 4005,
-    "simplified_points": 309
-  },
-  {
     "id": "1f1c05e2-c044-4b6b-9eb4-411c4abe8318",
     "name": "DMQ_Potzlow_PolenBB_2018.gpx",
     "date": "2018-06",
