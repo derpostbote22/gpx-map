@@ -66,6 +66,16 @@
         <div class="media-body">
           <canvas id="snapshot-canvas"></canvas>
           <div class="media-controls">
+            <label class="field-inline">
+              <span>Print size</span>
+              <select id="snapshot-size">
+                <option value="2400">Screen · 2400 px</option>
+                <option value="3508">A4 · 300 dpi</option>
+                <option value="4961" selected>A3 · 300 dpi</option>
+                <option value="7016">A2 · 300 dpi</option>
+                <option value="9933">A1 · 300 dpi</option>
+              </select>
+            </label>
             <label class="check"><input type="checkbox" id="snapshot-leaderboard" /> Include leaderboard</label>
             <div class="spacer"></div>
             <button id="snapshot-download" class="primary">Download PNG</button>

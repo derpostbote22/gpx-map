@@ -182,9 +182,10 @@ Both are drawn on a canvas in the browser from the bundled country boundaries
 the look of the original notebook and works offline. The snapshot's aspect ratio
 matches the map extent, so the world isn't stretched.
 
-- **📸 Snapshot** (top-right) renders a 2400×2000 PNG with the world map, all
-tracks, the zoomed Europe inset, a title and a legend. Tick **Include
-leaderboard** to add the standings, then **Download PNG**.
+- **📸 Snapshot** (top-right) renders a print-ready PNG with the world map,
+  all tracks, the zoomed Europe inset, a title and a legend. Pick a **print
+  size** (Screen, or A4/A3/A2/A1 at 300 dpi), tick **Include leaderboard** to add
+  the standings, then **Download PNG**.
 - **🎬 Video** records a time-lapse with the browser's `MediaRecorder`. Rides
   appear in date order as distance is revealed at the chosen **pace
   (km/week)**; the date label moves forward as rides come up. Rides from the
@@ -234,5 +235,14 @@ list entry downloads the original GPX file.
 - **One commit per upload** keeps history tidy and triggers a single deploy. The
   `vercel.json` `ignoreCommand` skips rebuilds for data-only commits, since the
   map data is fetched at runtime.
-- To change the colour of a member, edit `js/config.js`. Keep the usernames in
-  sync between `js/config.js` and `lib/users.js`.
+- To change a member's colour, edit `js/config.js`. The palette is chosen for
+  maximum perceptual separation (CIELAB) on the light map background, with black
+  for "Everyone". Keep the usernames in sync between `js/config.js` and
+  `lib/users.js`.
+
+### Print formats
+
+The snapshot downloads as **PNG at 300 dpi**, which is standard print quality —
+A3 gives 4961×2714 px, A2 gives 7016×3838 px. If you need to scale up further
+without any pixelation, a vector **PDF or SVG** is the alternative; ask and it
+can be added.

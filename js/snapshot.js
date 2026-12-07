@@ -4,20 +4,15 @@ import { renderSnapshotScene, mainMapAspect } from './render.js';
 import { aggregate } from './leaderboard.js';
 import { toast } from './ui.js';
 
-const WIDTH = 2400;
-const HEIGHT = Math.round(WIDTH / mainMapAspect());
-
 export function initSnapshot() {
   const modal = document.getElementById('snapshot');
   const canvas = document.getElementById('snapshot-canvas');
+  const sizeSelect = document.getElementById('snapshot-size');
   const includeLeaderboard = document.getElementById('snapshot-leaderboard');
   const downloadBtn = document.getElementById('snapshot-download');
   const status = document.getElementById('snapshot-status');
   const closeBtn = document.getElementById('snapshot-close');
   const toggle = document.getElementById('snapshot-toggle');
-
-  canvas.width = WIDTH;
-  canvas.height = HEIGHT;
 
   let loaded = null;
 
@@ -29,7 +24,14 @@ export function initSnapshot() {
   }
 
   async function draw() {
-    status.textContent = 'Loading rides…';
+    const width = parseInt(sizeSelect.value, 10) || 2400;
+    canvas.width = width;
+    canvas.height = Math.round(width / mainMapAspect());
+
+    status.textContent = `Rendering ${canvas.width} × ${canvas.height} px…`;
+    // Let the status paint before the (synchronous) render blocks the thread.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
     try {
       loaded = await loadAllPoints(state.tracks);
       await renderSnapshotScene(canvas, {
@@ -38,11 +40,13 @@ export function initSnapshot() {
         title: 'Our Rides',
         subtitle: subtitle(),
       });
-      status.textContent = includeLeaderboard.checked
-        ? 'Snapshot ready, with leaderboard.'
-        : 'Snapshot ready.';
+      status.textContent = `Ready — ${canvas.width} × ${canvas.height} px${
+        includeLeaderboard.checked ? ', with leaderboard' : ''
+      }.`;
     } catch (err) {
-      status.textContent = (err && err.message) || 'Could not render the snapshot.';
+      status.textContent =
+        (err && err.message) ||
+        'Could not render the snapshot — try a smaller print size.';
     }
   }
 
@@ -63,17 +67,18 @@ export function initSnapshot() {
     if (event.target === modal) close();
   });
   includeLeaderboard.addEventListener('change', draw);
+  sizeSelect.addEventListener('change', draw);
 
   downloadBtn.addEventListener('click', () => {
     canvas.toBlob((blob) => {
       if (!blob) {
-        toast('Could not create the image.', 'error');
+        toast('Could not create the image — try a smaller print size.', 'error');
         return;
       }
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `our-rides-map-${new Date().toISOString().slice(0, 10)}.png`;
+      link.download = `our-rides-map-${canvas.width}px-${new Date().toISOString().slice(0, 10)}.png`;
       link.click();
       URL.revokeObjectURL(url);
     }, 'image/png');
