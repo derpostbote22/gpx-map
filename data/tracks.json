@@ -2556,5 +2556,26 @@
     ],
     "points": 1173,
     "simplified_points": 72
+  },
+  {
+    "id": "fcab9168-52bd-48b8-a723-53ab0a32dfa9",
+    "name": "Daniela_Baskenland2_Jul1995.gpx",
+    "date": "1995-07",
+    "date_precision": "month",
+    "uploaded_by": "daniela",
+    "users": [
+      "daniela"
+    ],
+    "uploaded_at": "2026-12-07T21:26:48.267Z",
+    "original_file": "data/gpx/original/1995-07_daniela-baskenland2-jul1995_40162c.gpx",
+    "simplified_file": "data/gpx/simplified/1995-07_daniela-baskenland2-jul1995_40162c.gpx",
+    "distance_km": 380.9,
+    "elevation_gain_m": 5155,
+    "countries": [
+      "ES",
+      "FR"
+    ],
+    "points": 8818,
+    "simplified_points": 649
   }
 ]
