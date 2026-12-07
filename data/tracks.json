@@ -2338,5 +2338,26 @@
     ],
     "points": 12258,
     "simplified_points": 906
+  },
+  {
+    "id": "c03c3431-d19f-47f8-8fb2-0fd1f3c5b3c5",
+    "name": "Daniela_Matthias_England2_1997.gpx",
+    "date": "1997-07",
+    "date_precision": "month",
+    "uploaded_by": "daniela",
+    "users": [
+      "matthias",
+      "daniela"
+    ],
+    "uploaded_at": "2026-12-07T00:45:22.304Z",
+    "original_file": "data/gpx/original/1997-07_daniela-matthias-england2-1997_c78b9d.gpx",
+    "simplified_file": "data/gpx/simplified/1997-07_daniela-matthias-england2-1997_c78b9d.gpx",
+    "distance_km": 123.8,
+    "elevation_gain_m": 1470,
+    "countries": [
+      "GB"
+    ],
+    "points": 3205,
+    "simplified_points": 220
   }
 ]
