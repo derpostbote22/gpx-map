@@ -2313,5 +2313,31 @@
     ],
     "points": 8181,
     "simplified_points": 668
+  },
+  {
+    "id": "b2ef4e5e-0b9e-4828-a0de-fb6b6c59cbe1",
+    "name": "Alle_Buch_2012.gpx",
+    "date": "2009-06",
+    "date_precision": "month",
+    "uploaded_by": "daniela",
+    "users": [
+      "matthias",
+      "daniela",
+      "jacob",
+      "linus",
+      "theo",
+      "bela",
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-07T00:41:09.776Z",
+    "original_file": "data/gpx/original/2009-06_alle-buch-2012_1b0a25.gpx",
+    "simplified_file": "data/gpx/simplified/2009-06_alle-buch-2012_1b0a25.gpx",
+    "distance_km": 251.8,
+    "elevation_gain_m": 974,
+    "countries": [
+      "DE"
+    ],
+    "points": 3556,
+    "simplified_points": 294
   }
 ]
