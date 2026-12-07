@@ -69,16 +69,17 @@
             <label class="field-inline">
               <span>Print size</span>
               <select id="snapshot-size">
-                <option value="2400">Screen · 2400 px</option>
-                <option value="3508">A4 · 300 dpi</option>
-                <option value="4961" selected>A3 · 300 dpi</option>
-                <option value="7016">A2 · 300 dpi</option>
-                <option value="9933">A1 · 300 dpi</option>
+                <option value="2400" data-mm="420x297">Screen · 2400 px</option>
+                <option value="3508" data-mm="297x210">A4 · 300 dpi</option>
+                <option value="4961" data-mm="420x297" selected>A3 · 300 dpi</option>
+                <option value="7016" data-mm="594x420">A2 · 300 dpi</option>
+                <option value="9933" data-mm="841x594">A1 · 300 dpi</option>
               </select>
             </label>
             <label class="check"><input type="checkbox" id="snapshot-leaderboard" /> Include leaderboard</label>
             <div class="spacer"></div>
             <button id="snapshot-download" class="primary">Download PNG</button>
+            <button id="snapshot-pdf" class="secondary">Download PDF</button>
           </div>
           <p class="status" id="snapshot-status"></p>
         </div>

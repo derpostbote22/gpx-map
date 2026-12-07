@@ -4,12 +4,80 @@ import { renderSnapshotScene, mainMapAspect } from './render.js';
 import { aggregate } from './leaderboard.js';
 import { toast } from './ui.js';
 
+/** Builds a minimal single-page PDF (A-series size) with the snapshot as a JPEG. */
+function buildPdf(jpegBytes, imgW, imgH, pageWmm, pageHmm) {
+  const mmToPt = (mm) => (mm * 72) / 25.4;
+  const pageW = mmToPt(pageWmm);
+  const pageH = mmToPt(pageHmm);
+
+  const encoder = new TextEncoder();
+  const parts = [];
+  let length = 0;
+  const offsets = [];
+  const push = (data) => {
+    const bytes = typeof data === 'string' ? encoder.encode(data) : data;
+    parts.push(bytes);
+    length += bytes.length;
+  };
+
+  // Fit the image to the page, centred.
+  const scale = Math.min(pageW / imgW, pageH / imgH);
+  const drawW = imgW * scale;
+  const drawH = imgH * scale;
+  const x = (pageW - drawW) / 2;
+  const y = (pageH - drawH) / 2;
+  const content = encoder.encode(
+    `q\n${drawW.toFixed(2)} 0 0 ${drawH.toFixed(2)} ${x.toFixed(2)} ${y.toFixed(2)} cm\n/Im0 Do\nQ\n`
+  );
+
+  push('%PDF-1.4\n');
+  push(new Uint8Array([0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a])); // binary marker
+
+  offsets[1] = length;
+  push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+  offsets[2] = length;
+  push('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+  offsets[3] = length;
+  push(
+    `3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW.toFixed(2)} ${pageH.toFixed(2)}] ` +
+      '/Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>\nendobj\n'
+  );
+  offsets[4] = length;
+  push(`4 0 obj\n<< /Length ${content.length} >>\nstream\n`);
+  push(content);
+  push('endstream\nendobj\n');
+  offsets[5] = length;
+  push(
+    `5 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} ` +
+      `/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`
+  );
+  push(jpegBytes);
+  push('\nendstream\nendobj\n');
+
+  const xrefStart = length;
+  let xref = 'xref\n0 6\n0000000000 65535 f \n';
+  for (let i = 1; i <= 5; i += 1) {
+    xref += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+  }
+  push(xref);
+  push(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF\n`);
+
+  const out = new Uint8Array(length);
+  let pos = 0;
+  for (const part of parts) {
+    out.set(part, pos);
+    pos += part.length;
+  }
+  return out;
+}
+
 export function initSnapshot() {
   const modal = document.getElementById('snapshot');
   const canvas = document.getElementById('snapshot-canvas');
   const sizeSelect = document.getElementById('snapshot-size');
   const includeLeaderboard = document.getElementById('snapshot-leaderboard');
   const downloadBtn = document.getElementById('snapshot-download');
+  const pdfBtn = document.getElementById('snapshot-pdf');
   const status = document.getElementById('snapshot-status');
   const closeBtn = document.getElementById('snapshot-close');
   const toggle = document.getElementById('snapshot-toggle');
@@ -82,5 +150,23 @@ export function initSnapshot() {
       link.click();
       URL.revokeObjectURL(url);
     }, 'image/png');
+  });
+
+  pdfBtn.addEventListener('click', async () => {
+    const option = sizeSelect.selectedOptions[0];
+    const [pageWmm, pageHmm] = (option.dataset.mm || '420x297').split('x').map(Number);
+    const jpegBlob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.95));
+    if (!jpegBlob) {
+      toast('Could not create the PDF — try a smaller print size.', 'error');
+      return;
+    }
+    const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
+    const pdf = buildPdf(jpegBytes, canvas.width, canvas.height, pageWmm, pageHmm);
+    const url = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `our-rides-map-${canvas.width}px-${new Date().toISOString().slice(0, 10)}.pdf`;
+    link.click();
+    URL.revokeObjectURL(url);
   });
 }
