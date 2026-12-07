@@ -1709,32 +1709,6 @@
     "simplified_points": 426
   },
   {
-    "id": "2c2ceac5-bebe-4d63-8687-c955888cbff4",
-    "name": "Alle_Buchholz_Wismar_2010.gpx",
-    "date": "2010-06",
-    "date_precision": "month",
-    "uploaded_by": "daniela",
-    "users": [
-      "matthias",
-      "daniela",
-      "jacob",
-      "linus",
-      "theo",
-      "bela",
-      "quentin"
-    ],
-    "uploaded_at": "2026-12-04T12:26:01.169Z",
-    "original_file": "data/gpx/original/2010-06_alle-buchholz-wismar-2010_1a68b9.gpx",
-    "simplified_file": "data/gpx/simplified/2010-06_alle-buchholz-wismar-2010_1a68b9.gpx",
-    "distance_km": 218.4,
-    "elevation_gain_m": 540,
-    "countries": [
-      "DE"
-    ],
-    "points": 3221,
-    "simplified_points": 252
-  },
-  {
     "id": "09d8b7e6-e9ce-41c0-91b3-639aaf53db70",
     "name": "Alle_Freiburg_2012.gpx",
     "date": "2012-06",
