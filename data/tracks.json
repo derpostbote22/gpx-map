@@ -2555,5 +2555,27 @@
     ],
     "points": 3313,
     "simplified_points": 279
+  },
+  {
+    "id": "955fd7f0-c7d2-4ede-bfde-0d417f485cf8",
+    "name": "DMQ_Taunus_2022.gpx",
+    "date": "2022-06",
+    "date_precision": "month",
+    "uploaded_by": "daniela",
+    "users": [
+      "matthias",
+      "daniela",
+      "quentin"
+    ],
+    "uploaded_at": "2026-12-07T01:07:52.030Z",
+    "original_file": "data/gpx/original/2022-06_dmq-taunus-2022_2c385a.gpx",
+    "simplified_file": "data/gpx/simplified/2022-06_dmq-taunus-2022_2c385a.gpx",
+    "distance_km": 189.4,
+    "elevation_gain_m": 1819,
+    "countries": [
+      "DE"
+    ],
+    "points": 3624,
+    "simplified_points": 334
   }
 ]
