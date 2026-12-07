@@ -18,13 +18,18 @@ export function initMap(options = {}) {
     3
   );
 
-  // Keyless basemaps whose place names are in the Latin alphabet (Esri).
-  // OSM / OpenTopoMap label places in the local script, so they are not used.
+  // Keyless basemaps.
+  //
+  // "Map" intentionally uses OpenStreetMap, which labels places in the local
+  // script (so it can show e.g. Greek, Cyrillic or Arabic names). "Terrain"
+  // and "Light" use Esri layers whose place names stay in the Latin alphabet.
+  // The layer-control labels make that difference clear to the user.
   const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services';
 
-  const streets = L.tileLayer(`${esri}/World_Street_Map/MapServer/tile/{z}/{y}/{x}`, {
+  const streets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    attribution: 'Tiles &copy; Esri',
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   });
 
   const terrain = L.tileLayer(`${esri}/World_Topo_Map/MapServer/tile/{z}/{y}/{x}`, {
@@ -51,7 +56,11 @@ export function initMap(options = {}) {
 
   L.control
     .layers(
-      { Map: streets, Terrain: terrain, Light: light },
+      {
+        'Map (local names)': streets,
+        'Terrain (Latin)': terrain,
+        'Light (Latin)': light,
+      },
       {},
       { position: 'topright', collapsed: true }
     )

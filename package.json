@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Shared GPX map and leaderboard for a group of cyclists. Static frontend + Vercel serverless functions; data is stored in a GitHub repo.",
+  "scripts": {
+    "dev": "node scripts/dev-server.js"
+  },
   "engines": {
     "node": ">=18"
   }
