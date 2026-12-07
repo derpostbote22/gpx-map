@@ -2359,5 +2359,26 @@
     ],
     "points": 3205,
     "simplified_points": 220
+  },
+  {
+    "id": "5e0479f1-5e6b-4278-9d26-d0ec754f4722",
+    "name": "Daniela_Passau_Italien_1993.gpx",
+    "date": "1993-07",
+    "date_precision": "month",
+    "uploaded_by": "daniela",
+    "users": [
+      "daniela"
+    ],
+    "uploaded_at": "2026-12-07T00:45:49.997Z",
+    "original_file": "data/gpx/original/1993-07_daniela-passau-italien-1993_8c1f03.gpx",
+    "simplified_file": "data/gpx/simplified/1993-07_daniela-passau-italien-1993_8c1f03.gpx",
+    "distance_km": 828.1,
+    "elevation_gain_m": 6428,
+    "countries": [
+      "AT",
+      "IT"
+    ],
+    "points": 16734,
+    "simplified_points": 1120
   }
 ]
