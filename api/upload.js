@@ -4,8 +4,8 @@ const crypto = require('crypto');
 const zlib = require('zlib');
 const { requireUser } = require('../lib/auth');
 const { getUsers } = require('../lib/users');
-const { getRepoConfig, getFile, commitFiles } = require('../lib/github');
-const { normalizeDate } = require('../lib/dates');
+const { getRepoConfig, isConfigured, getFile, commitFiles } = require('../lib/github');
+const { normalizePeriod, withPeriod } = require('../lib/dates');
 const gpx = require('../lib/gpx');
 
 // The browser gzips the GPX before sending, so the request body stays under
@@ -44,7 +44,7 @@ module.exports = async (req, res) => {
   if (!user) return res.status(401).json({ error: 'Please log in first.' });
 
   const cfg = getRepoConfig();
-  if (!cfg || !process.env.GITHUB_TOKEN) {
+  if (!isConfigured(cfg)) {
     return res
       .status(500)
       .json({ error: 'Server is not configured (missing GITHUB_TOKEN or GITHUB_REPO).' });
@@ -52,7 +52,7 @@ module.exports = async (req, res) => {
 
   const body = req.body || {};
   const originalName = String(body.originalName || 'track.gpx');
-  const normalized = normalizeDate(body.date);
+  const period = normalizePeriod(body);
 
   // Accept either a gzipped payload (base64) or plain GPX text.
   let gpxText = body.gpxText;
@@ -77,10 +77,11 @@ module.exports = async (req, res) => {
   if (!/<gpx[\s>]/i.test(gpxText)) {
     return res.status(400).json({ error: 'That does not look like a valid GPX file.' });
   }
-  if (!normalized) {
-    return res.status(400).json({ error: 'Please provide a valid date (a year, or year-month).' });
+  if (!period) {
+    return res
+      .status(400)
+      .json({ error: 'Please provide a valid date range (a start date, or a year/month).' });
   }
-  const { date, precision } = normalized;
 
   const points = gpx.parseGpxPoints(gpxText);
   if (points.length < 2) {
@@ -101,7 +102,7 @@ module.exports = async (req, res) => {
   owners = Array.from(new Set(owners));
 
   const shortId = crypto.randomBytes(3).toString('hex');
-  const filename = `${date}_${slugify(originalName)}_${shortId}.gpx`;
+  const filename = `${period.date}_${slugify(originalName)}_${shortId}.gpx`;
   const originalPath = `data/gpx/original/${filename}`;
   const simplifiedPath = `data/gpx/simplified/${filename}`;
 
@@ -120,8 +121,10 @@ module.exports = async (req, res) => {
   const entry = {
     id: crypto.randomUUID(),
     name: originalName,
-    date,
-    date_precision: precision,
+    date: period.date,
+    date_precision: period.date_precision,
+    start_date: period.start_date,
+    end_date: period.end_date,
     uploaded_by: user.username,
     users: owners,
     uploaded_at: new Date().toISOString(),
@@ -153,5 +156,5 @@ module.exports = async (req, res) => {
     },
   ]);
 
-  return res.status(200).json({ ok: true, track: entry, tracks });
+  return res.status(200).json({ ok: true, track: entry, tracks: tracks.map(withPeriod) });
 };

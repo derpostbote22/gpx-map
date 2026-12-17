@@ -36,8 +36,9 @@ variable (see below) — that overrides the defaults without touching the code.
 
 1. Someone logs in via the side menu. The server checks the password and returns
    a signed session token; the browser stores it.
-2. They upload a `.gpx` file, pick the year (and optionally the month), and tick
-   which members the ride belongs to.
+2. They upload a `.gpx` file, enter the ride's **start and end dates** — or
+   switch to "Only month / year" if the exact days aren't known — and tick which
+   members the ride belongs to.
 3. The server:
    - reads the GPX and calculates distance, elevation gain and visited countries,
    - writes a **shape-preserving simplified** copy (Douglas-Peucker, ~`SIMPLIFY_M`
@@ -64,8 +65,10 @@ Each entry in `tracks.json` looks like:
 {
   "id": "…",
   "name": "Alps_day3.gpx",
+  "start_date": "2021-07-14",
+  "end_date": "2021-07-18",
   "date": "2021-07",
-  "date_precision": "month",
+  "date_precision": "day",
   "uploaded_by": "jacob",
   "users": ["jacob", "theo"],
   "uploaded_at": "2021-08-01T10:00:00.000Z",
@@ -150,14 +153,44 @@ git push -u origin main
 
 ## Local development
 
+No dependencies and no build step — just run:
+
+```bash
+npm run dev
+```
+
+Open <http://localhost:3000>. This serves the static site and runs the **real**
+`/api` handlers against a throwaway, writable data folder (`.local-data/`)
+instead of GitHub, so you can test the whole site — including **login, upload,
+edit and delete** — without committing anything or touching the real repository.
+
+- On first run the sandbox is seeded from `data/tracks.json`.
+- Uploads/edits/deletes write **only** inside `.local-data/` (git-ignored).
+- Checked-in GPX files are still served read-only, so the map is populated.
+- Code changes under `api/` and `lib/` are picked up on the next request — no
+  restart needed for those. Restart the server after changing `scripts/`.
+
+Useful commands:
+
+```bash
+npm run dev -- --port 4000   # different port
+npm run dev:reset            # wipe the sandbox and start from data/tracks.json
+```
+
+Any of the built-in accounts (see the table at the top) works, e.g.
+`jacob` / `jacob123`.
+
+### Testing against real Vercel environment variables
+
+If you specifically need to verify behaviour with GitHub and the deployed
+environment (e.g. the `GITHUB_TOKEN` path), use the Vercel CLI instead. Note
+that mutations from this mode commit to the **real** repository:
+
 ```bash
 npm i -g vercel        # once
 cp .env.example .env   # then fill in the values
 vercel dev
 ```
-
-Open the printed local URL. `vercel dev` runs both the static site and the
-`/api` functions.
 
 ---
 
@@ -186,11 +219,13 @@ matches the map extent, so the world isn't stretched.
   tracks, the zoomed Europe inset, a title and a legend. Pick a **print size**
   (Screen, or A4/A3/A2/A1 at 300 dpi), tick **Include leaderboard** to add the
   standings, then **Download PNG** or **Download PDF**.
-- **🎬 Video** records a time-lapse with the browser's `MediaRecorder`. Rides
-  appear in date order as distance is revealed at the chosen **pace
-  (km/week)**; the date label moves forward as rides come up. Rides from the
-  **same month animate together**, while different months always play one after
-  the other. Press **Play & record**, watch it, then **Download video** (WebM).
+- **🎬 Video** records a cinematic time-lapse with the browser's
+  `MediaRecorder`. A virtual clock runs from the first ride to the last, and the
+  camera **moves continuously to wherever the action is**: when one ride is in
+  progress it zooms in on it, and when several overlap it frames all of them at
+  once. Finished rides fade into the background, empty gaps are skipped quickly,
+  and the date label advances as you go. Choose a clip **Length** (30–90 s),
+  press **Play & record**, watch it, then **Download video** (WebM).
 
 ---
 
@@ -198,8 +233,8 @@ matches the map extent, so the world isn't stretched.
 
 When logged in, each entry in the sidebar's **Rides** list has:
 
-- **✎** — edit the date (year / optional month) and which members the ride is
-  attributed to.
+- **✎** — edit the start/end dates (or just the month/year) and which members
+  the ride is attributed to.
 - **🗑** — delete the ride. This removes the entry **and both GPX files**
   (original and simplified) from the repository in a single commit.
 
@@ -215,6 +250,44 @@ descent. Click it again, click empty map, or press the profile's ✕ to deselect
 
 Selecting from the list also zooms the map to that ride. The **⤓** button on each
 list entry downloads the original GPX file.
+
+---
+
+## Focusing on one rider & exporting
+
+Click a rider in the **Legend** to focus on the rides they took part in. Their
+rides are drawn in a single high-contrast colour, everything else fades into the
+background, and the Rides list narrows to just theirs. The snapshot and video
+follow the same focus, so you get a clean one-rider map.
+
+While focused, the focus toolbar offers:
+
+- **GPX** — downloads all of that rider's rides as one multi-track `.gpx` file
+  (built from the original uploads).
+- **CSV** — downloads a spreadsheet-style list (dates, distance, climb, …).
+- **Show all** — clears the focus.
+
+---
+
+## Dates
+
+Every ride is stored with exact `start_date` and `end_date` values
+(`YYYY-MM-DD`). There is no separate "rough" state in the data.
+
+- **Uploads** ask for exact start/end dates first, but you can switch to "Only
+  month / year" when the exact days aren't known. Rough input is converted to
+  exact dates on save: a month becomes the first–last day of that month, and a
+  bare year becomes 1–30 June.
+- **Edits** only ever offer exact dates.
+- **Older rides** are converted automatically: a stored month becomes that
+  month's first–last day, and a stored year becomes 1–30 June.
+
+To write those exact dates into `data/tracks.json` itself (recommended once, so
+ the committed data is fully converted):
+
+```bash
+npm run migrate-dates
+```
 
 ---
 

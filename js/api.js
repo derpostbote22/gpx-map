@@ -53,8 +53,8 @@ async function authedPost(url, payload, fallbackMessage) {
   return data;
 }
 
-export function editRide(id, date, users) {
-  return authedPost('/api/edit', { id, date, users }, 'Could not update the ride.');
+export function editRide(id, dates, users) {
+  return authedPost('/api/edit', { id, ...dates, users }, 'Could not update the ride.');
 }
 
 export function deleteRide(id) {

@@ -13,6 +13,9 @@
 
 * { box-sizing: border-box; }
 
+/* Make the `hidden` attribute win over display rules like `.row { display:flex }`. */
+[hidden] { display: none !important; }
+
 html, body {
   margin: 0;
   height: 100%;
@@ -123,6 +126,7 @@ html, body {
 input[type=text],
 input[type=password],
 input[type=number],
+input[type=date],
 select,
 input[type=file] {
   width: 100%;
@@ -173,6 +177,59 @@ button.secondary:hover { background: #f0f0f0; }
   display: inline-block;
   flex: none;
 }
+/* Clickable rider rows + focus toolbar */
+.legend-row.rider {
+  width: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 4px 6px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  font-size: 14px;
+}
+.legend-row.rider:hover { background: #f0f2f5; }
+.legend-row.rider.active { background: #fde7f0; font-weight: 600; }
+.legend-row.rider.dim { opacity: 0.5; }
+.focus-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.focus-actions { display: inline-flex; gap: 4px; }
+.focus-actions .link-btn { border: 1px solid var(--border); padding: 3px 8px; }
+
+/* Exact / rough date segmented control */
+.seg { display: flex; gap: 6px; margin-top: 2px; }
+.seg-opt {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 8px;
+  font-size: 13px;
+  cursor: pointer;
+  background: #fff;
+}
+.seg-opt:has(input:checked) {
+  border-color: var(--primary);
+  background: #eef4ff;
+  color: var(--primary);
+  font-weight: 600;
+}
+.seg-opt input { width: auto; }
+
 .dash3-sample {
   width: 18px;
   height: 4px;

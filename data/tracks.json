@@ -3,7 +3,7 @@
     "id": "616692e0-d26c-415c-8046-6be6292e469b",
     "name": "jacob_bolton_marple bridge_Apr2018.gpx",
     "date": "2021-04",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -17,13 +17,15 @@
       "GB"
     ],
     "points": 1245,
-    "simplified_points": 70
+    "simplified_points": 70,
+    "start_date": "2021-04-01",
+    "end_date": "2021-04-30"
   },
   {
     "id": "45f19b3e-b633-47e9-84ea-71e8b7d4d0c3",
     "name": "Alle_Deutschlandtour1_May2013.gpx",
     "date": "2013-05",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "matthias",
@@ -43,13 +45,15 @@
       "DE"
     ],
     "points": 16063,
-    "simplified_points": 1016
+    "simplified_points": 1016,
+    "start_date": "2013-05-01",
+    "end_date": "2013-05-31"
   },
   {
     "id": "f07b4cdd-7461-4212-88c6-c665f3b6cde8",
     "name": "Alle_Deutschlandtour2_May2013.gpx",
     "date": "2013-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "matthias",
@@ -69,13 +73,15 @@
       "DE"
     ],
     "points": 1243,
-    "simplified_points": 100
+    "simplified_points": 100,
+    "start_date": "2013-06-01",
+    "end_date": "2013-06-30"
   },
   {
     "id": "1b62e874-1d9c-402e-a2f5-e9ec2df75197",
     "name": "Alle_Deutschlandtour3_Jul2013.gpx",
     "date": "2013-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "matthias",
@@ -95,13 +101,15 @@
       "DE"
     ],
     "points": 2425,
-    "simplified_points": 192
+    "simplified_points": 192,
+    "start_date": "2013-07-01",
+    "end_date": "2013-07-31"
   },
   {
     "id": "ed3d9a2c-985a-4cfa-aad5-91ebf3b2c5f1",
     "name": "Alle_Radfernweg Berlin-Usedom_2015.gpx",
     "date": "2012-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "matthias",
@@ -121,13 +129,15 @@
       "DE"
     ],
     "points": 4288,
-    "simplified_points": 377
+    "simplified_points": 377,
+    "start_date": "2012-06-01",
+    "end_date": "2012-06-30"
   },
   {
     "id": "d91c7b95-8b65-4ab2-b31b-4b8f6bddba6a",
     "name": "Alle_salzburg-monfalcone_Jun2014.gpx",
     "date": "2014-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "matthias",
@@ -148,13 +158,15 @@
       "IT"
     ],
     "points": 11596,
-    "simplified_points": 615
+    "simplified_points": 615,
+    "start_date": "2014-06-01",
+    "end_date": "2014-06-30"
   },
   {
     "id": "32de8e8f-5295-4d60-b697-b7a8a7fad7e4",
     "name": "Alle-tschechei_Jun2015.gpx",
     "date": "2015-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "matthias",
@@ -175,13 +187,15 @@
       "PL"
     ],
     "points": 9136,
-    "simplified_points": 643
+    "simplified_points": 643,
+    "start_date": "2015-06-01",
+    "end_date": "2015-06-30"
   },
   {
     "id": "2b4f7235-6899-413f-85f4-f5b1a6dc4229",
     "name": "jacob_brighton_Oct2023.gpx",
     "date": "2023-10",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -195,13 +209,15 @@
       "GB"
     ],
     "points": 2099,
-    "simplified_points": 125
+    "simplified_points": 125,
+    "start_date": "2023-10-01",
+    "end_date": "2023-10-31"
   },
   {
     "id": "5c67dacc-fba2-490d-a7c4-0753440592e2",
     "name": "jacob_chichester_Sep2025.gpx",
     "date": "2025-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -215,13 +231,15 @@
       "GB"
     ],
     "points": 2709,
-    "simplified_points": 161
+    "simplified_points": 161,
+    "start_date": "2025-09-01",
+    "end_date": "2025-09-30"
   },
   {
     "id": "1a0e116f-bd18-41a3-958c-dc3f7c9ceba4",
     "name": "Jacob_Croatia_Nov2022.gpx",
     "date": "2022-11",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -235,13 +253,15 @@
       "HR"
     ],
     "points": 1688,
-    "simplified_points": 85
+    "simplified_points": 85,
+    "start_date": "2022-11-01",
+    "end_date": "2022-11-30"
   },
   {
     "id": "97bff885-01fd-485f-8f40-7d83fb0b0745",
     "name": "Jacob_Croatia_Oct2022.gpx",
     "date": "2022-10",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -253,13 +273,15 @@
     "elevation_gain_m": 3015,
     "countries": [],
     "points": 3774,
-    "simplified_points": 210
+    "simplified_points": 210,
+    "start_date": "2022-10-01",
+    "end_date": "2022-10-31"
   },
   {
     "id": "bb463e9c-ae08-4c23-a944-31aad35aa408",
     "name": "Jacob_Slovenia_Sep2022.gpx",
     "date": "2022-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -274,13 +296,15 @@
       "SI"
     ],
     "points": 5965,
-    "simplified_points": 336
+    "simplified_points": 336,
+    "start_date": "2022-09-01",
+    "end_date": "2022-09-30"
   },
   {
     "id": "db318a0e-071e-43f2-985c-fd6c25382ae6",
     "name": "Jacob_Donau_Sep2020.gpx",
     "date": "2020-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -295,13 +319,15 @@
       "DE"
     ],
     "points": 11050,
-    "simplified_points": 924
+    "simplified_points": 924,
+    "start_date": "2020-09-01",
+    "end_date": "2020-09-30"
   },
   {
     "id": "de322364-013a-416b-b45e-443154028e5a",
     "name": "jacob_dover_whistable_Mar2023.gpx",
     "date": "2023-03",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -315,13 +341,15 @@
       "GB"
     ],
     "points": 1804,
-    "simplified_points": 106
+    "simplified_points": 106,
+    "start_date": "2023-03-01",
+    "end_date": "2023-03-31"
   },
   {
     "id": "170fa487-46ac-4bb6-81cf-aba0a99d9777",
     "name": "jacob_dresden_prag_aug2021.gpx",
     "date": "2021-08",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -336,13 +364,15 @@
       "DE"
     ],
     "points": 3685,
-    "simplified_points": 240
+    "simplified_points": 240,
+    "start_date": "2021-08-01",
+    "end_date": "2021-08-31"
   },
   {
     "id": "9d1093eb-cb89-445b-bca9-66423b102fcd",
     "name": "Jacob_France_Jul2025.gpx",
     "date": "2025-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -357,13 +387,15 @@
       "FR"
     ],
     "points": 19541,
-    "simplified_points": 1557
+    "simplified_points": 1557,
+    "start_date": "2025-07-01",
+    "end_date": "2025-07-31"
   },
   {
     "id": "79ffcdc3-b6ef-456e-bff5-6c56167506db",
     "name": "Jacob_Fuessen_Jul2017.gpx",
     "date": "2017-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -379,13 +411,15 @@
       "IT"
     ],
     "points": 11830,
-    "simplified_points": 1005
+    "simplified_points": 1005,
+    "start_date": "2017-07-01",
+    "end_date": "2017-07-31"
   },
   {
     "id": "7c15a4be-bebd-4eff-97a1-663e651977f3",
     "name": "jacob_granada_may2022.gpx",
     "date": "2022-05",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -399,13 +433,15 @@
       "ES"
     ],
     "points": 2361,
-    "simplified_points": 114
+    "simplified_points": 114,
+    "start_date": "2022-05-01",
+    "end_date": "2022-05-31"
   },
   {
     "id": "b478008b-d3b0-41d8-bee5-631cec17ba65",
     "name": "jacob_halle_jun2020.gpx",
     "date": "2020-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -419,13 +455,15 @@
       "DE"
     ],
     "points": 3814,
-    "simplified_points": 264
+    "simplified_points": 264,
+    "start_date": "2020-06-01",
+    "end_date": "2020-06-30"
   },
   {
     "id": "5f6cec5a-ae25-4811-a597-508205db8458",
     "name": "Jacob_Hastings_May2026.gpx",
     "date": "2026-05",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -439,13 +477,15 @@
       "GB"
     ],
     "points": 7234,
-    "simplified_points": 190
+    "simplified_points": 190,
+    "start_date": "2026-05-01",
+    "end_date": "2026-05-31"
   },
   {
     "id": "31d88ed3-5dd8-4d3c-ac35-735e86bcb99d",
     "name": "Jacob_Italy_Aug2025.gpx",
     "date": "2024-08",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -459,13 +499,15 @@
       "IT"
     ],
     "points": 14600,
-    "simplified_points": 837
+    "simplified_points": 837,
+    "start_date": "2024-08-01",
+    "end_date": "2024-08-31"
   },
   {
     "id": "ba242b6c-d3e5-46d3-8046-a19f2af35e88",
     "name": "jacob_karlsruhe_darmstadt_mar2020.gpx",
     "date": "2020-03",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -479,13 +521,15 @@
       "DE"
     ],
     "points": 2493,
-    "simplified_points": 136
+    "simplified_points": 136,
+    "start_date": "2020-03-01",
+    "end_date": "2020-03-31"
   },
   {
     "id": "86d2984a-e34c-4bd1-a5ab-a7ba8945b143",
     "name": "Jacob_Latvia_Sep2018.gpx",
     "date": "2018-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -500,13 +544,15 @@
       "LV"
     ],
     "points": 6417,
-    "simplified_points": 473
+    "simplified_points": 473,
+    "start_date": "2018-09-01",
+    "end_date": "2018-09-30"
   },
   {
     "id": "51f671c6-1f1c-498c-a5ec-b142087abd3b",
     "name": "jacob_maidstone_ashford_may2026.gpx",
     "date": "2026-05",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -520,13 +566,15 @@
       "GB"
     ],
     "points": 1106,
-    "simplified_points": 66
+    "simplified_points": 66,
+    "start_date": "2026-05-01",
+    "end_date": "2026-05-31"
   },
   {
     "id": "65173826-6f73-4c1e-b4ec-5afecd59f0ec",
     "name": "jacob_mannheim_heilbronn_apr2020.gpx",
     "date": "2020-04",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -540,13 +588,15 @@
       "DE"
     ],
     "points": 2596,
-    "simplified_points": 165
+    "simplified_points": 165,
+    "start_date": "2020-04-01",
+    "end_date": "2020-04-30"
   },
   {
     "id": "05881572-9d58-4b10-8a0c-7b80c01a8520",
     "name": "jacob_newquay_sep2023.gpx",
     "date": "2023-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -560,13 +610,15 @@
       "GB"
     ],
     "points": 755,
-    "simplified_points": 46
+    "simplified_points": 46,
+    "start_date": "2023-09-01",
+    "end_date": "2023-09-30"
   },
   {
     "id": "4b8166c4-2f96-4bc3-8e7e-1a0a6bfd5f1d",
     "name": "Jacob_Nordfrance1_Oct2025.gpx",
     "date": "2025-10",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -580,13 +632,15 @@
       "FR"
     ],
     "points": 2180,
-    "simplified_points": 139
+    "simplified_points": 139,
+    "start_date": "2025-10-01",
+    "end_date": "2025-10-31"
   },
   {
     "id": "3ac7cbf6-0d89-42d8-bf09-7ded3edd526e",
     "name": "Jacob_Nordfrance2_Oct2025.gpx",
     "date": "2025-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -600,13 +654,15 @@
       "FR"
     ],
     "points": 583,
-    "simplified_points": 47
+    "simplified_points": 47,
+    "start_date": "2025-09-01",
+    "end_date": "2025-09-30"
   },
   {
     "id": "191cc7f3-10f7-4985-ab05-c9305bd90841",
     "name": "jacob_panne_dunkirkferry.gpx",
     "date": "2022-12",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -621,13 +677,15 @@
       "FR"
     ],
     "points": 829,
-    "simplified_points": 36
+    "simplified_points": 36,
+    "start_date": "2022-12-01",
+    "end_date": "2022-12-31"
   },
   {
     "id": "cd4541bb-7f69-4bff-b70e-8236ef3d08d8",
     "name": "jacob_aachen_liege.gpx",
     "date": "2022-11",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -641,13 +699,15 @@
       "BE"
     ],
     "points": 1292,
-    "simplified_points": 92
+    "simplified_points": 92,
+    "start_date": "2022-11-01",
+    "end_date": "2022-11-30"
   },
   {
     "id": "d5797e82-5a69-4279-a138-fa230dc03b13",
     "name": "jacob_pickmere_lymepark.gpx",
     "date": "2019-02",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -661,13 +721,15 @@
       "GB"
     ],
     "points": 1469,
-    "simplified_points": 101
+    "simplified_points": 101,
+    "start_date": "2019-02-01",
+    "end_date": "2019-02-28"
   },
   {
     "id": "f4ec712c-297e-4a13-ba2b-146fab9ddf08",
     "name": "Jacob_Poland_2016.gpx",
     "date": "2016-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -682,13 +744,15 @@
       "PL"
     ],
     "points": 14769,
-    "simplified_points": 939
+    "simplified_points": 939,
+    "start_date": "2016-07-01",
+    "end_date": "2016-07-31"
   },
   {
     "id": "2f49cc33-e3d2-461c-a251-9278fd70a6f8",
     "name": "jacob_stalybridge_liverpool.gpx",
     "date": "2018-04",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -702,13 +766,15 @@
       "GB"
     ],
     "points": 1810,
-    "simplified_points": 116
+    "simplified_points": 116,
+    "start_date": "2018-04-01",
+    "end_date": "2018-04-30"
   },
   {
     "id": "b4b2ccd6-b535-44e8-b3f6-b59d97fc6166",
     "name": "Jacob_Theo_Centralamerica1_Dec2025.gpx",
     "date": "2025-12",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob",
@@ -725,13 +791,15 @@
       "SV"
     ],
     "points": 31020,
-    "simplified_points": 755
+    "simplified_points": 755,
+    "start_date": "2025-12-01",
+    "end_date": "2025-12-31"
   },
   {
     "id": "0bc189d8-e9c9-4a9e-bbe0-2283b4133d59",
     "name": "Jacob_Theo_Centralamerica2_Jan2026.gpx",
     "date": "2026-01",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob",
@@ -747,13 +815,15 @@
       "PA"
     ],
     "points": 6450,
-    "simplified_points": 116
+    "simplified_points": 116,
+    "start_date": "2026-01-01",
+    "end_date": "2026-01-31"
   },
   {
     "id": "a6a9b51a-ddaf-4bbb-af4b-379fe0d58f28",
     "name": "Jacob_Turkey1_Nov2026.gpx",
     "date": "2026-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -767,13 +837,15 @@
       "TR"
     ],
     "points": 13051,
-    "simplified_points": 411
+    "simplified_points": 411,
+    "start_date": "2026-09-01",
+    "end_date": "2026-09-30"
   },
   {
     "id": "2f2bef42-5a4b-4e38-9cba-0e0f00282812",
     "name": "Jacob_Turkey2_Nov2026.gpx",
     "date": "2026-11",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -787,13 +859,15 @@
       "TR"
     ],
     "points": 4372,
-    "simplified_points": 122
+    "simplified_points": 122,
+    "start_date": "2026-11-01",
+    "end_date": "2026-11-30"
   },
   {
     "id": "826c67dc-4427-4f01-9b8b-d980004dfa14",
     "name": "Jacob_Turkey3_Nov2026.gpx",
     "date": "2026-12",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -807,13 +881,15 @@
       "TR"
     ],
     "points": 14946,
-    "simplified_points": 488
+    "simplified_points": 488,
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-31"
   },
   {
     "id": "cadede28-dd02-4f78-b6d7-2558e03c5da5",
     "name": "Jacob_Via_Rhone_May2025.gpx",
     "date": "2024-05",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -827,13 +903,15 @@
       "FR"
     ],
     "points": 122250,
-    "simplified_points": 1147
+    "simplified_points": 1147,
+    "start_date": "2024-05-01",
+    "end_date": "2024-05-31"
   },
   {
     "id": "ad440a1e-f637-49f9-8c2d-a96a535873aa",
     "name": "Jacob_wayofroses_sep2026.gpx",
     "date": "2026-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "jacob",
     "users": [
       "jacob"
@@ -847,13 +925,15 @@
       "GB"
     ],
     "points": 28343,
-    "simplified_points": 193
+    "simplified_points": 193,
+    "start_date": "2026-09-01",
+    "end_date": "2026-09-30"
   },
   {
     "id": "05f3e41a-c26f-4e80-9114-57c776a1d7c3",
     "name": "Linus_Berlin_Leipzig_Aug2024.gpx",
     "date": "2024-08",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -867,13 +947,15 @@
       "DE"
     ],
     "points": 25540,
-    "simplified_points": 146
+    "simplified_points": 146,
+    "start_date": "2024-08-01",
+    "end_date": "2024-08-31"
   },
   {
     "id": "90e17f91-375e-45ed-8b47-809077bfd67e",
     "name": "Linus_Bodensee_Aug2025.gpx",
     "date": "2025-08",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -889,13 +971,15 @@
       "DE"
     ],
     "points": 63408,
-    "simplified_points": 534
+    "simplified_points": 534,
+    "start_date": "2025-08-01",
+    "end_date": "2025-08-31"
   },
   {
     "id": "a6a33e59-f919-46d7-ae30-a921f3efbc87",
     "name": "Linus_Copenhagen1_Apr2026.gpx",
     "date": "2026-04",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -909,13 +993,15 @@
       "DE"
     ],
     "points": 34318,
-    "simplified_points": 223
+    "simplified_points": 223,
+    "start_date": "2026-04-01",
+    "end_date": "2026-04-30"
   },
   {
     "id": "154fa730-abc9-4c73-9e73-2cfd3f4a1692",
     "name": "Linus_Copenhagen2_May2026.gpx",
     "date": "2026-05",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -929,13 +1015,15 @@
       "DK"
     ],
     "points": 24075,
-    "simplified_points": 92
+    "simplified_points": 92,
+    "start_date": "2026-05-01",
+    "end_date": "2026-05-31"
   },
   {
     "id": "d08bd3cc-1849-4e91-a952-143e29f9c638",
     "name": "Linus_huegel1_Oct2023.gpx",
     "date": "2023-10",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -949,13 +1037,15 @@
       "DE"
     ],
     "points": 18681,
-    "simplified_points": 158
+    "simplified_points": 158,
+    "start_date": "2023-10-01",
+    "end_date": "2023-10-31"
   },
   {
     "id": "49999d46-90ab-4cd6-bd00-8e0a7a64c23f",
     "name": "Linus_huegel2_Oct2025.gpx",
     "date": "2025-10",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -969,13 +1059,15 @@
       "DE"
     ],
     "points": 34133,
-    "simplified_points": 286
+    "simplified_points": 286,
+    "start_date": "2025-10-01",
+    "end_date": "2025-10-31"
   },
   {
     "id": "91ad076c-c007-4f15-9432-4d5d4b02cf72",
     "name": "Linus_Schwarzwald_Jul2025.gpx",
     "date": "2025-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -989,13 +1081,15 @@
       "DE"
     ],
     "points": 48805,
-    "simplified_points": 449
+    "simplified_points": 449,
+    "start_date": "2025-07-01",
+    "end_date": "2025-07-31"
   },
   {
     "id": "ad353a7e-fdad-4758-b4ce-575a49742576",
     "name": "Linus_Spreewald_May2025.gpx",
     "date": "2025-05",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1009,13 +1103,15 @@
       "DE"
     ],
     "points": 11025,
-    "simplified_points": 68
+    "simplified_points": 68,
+    "start_date": "2025-05-01",
+    "end_date": "2025-05-31"
   },
   {
     "id": "368f018f-07e9-43da-bd92-27d952342c66",
     "name": "Linus_Theo_Norway_Jun2024.gpx",
     "date": "2024-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus",
@@ -1030,13 +1126,15 @@
       "NO"
     ],
     "points": 355091,
-    "simplified_points": 2603
+    "simplified_points": 2603,
+    "start_date": "2024-06-01",
+    "end_date": "2024-06-30"
   },
   {
     "id": "b969b3a5-01da-4898-a400-346cc4192940",
     "name": "Quentin_Ankara_Istanbul_Dec2025.gpx",
     "date": "2025-12",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "quentin",
     "users": [
       "quentin"
@@ -1050,13 +1148,15 @@
       "TR"
     ],
     "points": 102139,
-    "simplified_points": 503
+    "simplified_points": 503,
+    "start_date": "2025-12-01",
+    "end_date": "2025-12-31"
   },
   {
     "id": "cda1b16d-4fd0-4ce1-9d01-fdb5f8d32088",
     "name": "Quentin_batumi_Sep2025.gpx",
     "date": "2025-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "quentin",
     "users": [
       "quentin"
@@ -1071,13 +1171,15 @@
       "TR"
     ],
     "points": 54207,
-    "simplified_points": 282
+    "simplified_points": 282,
+    "start_date": "2025-09-01",
+    "end_date": "2025-09-30"
   },
   {
     "id": "613473df-787e-4173-84f0-6f4dc0c139fb",
     "name": "Quentin_Tbilisi_Jun2025.gpx",
     "date": "2025-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "quentin",
     "users": [
       "quentin"
@@ -1092,13 +1194,15 @@
       "GE"
     ],
     "points": 66592,
-    "simplified_points": 348
+    "simplified_points": 348,
+    "start_date": "2025-06-01",
+    "end_date": "2025-06-30"
   },
   {
     "id": "f69bfbb7-4a40-4571-bee6-df8cb513acca",
     "name": "theo_alpen_Jun2026.gpx",
     "date": "2026-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "theo",
     "users": [
       "theo"
@@ -1114,13 +1218,15 @@
       "IT"
     ],
     "points": 73392,
-    "simplified_points": 540
+    "simplified_points": 540,
+    "start_date": "2026-06-01",
+    "end_date": "2026-06-30"
   },
   {
     "id": "0335c39d-899f-4e83-a0d9-2d80ca5650a3",
     "name": "Linus_Georgien1_Feb2022.gpx",
     "date": "2022-02",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1139,13 +1245,15 @@
       "XK"
     ],
     "points": 260237,
-    "simplified_points": 1990
+    "simplified_points": 1990,
+    "start_date": "2022-02-01",
+    "end_date": "2022-02-28"
   },
   {
     "id": "e748d078-5352-40e0-a211-bff563b4e099",
     "name": "Linus_Georgien2_Mar2022.gpx",
     "date": "2022-03",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1162,13 +1270,15 @@
       "TR"
     ],
     "points": 292342,
-    "simplified_points": 1868
+    "simplified_points": 1868,
+    "start_date": "2022-03-01",
+    "end_date": "2022-03-31"
   },
   {
     "id": "89787bd1-5f7b-4108-99e5-559664a99fa4",
     "name": "Linus_Georgien3_Apr2022.gpx",
     "date": "2022-04",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1183,13 +1293,15 @@
       "TR"
     ],
     "points": 265239,
-    "simplified_points": 1843
+    "simplified_points": 1843,
+    "start_date": "2022-04-01",
+    "end_date": "2022-04-30"
   },
   {
     "id": "03dd3e11-6ef9-4ec0-862f-70f229ee3cf7",
     "name": "Daniela_Matthias_norden_Jun2026.gpx",
     "date": "2026-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "matthias",
     "users": [
       "matthias",
@@ -1205,13 +1317,15 @@
       "SE"
     ],
     "points": 3231,
-    "simplified_points": 256
+    "simplified_points": 256,
+    "start_date": "2026-06-01",
+    "end_date": "2026-06-30"
   },
   {
     "id": "5ca3bd0f-4cfc-4f19-b70a-c7aca63e4c8f",
     "name": "Bela_Berlin_Kopenhagen_June2019.gpx",
     "date": "2019-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "bela",
     "users": [
       "bela"
@@ -1225,13 +1339,15 @@
       "DK"
     ],
     "points": 5577,
-    "simplified_points": 475
+    "simplified_points": 475,
+    "start_date": "2019-06-01",
+    "end_date": "2019-06-30"
   },
   {
     "id": "e0de7c73-faf7-41df-ae2a-cb53769cc54f",
     "name": "BelaBerlin-Kopenhagen_July2019.gpx",
     "date": "2019-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "bela",
     "users": [
       "bela"
@@ -1245,13 +1361,15 @@
       "DE"
     ],
     "points": 965,
-    "simplified_points": 262
+    "simplified_points": 262,
+    "start_date": "2019-07-01",
+    "end_date": "2019-07-31"
   },
   {
     "id": "6fcab0ca-785a-4695-998e-e2a5def9a980",
     "name": "Linus_Eucor1_Jun2019.gpx",
     "date": "2019-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1267,13 +1385,15 @@
       "FR"
     ],
     "points": 54210,
-    "simplified_points": 496
+    "simplified_points": 496,
+    "start_date": "2019-06-01",
+    "end_date": "2019-06-30"
   },
   {
     "id": "2b4ad9dd-e877-4fa0-9bd4-6b15c1046b7d",
     "name": "Linus_Eucor2_Jul2019.gpx",
     "date": "2019-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1288,13 +1408,15 @@
       "DE"
     ],
     "points": 51841,
-    "simplified_points": 521
+    "simplified_points": 521,
+    "start_date": "2019-07-01",
+    "end_date": "2019-07-31"
   },
   {
     "id": "a21451f4-2bee-49c3-a60e-e720b7bbe448",
     "name": "Linus_Island_May2021.gpx",
     "date": "2021-05",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1308,13 +1430,15 @@
       "IS"
     ],
     "points": 62167,
-    "simplified_points": 303
+    "simplified_points": 303,
+    "start_date": "2021-05-01",
+    "end_date": "2021-05-31"
   },
   {
     "id": "3ccfa6ee-31df-4fff-847c-bcf904fdb1d9",
     "name": "Linus_Bela_huegel3_Oct2026.gpx",
     "date": "2026-10",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus",
@@ -1329,13 +1453,15 @@
       "DE"
     ],
     "points": 31464,
-    "simplified_points": 285
+    "simplified_points": 285,
+    "start_date": "2026-10-01",
+    "end_date": "2026-10-31"
   },
   {
     "id": "c8e7182b-1e8b-4217-889b-535e5e3076ad",
     "name": "Linus_Sweden_Sep2020.gpx",
     "date": "2020-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1350,13 +1476,15 @@
       "SE"
     ],
     "points": 76602,
-    "simplified_points": 506
+    "simplified_points": 506,
+    "start_date": "2020-09-01",
+    "end_date": "2020-09-30"
   },
   {
     "id": "27f7112b-33b1-4dfb-a584-cd3a7b288ea3",
     "name": "Linus_Tatra1_Aug2019.gpx",
     "date": "2019-08",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1371,13 +1499,15 @@
       "SK"
     ],
     "points": 81840,
-    "simplified_points": 581
+    "simplified_points": 581,
+    "start_date": "2019-08-01",
+    "end_date": "2019-08-31"
   },
   {
     "id": "a0871561-a95a-4b86-8ec0-e81850cfdde0",
     "name": "Linus_Tatra2_Sep2019.gpx",
     "date": "2019-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1393,13 +1523,15 @@
       "SK"
     ],
     "points": 76039,
-    "simplified_points": 476
+    "simplified_points": 476,
+    "start_date": "2019-09-01",
+    "end_date": "2019-09-30"
   },
   {
     "id": "3d65b476-2a6a-44cc-9195-c83287a4c870",
     "name": "Linus_Korsika1_Sep2026.gpx",
     "date": "2026-08",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1413,13 +1545,15 @@
       "FR"
     ],
     "points": 74241,
-    "simplified_points": 724
+    "simplified_points": 724,
+    "start_date": "2026-08-01",
+    "end_date": "2026-08-31"
   },
   {
     "id": "83463d33-a7bd-4b5e-b09a-7fa043f47341",
     "name": "Linus_Korsika2_Oct2026.gpx",
     "date": "2026-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1433,13 +1567,15 @@
       "FR"
     ],
     "points": 35492,
-    "simplified_points": 395
+    "simplified_points": 395,
+    "start_date": "2026-09-01",
+    "end_date": "2026-09-30"
   },
   {
     "id": "cf80d083-c845-4276-b771-a2276bc1d415",
     "name": "Linus_Korsika3_Nov2026.gpx",
     "date": "2026-10",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1451,13 +1587,15 @@
     "elevation_gain_m": 914,
     "countries": [],
     "points": 19971,
-    "simplified_points": 119
+    "simplified_points": 119,
+    "start_date": "2026-10-01",
+    "end_date": "2026-10-31"
   },
   {
     "id": "0406b3db-7d58-42c7-85af-36fd24b88549",
     "name": "Linus_Korsika4_Dec2026.gpx",
     "date": "2026-11",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1471,13 +1609,15 @@
       "IT"
     ],
     "points": 43894,
-    "simplified_points": 392
+    "simplified_points": 392,
+    "start_date": "2026-11-01",
+    "end_date": "2026-11-30"
   },
   {
     "id": "1c3abd2c-7bb0-4012-b8ba-6ec93df11a02",
     "name": "Theo_Bela_Mexico_City_to_San_Juan_Bautista_Oct2025_elev.gpx",
     "date": "2025-10",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "theo",
     "users": [
       "theo",
@@ -1492,13 +1632,15 @@
       "MX"
     ],
     "points": 424,
-    "simplified_points": 288
+    "simplified_points": 288,
+    "start_date": "2025-10-01",
+    "end_date": "2025-10-31"
   },
   {
     "id": "fe5ea6f0-c799-4832-a33d-25a2b28774f6",
     "name": "Theo_Bela_SF_to_La_Paz_Aug_2025_elev.gpx",
     "date": "2025-08",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "theo",
     "users": [
       "theo",
@@ -1514,13 +1656,15 @@
       "US"
     ],
     "points": 1340,
-    "simplified_points": 1001
+    "simplified_points": 1001,
+    "start_date": "2025-08-01",
+    "end_date": "2025-08-31"
   },
   {
     "id": "27f5d714-7729-49a6-9dee-d614fc6def24",
     "name": "Theo_Bela_Medellin_to_Popayan_Feb2026_elev.gpx",
     "date": "2026-02",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "theo",
     "users": [
       "theo",
@@ -1535,13 +1679,15 @@
       "CO"
     ],
     "points": 361,
-    "simplified_points": 290
+    "simplified_points": 290,
+    "start_date": "2026-02-01",
+    "end_date": "2026-02-28"
   },
   {
     "id": "4d8d136a-0871-42bf-b164-e14edab47b15",
     "name": "Theo_Bela_Berriozabal_to_El_Tunco_Nov2025_elev.gpx",
     "date": "2025-11",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "theo",
     "users": [
       "theo",
@@ -1558,13 +1704,15 @@
       "SV"
     ],
     "points": 656,
-    "simplified_points": 492
+    "simplified_points": 492,
+    "start_date": "2025-11-01",
+    "end_date": "2025-11-30"
   },
   {
     "id": "d32644b3-da6c-4373-8867-adee1eadbafc",
     "name": "Theo_Bela_Mazatlan_to_Guadalajara_Sep2025_elev.gpx",
     "date": "2025-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "theo",
     "users": [
       "theo",
@@ -1579,13 +1727,15 @@
       "MX"
     ],
     "points": 309,
-    "simplified_points": 232
+    "simplified_points": 232,
+    "start_date": "2025-09-01",
+    "end_date": "2025-09-30"
   },
   {
     "id": "f2d5469d-6125-4315-a8dc-8bdc8bd932ce",
     "name": "Theo_Dresden_Oct2026.gpx",
     "date": "2026-10",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "theo",
     "users": [
       "theo"
@@ -1599,13 +1749,15 @@
       "DE"
     ],
     "points": 24260,
-    "simplified_points": 175
+    "simplified_points": 175,
+    "start_date": "2026-10-01",
+    "end_date": "2026-10-31"
   },
   {
     "id": "5f80b012-57ca-4042-baa8-422d449f2b1e",
     "name": "Theo_Dresden_Oct2026.gpx",
     "date": "2026-11",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "theo",
     "users": [
       "theo"
@@ -1619,13 +1771,15 @@
       "DE"
     ],
     "points": 24260,
-    "simplified_points": 175
+    "simplified_points": 175,
+    "start_date": "2026-11-01",
+    "end_date": "2026-11-30"
   },
   {
     "id": "7a1932ed-00aa-4d63-8aed-e88e316bf52d",
     "name": "Bela_Amsterdam_2020.gpx",
     "date": "2020-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "bela",
     "users": [
       "bela"
@@ -1640,13 +1794,15 @@
       "NL"
     ],
     "points": 12310,
-    "simplified_points": 799
+    "simplified_points": 799,
+    "start_date": "2020-06-01",
+    "end_date": "2020-06-30"
   },
   {
     "id": "dc4fe2dd-e14f-4be3-a0b4-61086ae6322c",
     "name": "Jacob_Chelmsford_Jun2026.gpx",
     "date": "2026-06",
-    "date_precision": "year",
+    "date_precision": "day",
     "uploaded_by": "bela",
     "users": [
       "jacob"
@@ -1660,13 +1816,15 @@
       "GB"
     ],
     "points": 2268,
-    "simplified_points": 92
+    "simplified_points": 92,
+    "start_date": "2026-06-01",
+    "end_date": "2026-06-30"
   },
   {
     "id": "56a35dcc-2d09-4e62-b7de-9005c66f4364",
     "name": "Theo_Slovenia_Croatia_202x.gpx",
     "date": "2023-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "theo",
     "users": [
       "theo"
@@ -1681,13 +1839,15 @@
       "SI"
     ],
     "points": 11005,
-    "simplified_points": 800
+    "simplified_points": 800,
+    "start_date": "2023-06-01",
+    "end_date": "2023-06-30"
   },
   {
     "id": "cf268e28-2d70-4e12-b274-95a54047aac7",
     "name": "Alle_wo_Linus_Jacob_Estland2020.gpx",
     "date": "2020-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "theo",
     "users": [
       "matthias",
@@ -1706,13 +1866,15 @@
       "LV"
     ],
     "points": 5798,
-    "simplified_points": 426
+    "simplified_points": 426,
+    "start_date": "2020-06-01",
+    "end_date": "2020-06-30"
   },
   {
     "id": "8faea629-f996-47e5-9a3d-c2998658fd22",
     "name": "Alle_Muritz_Ostsee_Jul2011.gpx",
     "date": "2011-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -1732,13 +1894,15 @@
       "DE"
     ],
     "points": 2004,
-    "simplified_points": 142
+    "simplified_points": 142,
+    "start_date": "2011-07-01",
+    "end_date": "2011-07-31"
   },
   {
     "id": "57f89500-c54d-401b-81d0-42ea4b7ef0a2",
     "name": "Alle_Potzlow_Muritz_June2011.gpx",
     "date": "2011-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -1758,13 +1922,15 @@
       "DE"
     ],
     "points": 1294,
-    "simplified_points": 112
+    "simplified_points": 112,
+    "start_date": "2011-06-01",
+    "end_date": "2011-06-30"
   },
   {
     "id": "d133580a-01d8-4cb5-8bcd-81e503536c12",
     "name": "Alle_Oderradweg_2012.gpx",
     "date": "2012-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -1785,13 +1951,15 @@
       "PL"
     ],
     "points": 635,
-    "simplified_points": 58
+    "simplified_points": 58,
+    "start_date": "2012-06-01",
+    "end_date": "2012-06-30"
   },
   {
     "id": "21eaa79e-cec6-42fe-a23a-236cc2743de9",
     "name": "Alle_Potzlow_Angermuende_2009.gpx",
     "date": "2009-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -1811,13 +1979,15 @@
       "DE"
     ],
     "points": 468,
-    "simplified_points": 47
+    "simplified_points": 47,
+    "start_date": "2009-06-01",
+    "end_date": "2009-06-30"
   },
   {
     "id": "fa576abb-bb2d-4843-85eb-244e5ec917bc",
     "name": "Alle_wo_Linus_Jacob_Frankreich_2022.gpx",
     "date": "2022-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -1836,13 +2006,15 @@
       "FR"
     ],
     "points": 7094,
-    "simplified_points": 564
+    "simplified_points": 564,
+    "start_date": "2022-06-01",
+    "end_date": "2022-06-30"
   },
   {
     "id": "623df7eb-6833-4eec-9ccc-3f2afb1ad6dc",
     "name": "Linus_Salzburg_Novalja_2018.gpx",
     "date": "2018-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1858,13 +2030,15 @@
       "SI"
     ],
     "points": 11257,
-    "simplified_points": 738
+    "simplified_points": 738,
+    "start_date": "2018-07-01",
+    "end_date": "2018-07-31"
   },
   {
     "id": "32106808-9714-48cd-9053-2e958c458894",
     "name": "Linus_East1_Jan2022.gpx",
     "date": "2022-01",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1881,13 +2055,15 @@
       "SI"
     ],
     "points": 242497,
-    "simplified_points": 1655
+    "simplified_points": 1655,
+    "start_date": "2022-01-01",
+    "end_date": "2022-01-31"
   },
   {
     "id": "0ffaaf4a-4931-4756-8ce3-7ac6695ddf5c",
     "name": "Linus_afterCaspian1_2022.gpx",
     "date": "2022-05",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1902,13 +2078,15 @@
       "UZ"
     ],
     "points": 104320,
-    "simplified_points": 231
+    "simplified_points": 231,
+    "start_date": "2022-05-01",
+    "end_date": "2022-05-31"
   },
   {
     "id": "29f510f8-0ef6-4d5b-b8fb-a7a37ca8d763",
     "name": "Linus_afterCaspian2_2022.gpx",
     "date": "2022-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1922,13 +2100,15 @@
       "UZ"
     ],
     "points": 43443,
-    "simplified_points": 82
+    "simplified_points": 82,
+    "start_date": "2022-06-01",
+    "end_date": "2022-06-30"
   },
   {
     "id": "60629d92-ea64-4bb2-a0cb-31818a936093",
     "name": "Linus_afterCaspian3_2022.gpx",
     "date": "2022-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1942,13 +2122,15 @@
       "UZ"
     ],
     "points": 3959,
-    "simplified_points": 21
+    "simplified_points": 21,
+    "start_date": "2022-07-01",
+    "end_date": "2022-07-31"
   },
   {
     "id": "35f72c02-1a29-4da0-82d3-be78c22d3a07",
     "name": "Linus_afterCaspian5_2022.gpx",
     "date": "2022-10",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1962,13 +2144,15 @@
       "TJ"
     ],
     "points": 6622,
-    "simplified_points": 35
+    "simplified_points": 35,
+    "start_date": "2022-10-01",
+    "end_date": "2022-10-31"
   },
   {
     "id": "0b47133b-7749-4556-8db9-d8695869fb04",
     "name": "Linus_afterCaspian6.gpx",
     "date": "2022-12",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -1983,13 +2167,15 @@
       "UZ"
     ],
     "points": 203916,
-    "simplified_points": 1024
+    "simplified_points": 1024,
+    "start_date": "2022-12-01",
+    "end_date": "2022-12-31"
   },
   {
     "id": "ee27b75d-aae4-4e33-9731-8fe64ffc19df",
     "name": "Linus_afterCaspian6a.gpx",
     "date": "2022-11",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -2004,13 +2190,15 @@
       "UZ"
     ],
     "points": 14898,
-    "simplified_points": 66
+    "simplified_points": 66,
+    "start_date": "2022-11-01",
+    "end_date": "2022-11-30"
   },
   {
     "id": "305e686e-12a2-4992-b498-70de6c4e8e96",
     "name": "Linus_afterCaspian4a_2022.gpx",
     "date": "2022-08",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -2026,13 +2214,15 @@
       "UZ"
     ],
     "points": 128630,
-    "simplified_points": 751
+    "simplified_points": 751,
+    "start_date": "2022-08-01",
+    "end_date": "2022-08-31"
   },
   {
     "id": "453ec7ab-ed03-4573-b2df-df1911d18248",
     "name": "Linus_afterCaspian4b_2022.gpx",
     "date": "2022-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "linus",
     "users": [
       "linus"
@@ -2047,13 +2237,15 @@
       "TJ"
     ],
     "points": 189251,
-    "simplified_points": 727
+    "simplified_points": 727,
+    "start_date": "2022-09-01",
+    "end_date": "2022-09-30"
   },
   {
     "id": "ff6a42ab-f727-4f01-81ab-0704af9cb44d",
     "name": "Quentin_Tschechei_May2025_erweit.gpx",
     "date": "2025-05",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "quentin",
     "users": [
       "quentin"
@@ -2069,13 +2261,15 @@
       "DE"
     ],
     "points": 108548,
-    "simplified_points": 954
+    "simplified_points": 954,
+    "start_date": "2025-05-01",
+    "end_date": "2025-05-31"
   },
   {
     "id": "0aa80a62-d1cd-4d51-8ef7-b8abf8b4a526",
     "name": "Quentin_Jerewan_Batumi_2025.gpx",
     "date": "2025-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "quentin",
     "users": [
       "quentin"
@@ -2091,13 +2285,15 @@
       "TR"
     ],
     "points": 89361,
-    "simplified_points": 768
+    "simplified_points": 768,
+    "start_date": "2025-07-01",
+    "end_date": "2025-07-31"
   },
   {
     "id": "216f195a-85a3-4c39-b69c-f1c7bf21f7ad",
     "name": "Quentin_Turkey_2025.gpx",
     "date": "2025-10",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "quentin",
     "users": [
       "quentin"
@@ -2111,13 +2307,15 @@
       "TR"
     ],
     "points": 31482,
-    "simplified_points": 460
+    "simplified_points": 460,
+    "start_date": "2025-10-01",
+    "end_date": "2025-10-31"
   },
   {
     "id": "4128e831-bc96-475c-9520-6d6a09e1f18b",
     "name": "Matthias_Bremen_Oslo_1994.gpx",
     "date": "1994-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "matthias",
     "users": [
       "matthias"
@@ -2134,13 +2332,15 @@
       "SE"
     ],
     "points": 21028,
-    "simplified_points": 1375
+    "simplified_points": 1375,
+    "start_date": "1994-06-01",
+    "end_date": "1994-06-30"
   },
   {
     "id": "f186f698-1f95-48a2-be87-093bacb54046",
     "name": "Matthias_Hirtshals_Flensburg_1994_2.gpx",
     "date": "1994-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "matthias",
     "users": [
       "matthias"
@@ -2155,13 +2355,15 @@
       "DK"
     ],
     "points": 5899,
-    "simplified_points": 380
+    "simplified_points": 380,
+    "start_date": "1994-07-01",
+    "end_date": "1994-07-31"
   },
   {
     "id": "89ea3546-5cdc-4411-a0c9-617bf5ec7f32",
     "name": "Daniela_Matthias_England1_1997.gpx",
     "date": "1997-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "matthias",
     "users": [
       "matthias",
@@ -2176,13 +2378,15 @@
       "GB"
     ],
     "points": 2992,
-    "simplified_points": 193
+    "simplified_points": 193,
+    "start_date": "1997-06-01",
+    "end_date": "1997-06-30"
   },
   {
     "id": "c6e57377-19a4-491b-bde4-334e4c94ae8a",
     "name": "Daniela_Matthias_Kroatien1_2025.gpx",
     "date": "2025-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "matthias",
     "users": [
       "matthias",
@@ -2197,13 +2401,15 @@
       "HR"
     ],
     "points": 1764,
-    "simplified_points": 157
+    "simplified_points": 157,
+    "start_date": "2025-06-01",
+    "end_date": "2025-06-30"
   },
   {
     "id": "b2cfb8db-c062-4126-95d8-905aa6d1004d",
     "name": "Daniela_Matthias_Kroatien2_2025.gpx",
     "date": "2025-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "matthias",
     "users": [
       "matthias",
@@ -2220,13 +2426,15 @@
       "ME"
     ],
     "points": 8385,
-    "simplified_points": 592
+    "simplified_points": 592,
+    "start_date": "2025-07-01",
+    "end_date": "2025-07-31"
   },
   {
     "id": "565deabe-34c5-4809-836d-5af8e4a90009",
     "name": "DMQ_Belgien_2024.gpx",
     "date": "2026-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "matthias",
     "users": [
       "matthias",
@@ -2244,13 +2452,15 @@
       "LU"
     ],
     "points": 8181,
-    "simplified_points": 668
+    "simplified_points": 668,
+    "start_date": "2026-06-01",
+    "end_date": "2026-06-30"
   },
   {
     "id": "b2ef4e5e-0b9e-4828-a0de-fb6b6c59cbe1",
     "name": "Alle_Buch_2012.gpx",
     "date": "2009-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -2270,13 +2480,15 @@
       "DE"
     ],
     "points": 3556,
-    "simplified_points": 294
+    "simplified_points": 294,
+    "start_date": "2009-06-01",
+    "end_date": "2009-06-30"
   },
   {
     "id": "3882606d-79d8-433d-850d-910534631581",
     "name": "Daniela_Polen_1990.gpx",
     "date": "1990-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "daniela"
@@ -2290,13 +2502,15 @@
       "PL"
     ],
     "points": 5658,
-    "simplified_points": 466
+    "simplified_points": 466,
+    "start_date": "1990-06-01",
+    "end_date": "1990-06-30"
   },
   {
     "id": "a0315320-f07e-49c4-a959-38650ffede12",
     "name": "Daniela_1991_Griechenland.gpx",
     "date": "1991-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "daniela"
@@ -2310,13 +2524,15 @@
       "GR"
     ],
     "points": 12258,
-    "simplified_points": 906
+    "simplified_points": 906,
+    "start_date": "1991-06-01",
+    "end_date": "1991-06-30"
   },
   {
     "id": "c03c3431-d19f-47f8-8fb2-0fd1f3c5b3c5",
     "name": "Daniela_Matthias_England2_1997.gpx",
     "date": "1997-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -2331,13 +2547,15 @@
       "GB"
     ],
     "points": 3205,
-    "simplified_points": 220
+    "simplified_points": 220,
+    "start_date": "1997-07-01",
+    "end_date": "1997-07-31"
   },
   {
     "id": "5e0479f1-5e6b-4278-9d26-d0ec754f4722",
     "name": "Daniela_Passau_Italien_1993.gpx",
     "date": "1993-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "daniela"
@@ -2352,13 +2570,15 @@
       "IT"
     ],
     "points": 16734,
-    "simplified_points": 1120
+    "simplified_points": 1120,
+    "start_date": "1993-07-01",
+    "end_date": "1993-07-31"
   },
   {
     "id": "1f1c05e2-c044-4b6b-9eb4-411c4abe8318",
     "name": "DMQ_Potzlow_PolenBB_2018.gpx",
     "date": "2018-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -2375,13 +2595,15 @@
       "PL"
     ],
     "points": 2714,
-    "simplified_points": 239
+    "simplified_points": 239,
+    "start_date": "2018-06-01",
+    "end_date": "2018-06-30"
   },
   {
     "id": "1a1a69be-117a-4abd-a8e9-f2081cb2286b",
     "name": "Alle_woJacobLinus_Havelquelle_2019.gpx",
     "date": "2019-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -2399,13 +2621,15 @@
       "DE"
     ],
     "points": 4437,
-    "simplified_points": 333
+    "simplified_points": 333,
+    "start_date": "2019-06-01",
+    "end_date": "2019-06-30"
   },
   {
     "id": "ad61792d-7a56-4e46-bcd6-d6478c16cfcd",
     "name": "DMQ_Unstrutquelle_2021.gpx",
     "date": "2021-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -2421,13 +2645,15 @@
       "DE"
     ],
     "points": 2955,
-    "simplified_points": 254
+    "simplified_points": 254,
+    "start_date": "2021-06-01",
+    "end_date": "2021-06-30"
   },
   {
     "id": "84672e52-8af0-47f2-9f3c-7a9347391c58",
     "name": "Daniela_Matthias_FinnlandsInseln1_2026.gpx",
     "date": "2026-08",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -2442,13 +2668,15 @@
       "FI"
     ],
     "points": 1285,
-    "simplified_points": 86
+    "simplified_points": 86,
+    "start_date": "2026-08-01",
+    "end_date": "2026-08-31"
   },
   {
     "id": "61531c52-d5c9-4222-b46f-8625e7ee1d01",
     "name": "Daniela_Matthias_FinnlandsInseln2_2026.gpx",
     "date": "2026-09",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -2461,13 +2689,15 @@
     "elevation_gain_m": 228,
     "countries": [],
     "points": 759,
-    "simplified_points": 49
+    "simplified_points": 49,
+    "start_date": "2026-09-01",
+    "end_date": "2026-09-30"
   },
   {
     "id": "f02be973-7486-4a17-b490-741f949367a5",
     "name": "Alle_woLinusJacob_Jüterbog_upd_2016.gpx",
     "date": "2016-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -2486,13 +2716,15 @@
       "DE"
     ],
     "points": 3313,
-    "simplified_points": 279
+    "simplified_points": 279,
+    "start_date": "2016-06-01",
+    "end_date": "2016-06-30"
   },
   {
     "id": "955fd7f0-c7d2-4ede-bfde-0d417f485cf8",
     "name": "DMQ_Taunus_2022.gpx",
     "date": "2022-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "matthias",
@@ -2508,13 +2740,15 @@
       "DE"
     ],
     "points": 3624,
-    "simplified_points": 334
+    "simplified_points": 334,
+    "start_date": "2022-06-01",
+    "end_date": "2022-06-30"
   },
   {
     "id": "72724b92-8ecd-45ae-a446-5c1d2427b77d",
     "name": "Alle_Freiburg_2012.gpx",
     "date": "2012-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "quentin",
     "users": [
       "matthias",
@@ -2535,13 +2769,15 @@
       "FR"
     ],
     "points": 4165,
-    "simplified_points": 244
+    "simplified_points": 244,
+    "start_date": "2012-06-01",
+    "end_date": "2012-06-30"
   },
   {
     "id": "a8242bad-48fb-4f14-afb0-18ae4104ea4f",
     "name": "Daniela_Baskenland1_Jun1995.gpx",
     "date": "1995-06",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "daniela"
@@ -2555,13 +2791,15 @@
       "ES"
     ],
     "points": 1173,
-    "simplified_points": 72
+    "simplified_points": 72,
+    "start_date": "1995-06-01",
+    "end_date": "1995-06-30"
   },
   {
     "id": "fcab9168-52bd-48b8-a723-53ab0a32dfa9",
     "name": "Daniela_Baskenland2_Jul1995.gpx",
     "date": "1995-07",
-    "date_precision": "month",
+    "date_precision": "day",
     "uploaded_by": "daniela",
     "users": [
       "daniela"
@@ -2576,6 +2814,8 @@
       "FR"
     ],
     "points": 8818,
-    "simplified_points": 649
+    "simplified_points": 649,
+    "start_date": "1995-07-01",
+    "end_date": "1995-07-31"
   }
 ]

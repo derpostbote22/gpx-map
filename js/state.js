@@ -16,6 +16,8 @@ export const state = {
   repo: null,
   configured: true,
   selectedId: null,
+  // When set to a username, only that rider's rides are emphasised/exported.
+  focusUser: null,
 };
 
 export function setSession(token, user) {

@@ -2,12 +2,8 @@ import { state, clearSession } from './state.js';
 import { USERS } from './config.js';
 import * as api from './api.js';
 import { rawUrl } from './repo.js';
-import { formatDate, escapeHtml, toast } from './ui.js';
-
-const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-];
+import { formatRange, escapeHtml, toast } from './ui.js';
+import { dateFieldsHtml, wireDateFields, readDateFields } from './upload.js';
 
 /** Wires up the (once-only) edit-modal close behaviour. */
 export function initRides() {
@@ -28,13 +24,19 @@ function closeEdit() {
 export function renderRides(container, callbacks = {}) {
   const { onSelect, onChange } = callbacks;
 
-  if (!state.tracks.length) {
-    container.innerHTML = '<p class="muted">No rides yet.</p>';
+  const visible = state.focusUser
+    ? state.tracks.filter((t) => (t.users || []).includes(state.focusUser))
+    : state.tracks;
+
+  if (!visible.length) {
+    container.innerHTML = state.focusUser
+      ? '<p class="muted">No rides for this rider yet.</p>'
+      : '<p class="muted">No rides yet.</p>';
     return;
   }
 
-  const sorted = [...state.tracks].sort((a, b) =>
-    String(b.date || '').localeCompare(String(a.date || ''))
+  const sorted = [...visible].sort((a, b) =>
+    String(b.end_date || b.date || '').localeCompare(String(a.end_date || a.date || ''))
   );
 
   container.innerHTML = sorted
@@ -53,7 +55,7 @@ export function renderRides(container, callbacks = {}) {
         <div class="ride${selected}" data-id="${track.id}">
           <div class="ride-main" role="button" tabindex="0" title="Show on map &amp; elevation profile">
             <div class="ride-name" title="${escapeHtml(track.name || '')}">${escapeHtml(track.name || 'track')}</div>
-            <div class="ride-meta">${escapeHtml(formatDate(track.date, track.date_precision))}${km ? ' · ' + km : ''}<br>${escapeHtml(owners)}</div>
+            <div class="ride-meta">${escapeHtml(formatRange(track))}${km ? ' · ' + km : ''}<br>${escapeHtml(owners)}</div>
           </div>
           <div class="ride-actions">
             <button class="link-btn" data-action="download" title="Download original GPX">⤓</button>
@@ -116,28 +118,15 @@ function openEdit(id, onChange) {
 
   const modal = document.getElementById('edit');
   const body = document.getElementById('edit-body');
-  const year = String(track.date || '').slice(0, 4) || String(new Date().getFullYear());
-  const month = track.date_precision === 'year' ? '' : String(track.date || '').slice(5, 7);
+  // Rides are always stored with exact dates, so they are only ever edited as
+  // exact dates (rough entry exists on the upload form only).
+  const startDate = track.start_date || '';
+  const endDate = track.end_date || startDate;
 
   body.innerHTML = `
     <p class="muted" style="margin: 0 0 10px">${escapeHtml(track.name || 'ride')}</p>
     <form id="edit-form">
-      <div class="row">
-        <label class="field">
-          <span>Year <em>(required)</em></span>
-          <input type="number" name="year" min="1900" max="2100" value="${year}" required />
-        </label>
-        <label class="field">
-          <span>Month <em>(optional)</em></span>
-          <select name="month">
-            <option value="">Default (June)</option>
-            ${MONTHS.map((m, i) => {
-              const value = String(i + 1).padStart(2, '0');
-              return `<option value="${value}" ${value === month ? 'selected' : ''}>${m}</option>`;
-            }).join('')}
-          </select>
-        </label>
-      </div>
+      ${dateFieldsHtml({ allowRough: false, startDate, endDate })}
       <fieldset class="owners">
         <legend>Attributed to</legend>
         ${USERS.map((u) => `
@@ -153,23 +142,21 @@ function openEdit(id, onChange) {
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
 
-  const form = body.querySelector('#edit-form');
+  const form = wireDateFields(body.querySelector('#edit-form'));
   const status = body.querySelector('#edit-status');
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const enteredYear = form.year.value.trim();
-    const enteredMonth = form.month.value;
     const owners = [...form.querySelectorAll('input[name=owner]:checked')].map((i) => i.value);
 
-    if (!/^\d{4}$/.test(enteredYear) || +enteredYear < 1900 || +enteredYear > 2100) {
-      status.textContent = 'Please enter a valid year.';
+    const dates = readDateFields(form);
+    if (dates.error) {
+      status.textContent = dates.error;
       return;
     }
 
-    const date = enteredMonth ? `${enteredYear}-${enteredMonth}` : enteredYear;
     try {
-      const data = await api.editRide(id, date, owners);
+      const data = await api.editRide(id, dates.payload, owners);
       closeEdit();
       state.tracks = data.tracks || state.tracks;
       toast('Ride updated', 'success');

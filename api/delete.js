@@ -1,7 +1,7 @@
 'use strict';
 
 const { requireUser } = require('../lib/auth');
-const { getRepoConfig, getFile, commitFiles } = require('../lib/github');
+const { getRepoConfig, isConfigured, getFile, commitFiles } = require('../lib/github');
 
 /** Deletes a ride: removes its index entry and both GPX files. */
 module.exports = async (req, res) => {
@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
   if (!user) return res.status(401).json({ error: 'Please log in first.' });
 
   const cfg = getRepoConfig();
-  if (!cfg || !process.env.GITHUB_TOKEN) {
+  if (!isConfigured(cfg)) {
     return res
       .status(500)
       .json({ error: 'Server is not configured (missing GITHUB_TOKEN or GITHUB_REPO).' });

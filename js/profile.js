@@ -1,5 +1,5 @@
 import { USERS } from './config.js';
-import { formatDate } from './ui.js';
+import { formatRange } from './ui.js';
 
 function distKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -32,7 +32,7 @@ export function renderProfile(container, track, points) {
   const owners = (track.users || [])
     .map((username) => (USERS.find((u) => u.username === username) || {}).name || username)
     .join(', ');
-  const label = formatDate(track.date, track.date_precision);
+  const label = formatRange(track);
   title.textContent = `${track.name || 'ride'}${label ? ' — ' + label : ''}${owners ? '  ·  ' + owners : ''}`;
 
   // Cumulative distance and elevation series.

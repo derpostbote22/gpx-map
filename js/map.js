@@ -1,5 +1,5 @@
 import { state } from './state.js';
-import { USER_COLORS, EVERYONE_COLOR } from './config.js';
+import { USER_COLORS, EVERYONE_COLOR, HIGHLIGHT_COLOR, DIMMED_COLOR } from './config.js';
 import { loadPoints } from './gpxCache.js';
 
 let map;
@@ -86,8 +86,26 @@ function addLine(latlngs, options, trackId) {
 function drawTrack(track, points) {
   if (!points.length) return;
   const latlngs = points.map((p) => [p[0], p[1]]);
-  const owners = (track.users || []).filter((u) => USER_COLORS[u]);
   const created = [];
+
+  // Focus mode: only the selected rider matters, so their rides all share one
+  // high-contrast colour and everything else fades into the background.
+  if (state.focusUser) {
+    const match = (track.users || []).includes(state.focusUser);
+    const line = addLine(
+      latlngs,
+      {
+        color: match ? HIGHLIGHT_COLOR : DIMMED_COLOR,
+        weight: match ? BASE_WEIGHT + 1.5 : BASE_WEIGHT,
+        opacity: match ? 1 : 0.12,
+      },
+      track.id
+    );
+    polylinesByTrack.set(track.id, [line]);
+    return;
+  }
+
+  const owners = (track.users || []).filter((u) => USER_COLORS[u]);
 
   if (owners.length >= 4) {
     created.push(addLine(latlngs, { color: EVERYONE_COLOR, weight: BASE_WEIGHT, opacity: 0.9 }, track.id));
@@ -170,7 +188,8 @@ export async function renderMap() {
   const allPoints = [];
   for (const { track, points } of loaded) {
     drawTrack(track, points);
-    for (const point of points) allPoints.push([point[0], point[1]]);
+    const matches = !state.focusUser || (track.users || []).includes(state.focusUser);
+    if (matches) for (const point of points) allPoints.push([point[0], point[1]]);
   }
 
   if (allPoints.length && !state.selectedId) {

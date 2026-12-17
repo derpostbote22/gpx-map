@@ -1,6 +1,7 @@
 'use strict';
 
-const { getRepoConfig, getFile } = require('../lib/github');
+const { getRepoConfig, isConfigured, getFile } = require('../lib/github');
+const { withPeriod } = require('../lib/dates');
 
 /**
  * Returns the current track index (data/tracks.json), read fresh from GitHub
@@ -10,7 +11,7 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
 
   const cfg = getRepoConfig();
-  if (!cfg || !process.env.GITHUB_TOKEN) {
+  if (!isConfigured(cfg)) {
     return res.status(200).json({ tracks: [], repo: null, configured: false });
   }
 
@@ -21,11 +22,12 @@ module.exports = async (req, res) => {
       tracks = JSON.parse(file.content);
       if (!Array.isArray(tracks)) tracks = [];
     }
-    return res.status(200).json({
-      tracks,
-      repo: { owner: cfg.owner, name: cfg.name, branch: cfg.branch },
-      configured: true,
-    });
+    // Backfill exact start/end dates for entries created before they existed.
+    tracks = tracks.map(withPeriod);
+    const repo = { owner: cfg.owner, name: cfg.name, branch: cfg.branch };
+    // The local dev server serves the sandbox data folder under a known prefix.
+    if (cfg.local) repo.rawBase = process.env.LOCAL_RAW_BASE || '/local-data';
+    return res.status(200).json({ tracks, repo, configured: true });
   } catch (err) {
     return res.status(200).json({
       tracks: [],

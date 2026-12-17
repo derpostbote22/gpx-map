@@ -1,8 +1,9 @@
 import { state } from './state.js';
+import { USERS, HIGHLIGHT_COLOR } from './config.js';
 import { loadAllPoints } from './gpxCache.js';
 import { renderSnapshotScene, mainMapAspect } from './render.js';
 import { aggregate } from './leaderboard.js';
-import { toast } from './ui.js';
+import { toast, formatIsoDate } from './ui.js';
 
 /** Builds a minimal single-page PDF (A-series size) with the snapshot as a JPEG. */
 function buildPdf(jpegBytes, imgW, imgH, pageWmm, pageHmm) {
@@ -84,11 +85,25 @@ export function initSnapshot() {
 
   let loaded = null;
 
-  function subtitle() {
-    if (!state.tracks.length) return 'No rides yet';
-    const dates = state.tracks.map((t) => t.date).filter(Boolean).sort();
-    const totalKm = state.tracks.reduce((sum, t) => sum + (Number(t.distance_km) || 0), 0);
-    return `${dates[0]} to ${dates[dates.length - 1]}  ·  ${state.tracks.length} rides  ·  ${Math.round(totalKm).toLocaleString()} km`;
+  function visibleTracks() {
+    return state.focusUser
+      ? state.tracks.filter((t) => (t.users || []).includes(state.focusUser))
+      : state.tracks;
+  }
+
+  function focusName() {
+    const user = USERS.find((u) => u.username === state.focusUser);
+    return user ? user.name : state.focusUser;
+  }
+
+  function subtitle(tracks) {
+    if (!tracks.length) return 'No rides yet';
+    const starts = tracks.map((t) => t.start_date || t.date).filter(Boolean).sort();
+    const ends = tracks.map((t) => t.end_date || t.date).filter(Boolean).sort();
+    const totalKm = tracks.reduce((sum, t) => sum + (Number(t.distance_km) || 0), 0);
+    const from = formatIsoDate(starts[0]);
+    const to = formatIsoDate(ends[ends.length - 1]);
+    return `${from} \u2013 ${to}  ·  ${tracks.length} rides  ·  ${Math.round(totalKm).toLocaleString()} km`;
   }
 
   async function draw() {
@@ -101,12 +116,18 @@ export function initSnapshot() {
     await new Promise((resolve) => setTimeout(resolve, 0));
 
     try {
-      loaded = await loadAllPoints(state.tracks);
+      const tracks = visibleTracks();
+      loaded = await loadAllPoints(tracks);
+      const rows = includeLeaderboard.checked
+        ? aggregate().filter((r) => !state.focusUser || r.username === state.focusUser)
+        : null;
       await renderSnapshotScene(canvas, {
         loaded,
-        rows: includeLeaderboard.checked ? aggregate() : null,
-        title: 'Our Rides',
-        subtitle: subtitle(),
+        rows,
+        title: state.focusUser ? `${focusName()}'s Rides` : 'Our Rides',
+        subtitle: subtitle(tracks),
+        focusUser: state.focusUser,
+        focusColor: HIGHLIGHT_COLOR,
       });
       status.textContent = `Ready — ${canvas.width} × ${canvas.height} px${
         includeLeaderboard.checked ? ', with leaderboard' : ''

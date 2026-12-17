@@ -1,6 +1,7 @@
 import { state } from './state.js';
 import * as api from './api.js';
-import { USERS, EVERYONE_COLOR } from './config.js';
+import { USERS, EVERYONE_COLOR, HIGHLIGHT_COLOR } from './config.js';
+import { exportCombinedGpx, exportCsv } from './export.js';
 import { renderAuth } from './auth.js';
 import { renderUpload } from './upload.js';
 import { initMap, renderMap, updateMapSelection, fitTrack } from './map.js';
@@ -49,17 +50,50 @@ async function updateProfile() {
   renderProfile(profileEl, track, points);
 }
 
+async function setFocus(username) {
+  state.focusUser = username && state.focusUser !== username ? username : null;
+  if (state.focusUser) state.selectedId = null;
+  renderPanels();
+  await draw();
+}
+
 function renderLegend() {
-  const rows = USERS.map(
-    (u) =>
-      `<div class="legend-row"><span class="swatch" style="background:${u.color}"></span>${escapeHtml(u.name)}</div>`
-  );
-  rows.push(
-    `<div class="legend-row"><span class="swatch" style="background:${EVERYONE_COLOR}"></span>Everyone (4+)</div>`
-  );
-  rows.push('<div class="legend-row"><span class="dash-sample"></span>Dashed = shared by 2</div>');
-  rows.push('<div class="legend-row"><span class="dash3-sample"></span>Alternating = shared by 3</div>');
-  legendEl.innerHTML = rows.join('');
+  const focus = state.focusUser;
+  const riderRows = USERS.map((u) => {
+    const active = focus === u.username ? ' active' : '';
+    const dim = focus && !active ? ' dim' : '';
+    return `<button type="button" class="legend-row rider${active}${dim}" data-user="${u.username}">
+      <span class="swatch" style="background:${focus ? HIGHLIGHT_COLOR : u.color}"></span>${escapeHtml(u.name)}
+    </button>`;
+  }).join('');
+
+  const extras = `
+    <div class="legend-row"><span class="swatch" style="background:${EVERYONE_COLOR}"></span>Everyone (4+)</div>
+    <div class="legend-row"><span class="dash-sample"></span>Dashed = shared by 2</div>
+    <div class="legend-row"><span class="dash3-sample"></span>Alternating = shared by 3</div>`;
+
+  const focusBar = focus
+    ? `<div class="focus-bar">
+         <span>Focus: <strong>${escapeHtml((USERS.find((u) => u.username === focus) || {}).name || focus)}</strong></span>
+         <span class="focus-actions">
+           <button type="button" class="link-btn" data-export="gpx" title="Download all their GPX tracks">GPX</button>
+           <button type="button" class="link-btn" data-export="csv" title="Download a CSV list">CSV</button>
+           <button type="button" class="link-btn" data-focus-clear>Show all</button>
+         </span>
+       </div>`
+    : '<p class="muted" style="margin:8px 0 0">Click a rider to focus on their rides and export them.</p>';
+
+  legendEl.innerHTML = `${riderRows}${extras}${focusBar}`;
+
+  legendEl.querySelectorAll('[data-user]').forEach((btn) => {
+    btn.addEventListener('click', () => setFocus(btn.dataset.user));
+  });
+  const clearBtn = legendEl.querySelector('[data-focus-clear]');
+  if (clearBtn) clearBtn.addEventListener('click', () => setFocus(null));
+  const gpxBtn = legendEl.querySelector('[data-export=gpx]');
+  if (gpxBtn) gpxBtn.addEventListener('click', () => exportCombinedGpx());
+  const csvBtn = legendEl.querySelector('[data-export=csv]');
+  if (csvBtn) csvBtn.addEventListener('click', () => exportCsv());
 }
 
 function renderPanels() {

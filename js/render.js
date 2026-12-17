@@ -1,4 +1,4 @@
-import { USERS, USER_COLORS, EVERYONE_COLOR } from './config.js';
+import { USERS, USER_COLORS, EVERYONE_COLOR, HIGHLIGHT_COLOR, DIMMED_COLOR } from './config.js';
 
 /**
  * Canvas renderer used by both the downloadable snapshot and the time-lapse
@@ -27,7 +27,7 @@ export function loadWorld() {
 
 const MERCATOR_LAT_LIMIT = 85.05112878;
 
-function mercY(lat) {
+export function mercY(lat) {
   const clamped = Math.max(-MERCATOR_LAT_LIMIT, Math.min(MERCATOR_LAT_LIMIT, lat));
   const s = Math.sin((clamped * Math.PI) / 180);
   return 0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI);
@@ -134,10 +134,22 @@ function strokePath(ctx, points, color, lineWidth, opacity, dash) {
  * owners alternating the three colours, four or more black ("Everyone").
  * `items` is [{ track, points }] where points are [lat, lon] pairs.
  */
-export function drawTracks(ctx, items, project, { lineWidth = 2, opacity = 0.9 } = {}) {
+export function drawTracks(
+  ctx,
+  items,
+  project,
+  { lineWidth = 2, opacity = 0.9, focusUser = null, focusColor = HIGHLIGHT_COLOR } = {}
+) {
   for (const { track, points } of items) {
     if (!points || points.length < 2) continue;
     const path = points.map((p) => project(p[0], p[1]));
+
+    if (focusUser) {
+      const match = (track.users || []).includes(focusUser);
+      strokePath(ctx, path, match ? focusColor : DIMMED_COLOR, lineWidth, match ? 1 : 0.12);
+      continue;
+    }
+
     const owners = (track.users || []).filter((u) => USER_COLORS[u]);
 
     if (owners.length >= 4) {
@@ -353,7 +365,7 @@ function drawTitle(ctx, x, y, title, subtitle, scale) {
  * Renders the full downloadable snapshot: world map, all tracks, Europe inset,
  * title and legend, optionally the leaderboard.
  */
-export async function renderSnapshotScene(canvas, { loaded, rows, title, subtitle }) {
+export async function renderSnapshotScene(canvas, { loaded, rows, title, subtitle, focusUser = null, focusColor = HIGHLIGHT_COLOR }) {
   const ctx = canvas.getContext('2d');
   const W = canvas.width;
   const H = canvas.height;
@@ -368,7 +380,7 @@ export async function renderSnapshotScene(canvas, { loaded, rows, title, subtitl
   // Main map (Mercator), fills the canvas.
   const project = mercatorProjector(MAIN_EXTENT, { x: 0, y: 0, w: W, h: H });
   drawWorld(ctx, world, project, { land: '#e6e6e6', border: '#bcbcbc', lineWidth: 1.2 * s });
-  drawTracks(ctx, loaded, project, { lineWidth: 2.6 * s, opacity: 0.9 });
+  drawTracks(ctx, loaded, project, { lineWidth: 2.6 * s, opacity: 0.9, focusUser, focusColor });
 
   // Europe inset (Plate Carrée), bottom-right, right edge aligned with the leaderboard.
   const insetW = 0.3 * W;
@@ -383,7 +395,7 @@ export async function renderSnapshotScene(canvas, { loaded, rows, title, subtitl
   ctx.clip();
   const insetProject = plateCarreeProjector(EUROPE_EXTENT, inset);
   drawWorld(ctx, world, insetProject, { land: '#f2f2f2', border: '#bcbcbc', lineWidth: 1.3 * s });
-  drawTracks(ctx, loaded, insetProject, { lineWidth: 1.4 * s, opacity: 0.95 });
+  drawTracks(ctx, loaded, insetProject, { lineWidth: 1.4 * s, opacity: 0.95, focusUser, focusColor });
   ctx.restore();
   ctx.strokeStyle = '#222';
   ctx.lineWidth = 3 * s;
@@ -406,33 +418,115 @@ export async function renderSnapshotScene(canvas, { loaded, rows, title, subtitl
   return canvas;
 }
 
-// ------------------------------------------------------------- video frames
+// ------------------------------------------------------------- video camera
 
-/** Pre-renders the static video background (ocean + land) once. */
-export async function buildVideoBackground(width, height) {
-  const world = await loadWorld();
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d');
-  const project = mercatorProjector(MAIN_EXTENT, { x: 0, y: 0, w: width, h: height });
-
-  ctx.fillStyle = '#c6e2ff';
-  ctx.fillRect(0, 0, width, height);
-  drawWorld(ctx, world, project, { land: '#e6e6e6', border: '#bcbcbc', lineWidth: 1 });
-
-  return { canvas, project };
+/** Longitude -> normalised Web-Mercator x in [0, 1]. */
+export function lonToMercX(lon) {
+  return (lon + 180) / 360;
 }
 
-export function drawVideoFrame(ctx, background, project, { loaded, dateLabel, distanceKm, progress }) {
+/** Mercator-space extent of the backdrop map. */
+export function mainExtentMercator() {
+  return {
+    xMin: lonToMercX(MAIN_EXTENT.lonMin),
+    xMax: lonToMercX(MAIN_EXTENT.lonMax),
+    yMin: mercY(MAIN_EXTENT.latMax), // top
+    yMax: mercY(MAIN_EXTENT.latMin), // bottom
+  };
+}
+
+/** Inverse Web-Mercator: normalised y -> latitude in degrees. */
+function invMercY(y) {
+  const clamped = Math.max(0, Math.min(1, y));
+  return (180 / Math.PI) * Math.atan(Math.sinh(Math.PI * (1 - 2 * clamped)));
+}
+
+/**
+ * Precomputes each land polygon's lon/lat bounds once, so drawing can skip the
+ * polygons that lie outside the current view.
+ */
+export function prepareWorld(world) {
+  const prepared = [];
+  for (const feature of world) {
+    for (const polygon of polygonsOf(feature.geometry)) {
+      let lonMin = Infinity;
+      let lonMax = -Infinity;
+      let latMin = Infinity;
+      let latMax = -Infinity;
+      for (const ring of polygon) {
+        for (const [lon, lat] of ring) {
+          if (lon < lonMin) lonMin = lon;
+          if (lon > lonMax) lonMax = lon;
+          if (lat < latMin) latMin = lat;
+          if (lat > latMax) latMax = lat;
+        }
+      }
+      prepared.push({ polygon, lonMin, lonMax, latMin, latMax });
+    }
+  }
+  return prepared;
+}
+
+/**
+ * Draws the bundled land as vectors for the current camera view. Redrawing each
+ * frame (rather than scaling a pre-rendered bitmap) keeps the map sharp at any
+ * zoom level.
+ */
+export function drawWorldView(ctx, prepared, project, view, { land, border, lineWidth = 1 } = {}) {
+  const lonMin = view.xMin * 360 - 180;
+  const lonMax = view.xMax * 360 - 180;
+  const latMax = invMercY(view.yMin);
+  const latMin = invMercY(view.yMax);
+
+  ctx.fillStyle = land;
+  ctx.strokeStyle = border;
+  ctx.lineWidth = lineWidth;
+  ctx.lineJoin = 'round';
+  for (const item of prepared) {
+    if (
+      item.lonMax < lonMin ||
+      item.lonMin > lonMax ||
+      item.latMax < latMin ||
+      item.latMin > latMax
+    ) {
+      continue;
+    }
+    ctx.beginPath();
+    tracePolygon(ctx, item.polygon, project);
+    ctx.fill();
+    ctx.stroke();
+  }
+}
+
+/** Projector for an arbitrary Mercator view window onto a canvas. */
+export function cameraProjector(view, width, height) {
+  const sx = width / (view.xMax - view.xMin);
+  const sy = height / (view.yMax - view.yMin);
+  return (lat, lon) => [
+    (lonToMercX(lon) - view.xMin) * sx,
+    (mercY(lat) - view.yMin) * sy,
+  ];
+}
+
+/** Draws one camera frame: vector basemap, completed history, active tracks, chrome. */
+export function drawCameraFrame(
+  ctx,
+  world,
+  view,
+  { completed = [], active = [], dateLabel = '', activeCount = 0, distanceKm = 0, progress = 0 }
+) {
   const W = ctx.canvas.width;
   const H = ctx.canvas.height;
   const s = W / 1280;
 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.drawImage(background, 0, 0);
+  ctx.fillStyle = '#c6e2ff';
+  ctx.fillRect(0, 0, W, H);
 
-  drawTracks(ctx, loaded, project, { lineWidth: 2.4 * s, opacity: 0.9 });
+  const project = cameraProjector(view, W, H);
+  drawWorldView(ctx, world, project, view, { land: '#e6e6e6', border: '#bcbcbc', lineWidth: 1.2 * s });
+  drawTracks(ctx, completed, project, { lineWidth: 1.8 * s, opacity: 0.3 });
+  drawTracks(ctx, active, project, { lineWidth: 2.6 * s, opacity: 0.95 });
 
   // Title.
   ctx.textBaseline = 'middle';
@@ -443,9 +537,9 @@ export function drawVideoFrame(ctx, background, project, { loaded, dateLabel, di
   ctx.font = `bold ${26 * s}px system-ui, -apple-system, Segoe UI, sans-serif`;
   ctx.fillText('🚲 Our Rides', 36 * s, 47 * s);
 
-  // Date + distance, top-right.
+  // Date + status, top-right.
   ctx.font = `bold ${38 * s}px system-ui, -apple-system, Segoe UI, sans-serif`;
-  const dateW = Math.max(240 * s, ctx.measureText(dateLabel).width + 60 * s);
+  const dateW = Math.max(260 * s, ctx.measureText(dateLabel).width + 60 * s);
   ctx.fillStyle = 'rgba(255,255,255,0.9)';
   roundRect(ctx, W - 20 * s - dateW, 20 * s, dateW, 76 * s, 10 * s);
   ctx.fill();
@@ -455,13 +549,9 @@ export function drawVideoFrame(ctx, background, project, { loaded, dateLabel, di
   ctx.fillText(dateLabel, W - 36 * s, 48 * s);
   ctx.fillStyle = '#6b7280';
   ctx.font = `${18 * s}px system-ui, sans-serif`;
-  ctx.fillText(`${formatKm(distanceKm)} km so far`, W - 36 * s, 78 * s);
+  const status = activeCount > 0 ? `${activeCount} ride${activeCount === 1 ? '' : 's'} now` : '—';
+  ctx.fillText(`${status} · ${formatKm(distanceKm)} km`, W - 36 * s, 78 * s);
   ctx.textAlign = 'left';
-
-  // Legend, bottom-left (single instance).
-  const legendScale = 0.8 * s;
-  const legendHeight = 14 * legendScale * 2 + (USERS.length + 3) * 28 * legendScale;
-  drawLegend(ctx, 20 * s, H - 30 * s - legendHeight, { scale: legendScale });
 
   // Progress bar.
   const barX = 20 * s;

@@ -89,15 +89,20 @@
     <div id="video" class="modal" aria-hidden="true">
       <div class="modal-card">
         <div class="modal-header">
-          <h2>🎬 Time simulation</h2>
+          <h2>🎬 Time-lapse</h2>
           <button id="video-close" class="icon-btn" aria-label="Close video">✕</button>
         </div>
         <div class="media-body">
           <canvas id="video-canvas"></canvas>
           <div class="media-controls">
             <label class="field-inline">
-              <span>Pace (km/week)</span>
-              <input type="number" id="video-pace" value="100" min="1" step="10" />
+              <span>Length</span>
+              <select id="video-duration">
+                <option value="30">30 s</option>
+                <option value="45" selected>45 s</option>
+                <option value="60">60 s</option>
+                <option value="90">90 s</option>
+              </select>
             </label>
             <div class="spacer"></div>
             <button id="video-play" class="primary">Play &amp; record</button>

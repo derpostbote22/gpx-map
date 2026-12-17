@@ -28,6 +28,106 @@ async function gzipToBase64(text) {
   return btoa(binary);
 }
 
+/** Shared HTML for the date-range fields (used by upload and edit). */
+export function dateFieldsHtml({
+  allowRough = true,
+  mode = 'exact',
+  startDate = '',
+  endDate = '',
+  year = '',
+  month = '',
+} = {}) {
+  const currentYear = new Date().getFullYear();
+  const exact = allowRough ? mode === 'exact' : true;
+
+  const toggle = allowRough
+    ? `<div class="field">
+        <span>When was the ride? <em>(enter the exact dates if you know them)</em></span>
+        <div class="seg" role="radiogroup">
+          <label class="seg-opt"><input type="radio" name="dateMode" value="exact" ${exact ? 'checked' : ''} /> Exact dates</label>
+          <label class="seg-opt"><input type="radio" name="dateMode" value="rough" ${exact ? '' : 'checked'} /> Only month / year</label>
+        </div>
+      </div>`
+    : '';
+
+  const roughRow = allowRough
+    ? `<div class="row" data-dates="rough" ${exact ? 'hidden' : ''}>
+        <label class="field">
+          <span>Year <em>(required)</em></span>
+          <input type="number" name="year" min="1900" max="2100" value="${year || currentYear}" />
+        </label>
+        <label class="field">
+          <span>Month <em>(optional)</em></span>
+          <select name="month">
+            <option value="">Default (June)</option>
+            ${MONTHS.map((m, i) => {
+              const value = String(i + 1).padStart(2, '0');
+              return `<option value="${value}" ${value === month ? 'selected' : ''}>${m}</option>`;
+            }).join('')}
+          </select>
+        </label>
+      </div>`
+    : '';
+
+  return `
+    ${toggle}
+    <div class="row" data-dates="exact" ${exact ? '' : 'hidden'}>
+      <label class="field">
+        <span>Start date <em>(required)</em></span>
+        <input type="date" name="startDate" min="1900-01-01" max="2100-12-31" value="${startDate}" />
+      </label>
+      <label class="field">
+        <span>End date <em>(required)</em></span>
+        <input type="date" name="endDate" min="1900-01-01" max="2100-12-31" value="${endDate}" />
+      </label>
+    </div>
+    ${roughRow}`;
+}
+
+/** Wires the exact/rough toggle. Returns the form element. */
+export function wireDateFields(form) {
+  const exact = form.querySelector('[data-dates=exact]');
+  const rough = form.querySelector('[data-dates=rough]');
+  const setMode = (mode) => {
+    const isExact = mode === 'exact';
+    if (exact) exact.hidden = !isExact;
+    if (rough) rough.hidden = isExact;
+  };
+  form.querySelectorAll('input[name=dateMode]').forEach((radio) => {
+    radio.addEventListener('change', () => setMode(radio.value));
+  });
+  const initial = form.querySelector('input[name=dateMode]:checked');
+  setMode(initial ? initial.value : 'exact');
+  return form;
+}
+
+/**
+ * Reads the date fields into a payload the API understands.
+ * Returns { payload } or { error }.
+ */
+export function readDateFields(form) {
+  const radio = form.querySelector('input[name=dateMode]:checked');
+  const mode = radio ? radio.value : 'exact';
+  if (mode === 'exact') {
+    const startDate = form.startDate.value;
+    const endDate = form.endDate.value;
+    if (!startDate || !endDate) {
+      return { error: 'Please enter both a start and an end date (or switch to “Only month / year”).' };
+    }
+    if (endDate < startDate) {
+      return { error: 'The end date cannot be before the start date.' };
+    }
+    return { payload: { startDate, endDate } };
+  }
+
+  const year = form.year.value.trim();
+  if (!/^\d{4}$/.test(year) || +year < 1900 || +year > 2100) {
+    return { error: 'Please enter a valid year.' };
+  }
+  const month = form.month.value;
+  return { payload: { date: month ? `${year}-${month}` : year } };
+}
+
 export function renderUpload(container, callbacks) {
   const { onUploaded, onSessionExpired } = callbacks;
 
@@ -38,7 +138,6 @@ export function renderUpload(container, callbacks) {
   }
   container.hidden = false;
 
-  const currentYear = new Date().getFullYear();
   container.innerHTML = `
     <h2>Upload a GPX file</h2>
     <form id="upload-form">
@@ -46,19 +145,7 @@ export function renderUpload(container, callbacks) {
         <span>GPX file <em>(required)</em></span>
         <input type="file" name="file" accept=".gpx,application/gpx+xml,application/xml,text/xml" required />
       </label>
-      <div class="row">
-        <label class="field">
-          <span>Year <em>(required)</em></span>
-          <input type="number" name="year" min="1900" max="2100" value="${currentYear}" required />
-        </label>
-        <label class="field">
-          <span>Month <em>(optional)</em></span>
-          <select name="month">
-            <option value="">Default (June)</option>
-            ${MONTHS.map((m, i) => `<option value="${String(i + 1).padStart(2, '0')}">${m}</option>`).join('')}
-          </select>
-        </label>
-      </div>
+      ${dateFieldsHtml()}
       <fieldset class="owners">
         <legend>Attribute this ride to</legend>
         ${USERS.map((u) => `
@@ -73,15 +160,13 @@ export function renderUpload(container, callbacks) {
     </form>
   `;
 
-  const form = container.querySelector('#upload-form');
+  const form = wireDateFields(container.querySelector('#upload-form'));
   const status = container.querySelector('#upload-status');
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     const file = form.querySelector('input[type=file]').files[0];
-    const year = form.year.value.trim();
-    const month = form.month.value;
     let owners = [...form.querySelectorAll('input[name=owner]:checked')].map((i) => i.value);
     if (!owners.includes(state.user.username)) owners.push(state.user.username);
 
@@ -89,8 +174,9 @@ export function renderUpload(container, callbacks) {
       status.textContent = 'Please choose a GPX file.';
       return;
     }
-    if (!/^\d{4}$/.test(year) || +year < 1900 || +year > 2100) {
-      status.textContent = 'Please enter a valid year.';
+    const dates = readDateFields(form);
+    if (dates.error) {
+      status.textContent = dates.error;
       return;
     }
     if (file.size > MAX_RAW_BYTES) {
@@ -98,7 +184,6 @@ export function renderUpload(container, callbacks) {
       return;
     }
 
-    const date = month ? `${year}-${month}` : year;
     const submitBtn = form.querySelector('button[type=submit]');
     submitBtn.disabled = true;
     status.textContent = 'Uploading…';
@@ -113,20 +198,20 @@ export function renderUpload(container, callbacks) {
           status.textContent = 'That GPX file is too large to upload.';
           return;
         }
-        payload = { gpxGzip, originalName: file.name, date, users: owners };
+        payload = { gpxGzip, originalName: file.name, ...dates.payload, users: owners };
       } else {
         if (gpxText.length > MAX_BODY_BASE64) {
           status.textContent = 'This browser cannot compress the file and it is too large.';
           return;
         }
-        payload = { gpxText, originalName: file.name, date, users: owners };
+        payload = { gpxText, originalName: file.name, ...dates.payload, users: owners };
       }
 
       const data = await api.upload(payload);
       status.textContent = '';
       toast('GPX uploaded', 'success');
-      form.reset();
       onUploaded(data);
+      renderUpload(container, callbacks);
     } catch (err) {
       if (err.unauthorized) {
         clearSession();

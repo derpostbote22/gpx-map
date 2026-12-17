@@ -17,3 +17,9 @@ export const USERS = [
 export const USER_COLORS = Object.fromEntries(USERS.map((u) => [u.username, u.color]));
 export const EVERYONE_COLOR = '#000000';
 export const DEFAULT_MONTH = 6;
+
+// Colour used when focusing on a single rider's rides. Chosen to stand out
+// strongly against the light map/snapshot background and all rider colours.
+export const HIGHLIGHT_COLOR = '#D81B60';
+// Rides that are not the focused rider are dimmed to this neutral grey.
+export const DIMMED_COLOR = '#9AA0A6';
